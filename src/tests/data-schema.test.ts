@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/certifications'
-import { PILLARS_DATA } from '../data/skills'
+import { SKILL_CATEGORIES, RATED_SKILLS } from '../data/skills'
 import { EXPERIENCE_DATA } from '../data/experience'
 import { PROFILE_DATA } from '../data/profile'
 
@@ -71,36 +71,55 @@ describe('Data Schema & Relational Integrity Seam', () => {
     })
   })
 
-  describe('Competency Pillars & Skills Relational Integrity', () => {
-    it('all competency pillars contain valid skills and icon types', () => {
-      const validIcons = ['bulb', 'robot', 'percentage']
-      expect(PILLARS_DATA.length).toBeGreaterThan(0)
+  describe('Skill Categories & Rated Skills Relational Integrity', () => {
+    it('all skill categories and subskills have valid structure and project references', () => {
+      const validProjectIds = new Set(PROJECTS_DATA.map(p => p.id))
+      const categoryIds = new Set<string>()
+      expect(SKILL_CATEGORIES.length).toBeGreaterThan(0)
 
-      for (const pillar of PILLARS_DATA) {
-        expect(pillar.id).toBeTruthy()
-        expect(pillar.title).toBeTruthy()
-        expect(validIcons).toContain(pillar.iconType)
-        expect(pillar.skills.length).toBeGreaterThan(0)
+      for (const category of SKILL_CATEGORIES) {
+        expect(category.id).toBeTruthy()
+        expect(categoryIds.has(category.id), `Duplicate category id: ${category.id}`).toBe(false)
+        categoryIds.add(category.id)
+        expect(category.label.en).toBeTruthy()
+        expect(category.intersection.en).toBeTruthy()
+        expect(category.subskills.length).toBeGreaterThan(0)
 
-        for (const skill of pillar.skills) {
-          expect(skill.id).toBeTruthy()
-          expect(skill.name).toBeTruthy()
-          expect(Array.isArray(skill.projectIds)).toBe(true)
+        for (const pid of category.projectIds) {
+          expect(
+            validProjectIds.has(pid),
+            `Category "${category.id}" references non-existent project id: "${pid}"`
+          ).toBe(true)
+        }
+
+        for (const subskill of category.subskills) {
+          expect(subskill.key).toBeTruthy()
+          expect(subskill.en).toBeTruthy()
+          expect(subskill.projectIds.length).toBeGreaterThan(0)
+          for (const pid of subskill.projectIds) {
+            expect(
+              validProjectIds.has(pid),
+              `Subskill "${subskill.key}" references non-existent project id: "${pid}"`
+            ).toBe(true)
+          }
         }
       }
     })
 
-    it('every project referenced by skills exists in PROJECTS_DATA', () => {
-      const validProjectIds = new Set(PROJECTS_DATA.map(p => p.id))
-      for (const pillar of PILLARS_DATA) {
-        for (const skill of pillar.skills) {
-          for (const pid of skill.projectIds) {
-            expect(
-              validProjectIds.has(pid),
-              `Skill "${skill.name}" references non-existent project id: "${pid}"`
-            ).toBe(true)
-          }
-        }
+    it('all rated skills have unique IDs, valid kinds, and valid scores', () => {
+      const skillIds = new Set<string>()
+      const validKinds = new Set(['tool', 'technical', 'people'])
+      expect(RATED_SKILLS.length).toBeGreaterThan(0)
+
+      for (const skill of RATED_SKILLS) {
+        expect(skill.id).toBeTruthy()
+        expect(skillIds.has(skill.id), `Duplicate skill id: ${skill.id}`).toBe(false)
+        skillIds.add(skill.id)
+        expect(skill.name.en).toBeTruthy()
+        expect(validKinds.has(skill.kind)).toBe(true)
+        expect(
+          skill.score === null || (Number.isInteger(skill.score) && skill.score >= 1 && skill.score <= 5)
+        ).toBe(true)
       }
     })
   })

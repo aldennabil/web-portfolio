@@ -1,190 +1,49 @@
-# Non-Developer Content Management Guide
+# Portfolio Content Maintenance
 
-Welcome! This guide explains how to easily add, edit, or remove projects, update your bio, add certifications, or change links without writing any complex code.
+The canonical project source is `Projects/<folder>/README.md`. Raw code, datasets, and source folders remain ignored by Git; only those top-level `README.md` files (and project `.gitignore` files) are committed. The published frontend dataset is generated at `src/data/projects.ts`.
 
-All website content is located inside the simple, human-readable **`src/data/`** directory.
+## 1. Editing Projects
 
----
+- Preserve every project `id`: it is used by case-study URLs, category filters, and subskill mappings.
+- Edit the `portfolio` frontmatter for public-facing copy: localized `summary`, `status`, `contribution`, `teamContribution`, `problem`, `methodology`, `results`, `limitations`, `caption`, plus `competencyIds` and optional `spotlightOrder`.
+- Localized text requires `en`; `id` is optional. Missing Indonesian sections render in English with a translation notice and `lang="en"`.
+- Exactly four projects carry `spotlightOrder`: `gammafest`, `deka`, `finsight`, and `coffeeshop`.
+- Keep individual contributions separate from team methods. Put estimates and limitations in the copy, and never promote unverified claims into summaries.
+- Internal source paths are stripped by `publicEditorial` during sync; public editorial output retains only allowed display fields and `verified` / `estimated` claims.
+- Primary archive category assignments (`data-science`, `statistics-risk`, `bi-systems`, and fallback `others`) are maintained in `src/lib/project-filters.ts`.
 
-## 1. How to Add a New Project
+## 2. Sources and Artifacts
 
-1. Open `src/data/projects.ts` in your code editor.
-2. Scroll to the `PROJECTS_DATA` list.
-3. Copy this template and paste it at the top or bottom of the array:
+`artifacts` paths in `README.md` frontmatter are relative to the source project folder, and all declared files must exist. Notebook and dataset arrays retain every entry. `extra` accepts a `label` and `file` path for certificates or supporting evidence. External URLs (`githubUrl`, `demoUrl`, `paperUrl`) must use `https://`.
 
-```ts
-{
-  id: "my-new-project",
-  title: "Your Project Title Here",
-  category: "Predictive Analytics & Machine Learning", // "BI & Analytics Engineering" | "Predictive Analytics & Machine Learning" | "Decision Science & Risk"
-  period: "July 2026",
-  award: "Optional Award (e.g. 🏆 3rd Place)", // Leave "" if none
-  summary: "A 2-3 sentence overview describing the objective, methodology, and key quantitative outcome.",
-  tags: ["Python", "PyTorch", "Time Series", "SQL"],
-# 📘 Alden Nabil's Portfolio — Non-Developer Content Guide
+`npm run projects:sync` copies declared artifacts into `public/artifacts/<id>/`, preserving nested paths. Text exports (`.html`, `.ipynb`, `.rmd`, `.md`, `.r`, `.py`) have local workstation paths redacted automatically while keeping `.ipynb` JSON valid. Only attach material that is safe to publish publicly.
 
-Welcome! This guide is designed so you can easily update your **bio, projects, certificate proof images, experience milestones, and downloadable CV** at any time without touching complex application code.
+Run validation and sync commands:
 
-All website data is centralized inside simple, readable files in **`src/data/`** (and mapped in `public/images/`).
-
----
-
-## 📁 1. Asset Folders Directory Map
-
-To add or update photos, PDFs, or banners, simply drop the files into the corresponding folder inside `public/`:
-
-```
-public/
-├── avatar.jpg                           <-- Your hero portrait (Foto KTM)
-├── resume.pdf                           <-- Downloadable ATS Resume / CV PDF
-├── images/
-│   ├── certifications/                 <-- All Certificate proof photos (PNG/JPG)
-│   │   ├── bnsp-data-analyst.png
-│   │   ├── toeic-score-report.png
-│   │   ├── pmi-pm-ready.png
-│   │   └── ...
-│   ├── projects/                        <-- Project 16:9 thumbnails & gallery photos
-│   │   ├── finsight-dashboard.png
-│   │   ├── coffee-wars-mds.png
-│   │   ├── deka-team.jpg
-│   │   └── ...
-│   └── experience/                      <-- Experience header banners & team photos
-│       ├── sre-banner.jpg
-│       ├── stem-team.jpg
-│       └── ...
+```powershell
+npm.cmd run projects:validate
+npm.cmd run projects:sync
+npm.cmd run test
+npm.cmd run build
 ```
 
----
+A missing artifact, duplicate ID, or removed existing project fails synchronization before `src/data/projects.ts` is overwritten.
 
-## 🎓 2. How to Update Certifications & Proof Images
+## 3. Skills, Experience, and Credentials
 
-All certifications are configured in `src/data/certifications.ts`. Each row in the portfolio holds **exactly 4 certificates** on desktop.
+- **Skill categories & subskills (`src/data/skills.ts`)**: `SKILL_CATEGORIES` defines the three intersections (`Data Science & ML`, `Statistics & Risk`, `BI & Data Systems`) and 15 subskills. Each subskill maps an explicit list of `projectIds` specific to that method for `SubskillProjectsDialog` (keep its `onClose` callback stable across renders).
+- **Skill toolkit (`src/data/skills.ts`)**: `RATED_SKILLS` holds 35 entries (28 technical/tool entries and 7 interpersonal entries). Ten ratings were supplied directly by Alden: Python 4, R 4, EDA 4, Data cleaning 5, Forecasting 4, ETL 4, SQL 3, PostgreSQL 3, Dashboard development 3, Team leadership 4. All other entries use `score: null` and display `Unrated`. Do not infer additional numeric scores. Tool SVGs live under `public/images/tools/` with `LICENSE.md` and `SOURCES.md`.
+- **Profile (`src/data/profile.ts`)**: Maintains contact email, LinkedIn, Instagram (`https://instagram.com/aldennabilwe`), GitHub, Greater Jakarta location, CV path, and avatar path. Hero `intro` copy in `src/i18n/messages.ts` must stay at or below 30 words in both EN and ID.
+- **Experience (`src/data/experience.ts`)**: Includes teaching appointments and organizational leadership only; coursework collaborations such as DEKA and FinSight stay under Projects.
+- **Credentials (`src/data/certifications.ts`)**: Maintains certificate titles, issuers, years, featured flags, image previews, and PDF links.
 
-### 🖼️ Adding / Updating a Certificate Image:
-1. Save your certificate screenshot or exported PNG into `public/images/certifications/` (e.g., `my-new-cert.png`).
-2. Open `src/data/certifications.ts` and add or edit the entry:
+## 4. Local Preview and Browser Checks
 
-```typescript
-{
-  id: "bnsp-data-analyst",
-  title: "BNSP Certified Data Analyst",
-  issuer: "LSP TIK Global • National Professional Certification Board",
-  year: 2026,
-  category: "Professional National Certification",
-  image: "/images/certifications/bnsp-data-analyst.png", // <-- Your certificate proof image
-  pdfUrl: "/images/certifications/bnsp-data-analyst.png", // <-- Opens image directly (or PDF)
-  isFeatured: true,                                       // <-- Set true for glowing neon highlight
-  featuredBadge: "⭐ FEATURED CREDENTIAL",               // <-- Custom ribbon text
-  openImageOnly: true                                     // <-- Set true to show only cropped image
-}
+```powershell
+npm.cmd run dev
+npm.cmd run build
+npm.cmd run preview -- --host 127.0.0.1 --port 4317 --strictPort
+node scripts/browser-check.mjs
 ```
 
-> [!TIP]
-> **Highlighting Key Credentials**: Setting `isFeatured: true` will automatically give the certificate card a vibrant cyan/amber neon glowing border and a top ribbon badge!
-
----
-
-## 🚀 3. How to Update Projects, Action Links & Multi-Photo Gallery
-
-All 16 projects are managed in `src/data/projects.ts`.
-
-### 📝 Example Project Schema:
-```typescript
-{
-  id: "gammafest",
-  title: "Football Outcome & Score Prediction",
-  category: "Predictive Analytics & ML",
-  period: "Apr – Jun 2026",
-  award: "🏆 3rd Winner & Most Applicable • Gammafest 2026",
-  
-  // 16:9 Thumbnail Image (or leave "" to auto-generate a sleek mathematical formula badge)
-  image: "/images/projects/gammafest-thumb.png",
-  formulaBadge: "λ ~ Poisson(Elo_diff)",
-  
-  summary: "Modeled 121,000+ matches over 154 years with zero leakage and optimized hybrid LightGBM models.",
-  
-  // Modal Deep-Dive Sections:
-  problem: "Forecasting outcomes across 121,000+ matches with severe train-test feature disparity.",
-  methodology: "Designed zero-leakage Elo rating state-propagation generating 56 metrics + Optuna LightGBM.",
-  results: "Reduced non-linear AW-MAE from 2.69 to 1.98, winning 3rd Place nationwide.",
-  
-  tags: ["Python", "LightGBM", "Optuna", "Elo Rating"],
-  
-  // External Action Buttons (leave blank "" if not yet available):
-  githubUrl: "https://github.com/aldennabil/football-outcome-prediction-gammafest",
-  paperUrl: "https://example.com/paper.pdf",
-  demoUrl: "https://gammafest-demo.streamlit.app",
-  
-  // Multi-Photo Gallery (Up to 5 images shown at the bottom of the case study modal):
-  gallery: [
-    "/images/projects/gammafest-chart1.png",
-    "/images/projects/gammafest-chart2.png",
-    "/images/projects/gammafest-award.jpg"
-  ]
-}
-```
-
----
-
-## 👔 4. How to Update Leadership & Experience
-
-All 7 organizational leadership entries are managed in `src/data/experience.ts`:
-
-```typescript
-{
-  id: "sre",
-  role: "Head of External and Public Relations",
-  organization: "Society of Renewable Energy (SRE), IPB Chapter",
-  period: "Jan 2025 – Jan 2026",
-  summary: "Secured 10 media partnerships and orchestrated 2 major inter-organizational study events.",
-  
-  // Modal Popup Bullet Points:
-  highlights: [
-    "Secured 10 strategic media partnerships and orchestrated 2 major study events.",
-    "Expanded community reach to an active network of over 100 participants.",
-    "Directed external relations and stakeholder engagement."
-  ],
-  
-  // Optional Documentation Gallery (up to 5 team photos):
-  gallery: [
-    "/images/experience/sre-team.jpg",
-    "/images/experience/sre-event.jpg"
-  ]
-}
-```
-
----
-
-## 👤 5. Updating Bio, Links & Downloadable CV
-
-Open `src/data/profile.ts`:
-
-```typescript
-export const PROFILE_DATA = {
-  fullName: "ALDEN NABIL WIBOWO EFFENDY",
-  roleTitle: "Statistical Data Scientist & Quantitative Analyst",
-  tagline: "Statistics & Data Science undergraduate at IPB University (GPA: 3.83/4.00) specializing in tabular machine learning, BI data modeling, and econometric risk forecasting.",
-  location: "South Tangerang, Indonesia",
-  email: "aldennabil31@gmail.com",
-  github: "https://github.com/aldennabil",
-  linkedin: "https://linkedin.com/in/aldennabil",
-  medium: "https://medium.com/@aldennabil31",
-  resumePath: "/resume.pdf"
-};
-```
-
-To update your CV file, simply overwrite `public/resume.pdf` with your updated PDF.
-
----
-
-## ⚡ 6. Deploying Changes
-
-Once you update any text or images:
-1. Test locally by running: `npm run dev`
-2. Push your changes to GitHub:
-   ```bash
-   git add .
-   git commit -m "Update portfolio projects and proof images"
-   git push origin main
-   ```
-3. Vercel will **automatically build and deploy** your changes live to **`aldennabil.vercel.app`** in less than 30 seconds!
+`scripts/browser-check.mjs` launches an installed Chromium browser with a temporary isolated profile against the localhost preview (override via `PORTFOLIO_TEST_URL`) and saves screenshots under `.superpowers/portfolio-rebuild/`.

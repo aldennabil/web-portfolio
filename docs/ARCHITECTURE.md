@@ -1,131 +1,83 @@
-# Technical Architecture Document
+# Technical Architecture
 
-## 1. System Architecture Overview
+## 1. System Overview
 
-The portfolio is built as a blazing-fast, single-page web application leveraging modern web technologies, designed to be deployed with zero backend overhead on **Vercel's Global Edge Network**.
+The portfolio is a static client-side React 18 + TypeScript single-page application built with Vite and deployed on Vercel (`vercel.json`) with zero backend dependencies.
 
-```
-[Client Browser]
-      │
-      ├── [Vite Dev Server / Vercel Edge CDN]
-      │         │
-      │         ├── [Index.html + Meta SEO Tags]
-      │         ├── [React 18 Component Tree]
-      │         ├── [Vanilla CSS Design System & Theme Engine]
-      │         ├── [Data Layer (src/data/*.ts)]
-      │         └── [Static Assets & Media (/public)]
-      │
-      └── [Interactive Client-Side State]
-            ├── [Active Category Filter State]
-            ├── [Search Query State]
-            ├── [Active Modal State (Deep Dive Case Studies)]
-            ├── [Dark / Light Theme State (Persisted in localStorage)]
-            └── [Interactive Simulation State (MDS, Elo Simulator, KPI Widget)]
+```text
+index.html
+  └── src/main.tsx (imports src/styles/global.css)
+        └── src/App.tsx
+              ├── Navbar (section links + EN/ID switcher)
+              ├── main#main-content
+              │     ├── PortfolioHome (mounted, hidden when viewing a case study)
+              │     │     ├── Hero (+ ProfileSocials)
+              │     │     ├── WhyMe (SkillToolkit, CompetencyMatrix + SubskillProjectsDialog, CredentialsSection)
+              │     │     ├── ProjectsSection (4 ProjectSpotlight cards + ProjectArchive)
+              │     │     ├── ExperienceSection
+              │     │     └── ContactSection
+              │     └── CaseBoundary -> Suspense -> lazy CaseStudyView (when ?project=<id> is present)
+              └── footer.site-footer
 ```
 
----
+Keeping `PortfolioHome` mounted with `hidden={projectId !== null}` preserves archive filter state when navigating between the homepage and a case study.
 
-## 2. Technology Stack & Rationale
+## 2. Active Component Tree (`src/components/`)
 
-| Layer | Technology | Rationale |
-| :--- | :--- | :--- |
-| **Framework** | **React 18 + TypeScript** | Component modularity, type-safe data schema, and clean state handling for interactive widgets. |
-| **Build Tool** | **Vite** | Instant Hot Module Replacement (HMR) during development, ultra-small bundled output for production. |
-| **Styling** | **Modern Vanilla CSS & CSS Variables** | Full control over animations, glassmorphism, responsive grid layouts, and zero runtime CSS overhead. |
-| **Icons** | **Lucide Icons (`lucide-react`)** | High-aesthetic, lightweight vector icons matching modern data & tech interfaces. |
-| **Interactive Visuals** | **Custom Canvas / SVG Visualizers** | Zero bulky dependencies, lightning-fast rendering of 2D MDS maps and Elo probability curves. |
-| **Deployment** | **Vercel** | Edge-hosted, automated CI/CD from GitHub, custom domain support, HTTPS by default. |
+| Component | Purpose |
+| :--- | :--- |
+| `Navbar.tsx` | Sticky header with full name, role subtitle, section links (`#why-me`, `#projects`, `#experience`, `#contact`), and EN/ID toggle. |
+| `PortfolioHome.tsx` | Renders the homepage sections in order: `Hero`, `WhyMe`, `ProjectsSection`, `ExperienceSection`, `ContactSection`. |
+| `Hero.tsx` | Name-led introduction, <=30-word overview, three plain intersection links, CTA to projects/CV, portrait, `ProfileSocials`, and academic standing. |
+| `ProfileSocials.tsx` | LinkedIn, Instagram, GitHub, Email social cards and Greater Jakarta location label from `PROFILE_DATA`. |
+| `WhyMe.tsx` | Groups `SkillToolkit`, `CompetencyMatrix`, and `CredentialsSection`. |
+| `SkillToolkit.tsx` | Two compact horizontal rails (`Technical` and `Nontechnical`) displaying 35 `RATED_SKILLS` (10 self-rated / 5, 25 unrated) with local SVG marks and rating guide disclosure. |
+| `CompetencyMatrix.tsx` | Three intersection cards (`Data Science & ML`, `Statistics & Risk`, `BI & Data Systems`) with 15 clickable subskill buttons. |
+| `SubskillProjectsDialog.tsx` | Native `<dialog>` showing projects mapped to a subskill, with Tab focus cycling, Escape/backdrop dismissal, scroll locking, focus restoration, and `popstate` dismissal. |
+| `CredentialsSection.tsx` | Horizontal rail of certifications sorted by featured flag and year, linking directly to certificate images or PDFs. |
+| `ProjectsSection.tsx` | Four equal-sized `ProjectSpotlight` cards (`spotlightOrder` 1 to 4) followed by `ProjectArchive`. |
+| `ProjectSpotlight.tsx` | Card showing 16:9 image, status/period metadata, localized summary, individual contribution, top 3 tags, and case study link. |
+| `ProjectArchive.tsx` | Five category filter cards (`all`, `data-science`, `statistics-risk`, `bi-systems`, `others`) and a horizontal rail of all 21 projects. |
+| `CaseStudyView.tsx` | Lazy-loaded full-page view (`?project=<id>`) with 404 handling, localized sections with English fallback notices, figure link, and artifact sidebar. |
+| `ExperienceSection.tsx` | Horizontal rail of teaching and organizational leadership roles (`EXPERIENCE_DATA`) with expandable `<details>` responsibilities. |
+| `ContactSection.tsx` | Direct `mailto:` link, clipboard copy button with live-region status and cleanup timer, external links, and CV download. |
+| `HorizontalRail.tsx` | Shared accessible scroll-snap rail with ResizeObserver arrow buttons, keyboard Left/Right navigation, and reduced-motion support. |
+| `ProjectImage.tsx` | Deterministic 16:9 media wrapper with eager/lazy loading and a readable text fallback on image load error. |
 
----
+## 3. URL State, History, and Focus
 
-## 3. Directory & File Structure
+- `src/lib/url-state.ts` parses and updates query parameters (`project`, `lang`) while preserving unrelated parameters such as `utm_*`.
+- `src/hooks/usePortfolioLocation.ts` manages `history.pushState` / `history.replaceState`, `popstate` listeners, `document.documentElement.lang`, optional `localStorage` persistence (`portfolio-language`), and programmatic focus + scroll restoration when switching pages or hashes.
 
-```
-Web Portofolio/
-├── docs/                               # Project Planning & Guides
-│   ├── PRD.md                          # Product Requirements Document
-│   ├── ARCHITECTURE.md                 # Technical Architecture (This file)
-│   ├── CONTENT_GUIDE.md                # Non-Developer Content Management Guide
-│   └── DEPLOYMENT_GUIDE.md             # Vercel Deployment Instructions
-├── public/                             # Static public assets
-│   ├── images/                         # Project screenshots, photo avatar, icons
-│   │   ├── avatar.jpg                  # Optimized profile photo (Foto KTM)
-│   │   ├── projects/                   # Standardized 16:9 project preview images
-│   │   └── favicon.svg                 # Branded modern monogram favicon
-│   └── resume.pdf                      # Downloadable ATS CV
-├── src/
-│   ├── assets/                         # Bundled assets & SVG graphics
-│   ├── components/                     # Reusable UI Components
-│   │   ├── common/                     # Buttons, Badges, Modals, Section Headers
-│   │   │   ├── Modal.tsx
-│   │   │   ├── Badge.tsx
-│   │   │   └── Toast.tsx
-│   │   ├── layout/                     # Navbar, Footer, Mobile Drawer
-│   │   │   ├── Navbar.tsx
-│   │   │   └── Footer.tsx
-│   │   ├── sections/                   # Page Sections
-│   │   │   ├── Hero.tsx
-│   │   │   ├── ImpactMetrics.tsx
-│   │   │   ├── FlagshipSpotlights.tsx
-│   │   │   ├── ProjectsCatalog.tsx
-│   │   │   ├── EducationHonors.tsx
-│   │   │   ├── ExperienceTimeline.tsx
-│   │   │   ├── CertificationsGrid.tsx
-│   │   │   ├── SkillsMatrix.tsx
-│   │   │   └── ContactHub.tsx
-│   │   └── widgets/                    # Interactive Data Widgets
-│   │       ├── MDSMapExplorer.tsx      # Bogor Coffee Wars 2D Scatter Explorer
-│   │       ├── EloSimulator.tsx        # Gammafest Football Outcome Probability Simulator
-│   │       └── FinSightKPIWidget.tsx   # FinSight Risk & KPI Metric Gauge
-│   ├── data/                           # Data Schema & Content Storage
-│   │   ├── profile.ts                  # Bio, socials, contact info, key stats
-│   │   ├── projects.ts                 # Full projects list & case studies
-│   │   ├── experience.ts               # Organizational leadership & roles
-│   │   ├── certifications.ts           # Certifications & honors
-│   │   └── skills.ts                   # Skills taxonomy & proficiency
-│   ├── styles/                         # CSS Design System
-│   │   ├── variables.css               # Color tokens, glass tokens, typography, radii
-│   │   ├── global.css                  # Resets, typography, scrollbars
-│   │   ├── glass.css                   # Glassmorphism utilities & gradients
-│   │   └── components.css              # Component-specific styles
-│   ├── types/                          # TypeScript Interfaces
-│   │   └── index.ts                    # Project, Experience, Certification data types
-│   ├── App.tsx                         # Main Application Shell
-│   └── main.tsx                        # React DOM Entrypoint
-├── index.html                          # HTML5 Entrypoint with Rich SEO OpenGraph Tags
-├── package.json                        # Dependencies & Scripts
-├── tsconfig.json                       # TypeScript Configuration
-├── vite.config.ts                      # Vite Configuration
-└── vercel.json                         # Vercel Routing Configuration
-```
+## 4. Bilingual i18n and Fallback
 
----
+- `src/i18n/messages.ts` provides the `en` and `id` UI dictionaries.
+- `src/lib/portfolio-content.ts` resolves `LocalizedText` via `localized(value, locale)`. When `locale === 'id'` and `value.id` is absent or empty, it returns the English text with `lang: 'en'` and `fallback: true`, so views render an explicit translation notice and accurate `lang` attribute.
 
-## 4. Key Design System Tokens
+## 5. Content & Asset Pipeline
 
-```css
-:root {
-  /* Dark Mode Default Theme */
-  --bg-primary: #060913;
-  --bg-surface: #0c1222;
-  --bg-surface-elevated: #131d36;
-  --bg-glass: rgba(12, 18, 34, 0.75);
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glass-glow: rgba(0, 242, 254, 0.25);
-  
-  /* Vibrant Accents */
-  --accent-cyan: #00f2fe;
-  --accent-blue: #4facfe;
-  --accent-emerald: #10b981;
-  --accent-violet: #8b5cf6;
-  --accent-amber: #f59e0b;
-  
-  /* Text */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  
-  /* Standard 16:9 Aspect Ratio */
-  --aspect-thumbnail: 16 / 9;
-}
-```
+- Canonical project metadata lives in `Projects/<folder>/README.md` YAML frontmatter and Markdown sections.
+- `scripts/sync-projects.ts` (backed by `src/lib/project-source.ts`) validates unique IDs, required fields, HTTPS external links, and local artifact paths, redacts workstation file paths (`C:\Users\...`, `C:\Alden\...`) in text/notebook exports while keeping notebook JSON valid, copies artifacts to `public/artifacts/<id>/`, and generates `src/data/projects.ts`.
+- `src/lib/project-filters.ts` partitions the 21 projects into the 5 archive groups (`ARCHIVE_CATEGORIES`) and resolves subskill-to-project mappings (`projectsForSubskill`).
+- `public/images/tools/` stores locally hosted tool SVGs with `LICENSE.md` and `SOURCES.md`.
+
+## 6. Styling Architecture (`src/styles/`)
+
+`src/main.tsx` imports `src/styles/global.css`, which imports the stylesheets in cascade order:
+
+1. `variables.css`: Color palette (`--bg-canvas: #0c0e12`, `--bg-surface: #13171f`, `--accent-primary: #38bdf8`), typography (`Newsreader`, `DM Sans`, `Cascadia Code`), and spacing tokens.
+2. `global.css`: Base resets, container width (`1200px`), typography scale, buttons, links, skip link, empty/404 states, and `prefers-reduced-motion`.
+3. `layout.css`: Sticky header, hero layout, identity card, intersection cards, section headers, contact layout, and footer.
+4. `projects.css`: Spotlight grid, archive category cards, horizontal project rail, archive cards, and case study layout.
+5. `credentials.css`: Experience rail cards, disclosures, and credential rail cards.
+6. `why-me.css`: Hero intersections, profile social grid, compact 64px toolkit cards, 3-column intersection subskills, and `subskill-dialog` modal styles.
+
+## 7. Verification Suite
+
+- `src/tests/data-schema.test.ts`: Validates profile, project, certification, skill category, rated skill, and experience schemas plus relational project IDs.
+- `src/tests/edge-cases.test.ts`: Verifies extensibility with optional fields, sorting, keyword search, and unknown category handling.
+- `src/tests/portfolio-behavior.test.ts`: Tests project filtering, URL parameter preservation, English fallback metadata, section extraction, generated-ID parsing, path redaction, and claim filtering.
+- `src/tests/portfolio-refinement.test.tsx`: Verifies the 5-way archive partition (21 projects), 3 intersections, <=30-word bilingual intro, navbar content, and exclusion of coursework collaborations from experience.
+- `src/tests/public-assets.test.ts`: Confirms every referenced image, SVG logo, CV, certificate, and artifact file exists under `public/`, contains no Windows user paths, and all `.ipynb` files are valid JSON.
+- `src/tests/why-me.test.tsx`: Verifies subskill-to-project specificity, preserved self-ratings, and Why Me / Experience separation.
+- `scripts/browser-check.mjs`: Headless Chromium end-to-end check against a local production preview (`http://127.0.0.1:4317`).
