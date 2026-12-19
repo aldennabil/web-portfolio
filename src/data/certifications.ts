@@ -7,6 +7,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "LSP TIK Global • National Professional Certification Board",
     year: 2026,
     category: "Professional National Certification",
+    tags: ["Data Analysis", "National License", "BNSP"],
     image: "/images/certifications/BNSP_Data Analyst_Alden.png",
     pdfUrl: "/images/certifications/BNSP_Data Analyst_Alden.png",
     isFeatured: true,
@@ -19,6 +20,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "ILA IPB University • Top 1% Working Proficiency",
     year: 2025,
     category: "International English Proficiency",
+    tags: ["English", "TOEIC 930", "Professional"],
     image: "/images/certifications/TOEIC_Alden Nabil Wibowo Effendy.png",
     pdfUrl: "/images/certifications/TOEIC_Alden Nabil Wibowo Effendy.png",
     isFeatured: true,
@@ -31,6 +33,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Project Management Institute (PMI)",
     year: 2024,
     category: "Project Management Certification",
+    tags: ["Project Management", "PMI", "Planning"],
     image: "/images/certifications/Project Management Ready, PMI 2024.png",
     pdfUrl: "/images/certifications/Project Management Ready, PMI 2024.pdf",
     isFeatured: true,
@@ -42,6 +45,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Gamma Sigma Beta • IPB University",
     year: 2026,
     category: "🏆 3rd Winner & Most Applicable",
+    tags: ["Data Science", "Competition", "3rd Place"],
     image: "/images/certifications/Sertifikat Gammafest 2026 - Alden Nabil.png",
     pdfUrl: "/images/certifications/Sertifikat Gammafest 2026 - Alden Nabil.pdf"
   },
@@ -51,6 +55,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Universitas Indonesia via ICEI",
     year: 2025,
     category: "MLOps Engineering",
+    tags: ["MLOps", "ML Systems", "Deployment"],
     image: "/images/certifications/ML Operation Implementation and Design UI.png",
     pdfUrl: "/images/certifications/ML Operation Implementation and Design UI.pdf"
   },
@@ -60,6 +65,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Microsoft & LinkedIn",
     year: 2025,
     category: "Analytics",
+    tags: ["Data Analysis", "BI", "Microsoft"],
     image: "/images/certifications/Career Essentials in Data Analysis by Microsoft and LinkedIn.png",
     pdfUrl: "/images/certifications/Career Essentials in Data Analysis by Microsoft and LinkedIn.pdf"
   },
@@ -69,6 +75,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "BINUS University via ICEI",
     year: 2025,
     category: "Data Engineering",
+    tags: ["Data Engineering", "ETL", "Programming"],
     image: "/images/certifications/Data Engineering Programming - BINUS ICE.png",
     pdfUrl: "/images/certifications/Data Engineering Programming - BINUS ICE.pdf"
   },
@@ -78,6 +85,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Microsoft & LinkedIn",
     year: 2025,
     category: "AI Strategy",
+    tags: ["AI Strategy", "Leadership", "Microsoft"],
     image: "/images/certifications/AI for Organizational Leaders by Microsoft and LinkedIn.png",
     pdfUrl: "/images/certifications/AI for Organizational Leaders by Microsoft and LinkedIn.pdf"
   },
@@ -87,6 +95,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Udemy",
     year: 2025,
     category: "Business Intelligence",
+    tags: ["Tableau", "Dashboards", "BI"],
     image: "/images/certifications/Tableau Course ENG.png",
     pdfUrl: "/images/certifications/Tableau Course ENG.pdf"
   },
@@ -96,6 +105,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "BINUS University via ICEI",
     year: 2025,
     category: "Artificial Intelligence",
+    tags: ["AI", "Machine Learning", "Foundations"],
     image: "/images/certifications/ICE_AI BINUS.png",
     pdfUrl: "/images/certifications/ICE_AI BINUS.pdf"
   },
@@ -105,6 +115,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "UBx via ICEI",
     year: 2025,
     category: "Deep Learning",
+    tags: ["Computer Vision", "Deep Learning", "Imaging"],
     image: "/images/certifications/Computer Vision_UBx.png",
     pdfUrl: "/images/certifications/Computer Vision_UBx.pdf"
   },
@@ -114,6 +125,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "IBM SkillsBuild",
     year: 2025,
     category: "Foundation Models",
+    tags: ["Classification", "LLM", "IBM Granite"],
     image: "/images/certifications/Skillsbuild IBM_ Classifying Data using IBM Granite.png",
     pdfUrl: "/images/certifications/Skillsbuild IBM_ Classifying Data using IBM Granite.pdf"
   },
@@ -123,6 +135,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Hacktiv8 Indonesia",
     year: 2025,
     category: "Data Analytics",
+    tags: ["Classification", "Summarization", "Analytics"],
     image: "/images/certifications/Data Classification and Summarization - Alden Nabil Wibowo Effendy.png",
     pdfUrl: "/images/certifications/Data Classification and Summarization - Alden Nabil Wibowo Effendy.pdf"
   },
@@ -132,6 +145,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "LinkedIn Learning",
     year: 2025,
     category: "Statistical Literacy",
+    tags: ["Data Literacy", "EDA", "Statistics"],
     image: "/images/certifications/DatLit Exploring and Describing Data_Alden.png",
     pdfUrl: "/images/certifications/DatLit Exploring and Describing Data_Alden.pdf"
   },
@@ -141,6 +155,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "LinkedIn Learning",
     year: 2025,
     category: "Decision Making",
+    tags: ["Critical Thinking", "Problem Solving", "Decisions"],
     image: "/images/certifications/CertificateOfCompletion_Develop Critical Thinking DecisionMaking and ProblemSolving Skills.png",
     pdfUrl: "/images/certifications/CertificateOfCompletion_Develop Critical Thinking DecisionMaking and ProblemSolving Skills.pdf"
   },
@@ -150,6 +165,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "LinkedIn Learning",
     year: 2025,
     category: "Leadership",
+    tags: ["Organization", "Leadership", "Workflow"],
     image: "/images/certifications/CertificateOfCompletion_Improve Your Organizational Skills.png",
     pdfUrl: "/images/certifications/CertificateOfCompletion_Improve Your Organizational Skills.pdf"
   },
@@ -159,6 +175,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "IPB University • Dept. of Statistics",
     year: 2025,
     category: "Academic Instruction",
+    tags: ["Teaching", "Python", "Data Science"],
     image: "/images/certifications/Asprak PSD - Alden Nabil Wibowo.png",
     pdfUrl: "/images/certifications/Asprak PSD - Alden Nabil Wibowo.pdf"
   },
@@ -168,6 +185,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Heroes of Survey • IPB University",
     year: 2024,
     category: "Field & Survey Research",
+    tags: ["Survey Research", "Data Collection", "Fieldwork"],
     image: "/images/certifications/HOS - Alden Nabil Wibowo Effendy.png",
     pdfUrl: "/images/certifications/HOS - Alden Nabil Wibowo Effendy.pdf"
   },
@@ -177,6 +195,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Bimbel Kripton",
     year: 2023,
     category: "Academic Mentorship",
+    tags: ["Tutoring", "Mentorship", "Teaching"],
     image: "/images/certifications/Bimbel Kripton_Alden Nabil.png",
     pdfUrl: "/images/certifications/Bimbel Kripton_Alden Nabil.png"
   }

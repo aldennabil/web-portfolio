@@ -83,11 +83,11 @@ export function SubskillProjectsDialog({
     >
       <div className="subskill-dialog-heading">
         <div>
+          <h2 id="subskill-dialog-title">{localized(skill, lang).text}</h2>
           <span className="meta">
             {lang === 'id' ? 'Proyek terkait' : 'Related projects'} /{' '}
             {projects.length}
           </span>
-          <h2 id="subskill-dialog-title">{localized(skill, lang).text}</h2>
         </div>
         <button
           type="button"

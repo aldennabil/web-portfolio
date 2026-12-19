@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { SKILL_CATEGORIES, RATED_SKILLS } from '../data/skills'
+import { SKILL_CATEGORIES, TECHNICAL_TOOLS } from '../data/skills'
 import { PROJECTS_DATA } from '../data/projects'
 import { projectsForSubskill } from '../lib/project-filters'
 import { WhyMe } from '../components/WhyMe'
 import { ExperienceSection } from '../components/ExperienceSection'
 
-describe('compact Why Me and project evidence', () => {
+describe('Tools & Expertise, skills, and single-scroller credentials', () => {
   it('maps subskills to specific, existing evidence instead of returning an entire category', () => {
     const forecasting = SKILL_CATEGORIES[0].subskills[0]
     const bayesian = SKILL_CATEGORIES[1].subskills[1]
@@ -29,28 +29,33 @@ describe('compact Why Me and project evidence', () => {
     }
   })
 
-  it('preserves supplied scores while leaving added tools unassessed', () => {
-    expect(RATED_SKILLS.find(skill => skill.id === 'cleaning')?.score).toBe(5)
-    expect(
-      RATED_SKILLS.find(skill => skill.id === 'excel')?.score,
-    ).toBeNull()
-    expect(
-      RATED_SKILLS.find(skill => skill.id === 'spss')?.score,
-    ).toBeNull()
-    expect(
-      RATED_SKILLS.filter(skill => skill.kind === 'people').length,
-    ).toBeGreaterThan(1)
+  it('lists SQL, RStudio, and IBM SPSS among the 20 unrated technical tools', () => {
+    const ids = TECHNICAL_TOOLS.map(tool => tool.id)
+    expect(ids).toContain('sql')
+    expect(ids).toContain('rstudio')
+    expect(ids).toContain('spss')
+    expect(ids).toContain('scipy')
+    expect(ids).toContain('xgboost')
+    expect(ids).toContain('lightgbm')
   })
 
-  it('groups toolkit, clickable subskills and credentials in Why Me without duplicate experience credentials', () => {
+  it('renders Tools & Expertise without ratings or nontechnical rows and uses a single horizontal scroller', () => {
     const html = renderToStaticMarkup(
       <WhyMe lang="en" navigate={() => {}} />,
     )
-    expect(html).toContain('My toolkit')
+    expect(html).toContain('Tools &amp; Expertise')
+    expect(html).toContain('tools-grid')
+    expect(html).not.toContain('Self-rated')
+    expect(html).not.toContain('Nontechnical')
     expect(html).toContain('My credentials')
     expect(html).toContain('Where my skills connect')
     expect(html).toContain('aria-haspopup="dialog"')
-    expect(html).not.toContain('Three complementary strengths')
+    expect(html).toContain('role="scrollbar"')
+    expect(html).not.toContain('rail-controls')
+    expect(html).not.toContain('Scroll to see more')
+    expect(html).toContain('credential-card-link')
+    expect(html).toContain('credential-tags')
+    expect(html).not.toContain('View credential')
 
     const experience = renderToStaticMarkup(
       <ExperienceSection lang="en" navigate={() => {}} />,

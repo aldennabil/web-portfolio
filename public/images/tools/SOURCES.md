@@ -4,4 +4,6 @@ Source: Simple Icons 11.15.0, https://github.com/simple-icons/simple-icons/tree/
 
 Python, R, PostgreSQL, Power BI and Tableau SVGs are stored locally. Fill colors are adapted for contrast. No runtime icon-service requests are required.
 
-Additional local marks: Excel, pandas, NumPy, scikit-learn, Streamlit, Jupyter, Git, Docker and Redis, from the same Simple Icons release.
+Additional Simple Icons marks: Excel, pandas, NumPy, scikit-learn, Streamlit, Jupyter, Git, Docker and Redis.
+
+Additional custom local vector marks created for this portfolio: SQL (`sql.svg`), RStudio (`rstudio.svg`), IBM SPSS (`spss.svg`), SciPy (`scipy.svg`), XGBoost (`xgboost.svg`), and LightGBM (`lightgbm.svg`).

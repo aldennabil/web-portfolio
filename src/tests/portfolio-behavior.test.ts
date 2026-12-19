@@ -30,11 +30,34 @@ describe('portfolio navigation and content', () => {
     ).toBe('?project=gammafest&lang=id&utm_source=cv')
     expect(parseLocation('?project=missing&lang=xx', 'id')).toEqual({
       lang: 'id',
+      page: 'home',
       projectId: 'missing',
+      postSlug: null,
+    })
+    expect(parseLocation('?page=projects&lang=en', 'en')).toEqual({
+      lang: 'en',
+      page: 'projects',
+      projectId: null,
+      postSlug: null,
+    })
+    expect(parseLocation('?page=activities&lang=id', 'en')).toEqual({
+      lang: 'id',
+      page: 'activities',
+      projectId: null,
+      postSlug: null,
+    })
+    expect(parseLocation('?page=blog&post=hello&lang=id', 'en')).toEqual({
+      lang: 'id',
+      page: 'blog',
+      projectId: null,
+      postSlug: 'hello',
     })
     expect(
       locationHref('?project=gammafest&lang=id', { projectId: null }),
     ).toBe('?lang=id')
+    expect(
+      locationHref('?page=projects&lang=en', { page: 'home' }),
+    ).toBe('?lang=en')
   })
 
   it('returns a coherent English fallback with the actual content language', () => {

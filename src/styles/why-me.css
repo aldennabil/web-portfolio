@@ -1,317 +1,189 @@
-/* Compact skills and plain project-evidence cards. */
-.hero-intersections {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 24px;
-}
-
-.simple-intersection {
-  padding: 15px 13px;
-  min-height: 56px;
-  display: flex;
-  align-items: center;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 4px;
-  color: var(--text-display);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.simple-intersection:hover {
-  border-color: var(--border-medium);
-}
-
-.profile-socials {
-  padding: 14px 16px 0;
-}
-
-.social-card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-}
-
-.social-card {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 8px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 4px;
-  font-size: 10px;
-  min-width: 0;
-}
-
-.social-card > span:last-child {
-  margin-left: auto;
-  color: var(--text-muted);
-  font-size: 10px;
-}
-
-.social-card:hover {
-  border-color: var(--border-medium);
-}
-
-.profile-location {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  color: var(--text-muted);
-  margin-top: 12px;
-  white-space: nowrap;
-}
-
-.identity-record {
-  padding-top: 14px;
-}
-
+/* hallmark-v2 | theme: swiss-studio-light (preview-v2) | mode: experience */
+/* Tools & Expertise: 20 technical tools (logo + text, no ratings), 3 skill intersections, and subskill dialog. */
 .why-me-section {
-  border-top: 1px solid var(--border-subtle);
-  margin-top: 52px;
-  padding-top: 38px;
-  scroll-margin-top: 110px;
-}
-
-.why-me-heading h2 {
-  font-size: 44px;
-  margin-bottom: 30px;
+  padding-block: var(--space-12) var(--space-12);
+  scroll-margin-top: 104px;
 }
 
 .why-me-section .skill-toolkit {
   margin-top: 0;
 }
 
-.why-me-section .subheading {
-  margin-bottom: 14px;
-  align-items: center;
-}
-
-.why-me-section .subheading h3,
-.why-me-section .archive-heading h3 {
-  font: 500 26px/1.2 var(--font-display);
-  letter-spacing: -0.03em;
-  color: var(--text-display);
-  margin: 0;
-}
-
-.toolkit-score-note {
-  font-size: 10px;
-  color: var(--text-muted);
-}
-
-.toolkit-row {
-  margin-bottom: 12px;
-}
-
-.toolkit-row-label {
-  font: 400 10px/1.5 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin: 0 0 7px;
-  min-height: 20px;
-}
-
-.compact-rail {
-  position: relative;
-}
-
-.compact-rail .rail-toolbar {
-  position: absolute;
-  right: 0;
-  top: -28px;
-  margin: 0;
-  height: 22px;
-}
-
-.compact-rail .rail-toolbar > .meta {
-  display: none;
-}
-
-.compact-rail .rail-controls {
-  gap: 5px;
-}
-
-.compact-rail .rail-controls button {
-  width: 26px;
-  height: 22px;
-  font-size: 14px;
-}
-
-.toolkit-rail .rail-track {
-  grid-auto-columns: 165px;
-  gap: 8px;
-  padding-bottom: 6px;
-}
-
-.rated-skill.compact-skill {
-  padding: 8px 10px;
-  height: 64px;
-  min-height: 64px;
-  max-height: 64px;
+.tools-grid {
   display: grid;
-  grid-template-columns: 19px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  border-radius: 4px;
-}
-
-.compact-skill-mark {
-  width: 19px;
-  height: 19px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.compact-skill-mark img {
-  max-width: 19px;
-  max-height: 19px;
-  object-fit: contain;
-}
-
-.compact-skill-mark > span {
-  font: 9px var(--font-mono);
-  color: var(--text-muted);
-}
-
-.compact-skill h4 {
-  font: 500 10.5px/1.35 var(--font-sans);
-  color: var(--text-display);
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: var(--space-2);
+  list-style: none;
   margin: 0;
-  letter-spacing: 0;
-  overflow-wrap: anywhere;
-}
-
-.compact-skill .rating-value {
-  font-size: 9px;
-  color: var(--accent-primary);
-}
-
-.compact-skill .unrated {
-  font: 8px var(--font-sans);
-  color: var(--text-muted);
-}
-
-.why-me-section .rating-guide {
-  margin-top: 0;
-}
-
-.why-me-section .rating-guide summary {
-  padding-block: 6px;
-}
-
-.why-me-section .competency-section {
-  margin-top: 28px;
-}
-
-.why-me-section .intersection-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  overflow: visible;
   padding: 0;
 }
 
-.why-me-section .intersection-card {
-  padding: 18px 20px;
-  min-height: 0;
-  display: block;
-  background: transparent;
+.tool-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: border-color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tool-chip:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.tool-chip-mark {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--bg-media-light);
+  border: 1px solid var(--border-subtle);
+}
+
+.tool-chip-mark img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.tool-chip-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-display);
+  line-height: 1.3;
+}
+
+/* Competency intersections */
+.competency-section {
+  margin-top: var(--space-8);
+}
+
+.competency-section .subheading h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-display);
+}
+
+.intersection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.intersection-card {
+  padding: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
   scroll-margin-top: 115px;
 }
 
 .intersection-card h4 {
-  font: 500 23px/1.2 var(--font-display);
-  letter-spacing: -0.025em;
-  color: var(--text-display);
-  margin: 0 0 14px;
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 0 0 var(--space-3);
 }
 
-.why-me-section .subskill-list {
+.subskill-list {
+  list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.why-me-section .subskill-list li {
-  padding: 0;
-  font-size: 12px;
+.subskill-list li {
+  border-top: 1px solid var(--border-subtle);
 }
 
 .subskill-list button {
   display: flex;
   width: 100%;
-  gap: 16px;
+  gap: var(--space-3);
   align-items: center;
   justify-content: space-between;
   text-align: left;
   border: 0;
   background: none;
-  padding: 10px 0;
+  padding: var(--space-2) 0;
   color: var(--text-body);
-  font: 11px/1.5 var(--font-sans);
-  min-height: 39px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  min-height: 36px;
+  transition: color 150ms ease;
 }
 
 .subskill-list button:hover {
-  color: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .subskill-list button > span:last-child {
-  color: var(--text-muted);
+  color: var(--accent-primary);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.why-me-section .credentials {
-  margin-top: 30px;
-  padding-top: 24px;
+.subskill-list button:hover > span:last-child {
+  transform: translate(2px, -2px);
 }
 
-.why-me-section .credentials .rail-toolbar {
-  margin-top: 12px;
-}
-
+/* Subskill modal dialog */
 .subskill-dialog {
-  width: min(660px, calc(100vw - 32px));
-  max-height: calc(100dvh - 48px);
-  padding: 24px;
-  border: 1px solid var(--border-medium);
-  border-radius: 6px;
-  background: var(--bg-canvas);
+  width: min(660px, calc(100% - var(--space-8)));
+  max-height: calc(100dvh - var(--space-12));
+  padding: var(--space-7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
   color: var(--text-body);
+  box-shadow: var(--shadow-dialog);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .subskill-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.74);
+  background: var(--bg-backdrop);
 }
 
 .subskill-dialog-heading {
   display: flex;
   align-items: start;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 22px;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
 }
 
 .subskill-dialog-heading h2 {
-  font-size: 30px;
-  margin-top: 10px;
+  font-size: 28px;
+}
+
+.subskill-dialog-heading .meta {
+  margin-top: var(--space-2);
 }
 
 .subskill-dialog-heading > button {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   padding: 0;
-  background: var(--bg-surface);
+  background: var(--bg-canvas);
   color: var(--text-display);
-  border: 1px solid var(--border-medium);
-  border-radius: 4px;
-  font-size: 22px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  font-size: 20px;
   line-height: 1;
+}
+
+.subskill-dialog-heading > button:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .subskill-projects {
@@ -326,16 +198,16 @@
 
 .subskill-projects a {
   display: block;
-  padding: 18px 0;
+  padding: var(--space-4) 0;
 }
 
 .subskill-project-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  font-size: 15px;
-  font-weight: 500;
+  gap: var(--space-4);
+  font-size: 16px;
+  font-weight: 700;
   color: var(--text-display);
 }
 
@@ -344,179 +216,41 @@
 }
 
 .subskill-projects p {
-  font-size: 12px;
-  margin: 8px 0;
+  font-size: 13px;
+  color: var(--text-body);
+  margin: var(--space-2) 0;
 }
 
-.subskill-projects .meta {
-  font-size: 9px;
-}
-
-@media (max-width: 900px) {
-  .header-inner {
-    gap: 18px;
-  }
-
-  .site-header nav {
-    gap: 16px;
-  }
-
-  .social-card {
-    font-size: 9px;
-    gap: 5px;
-  }
-
-  .profile-socials {
-    padding-inline: 12px;
-  }
-
-  .profile-location {
-    font-size: 9px;
-  }
-
-  .hero-intersections {
-    gap: 8px;
-  }
-
-  .simple-intersection {
-    padding: 12px 10px;
-    font-size: 11px;
-  }
-
-  .why-me-section .intersection-card {
-    padding: 17px;
+@media (max-width: 960px) {
+  .intersection-card {
+    padding: var(--space-5);
   }
 
   .intersection-card h4 {
-    font-size: 21px;
+    font-size: 19px;
   }
 }
 
-@media (max-width: 600px) {
-  .hero-intersections {
-    gap: 7px;
-  }
-
-  .simple-intersection {
-    font-size: 10px;
-    min-height: 60px;
-    padding: 11px 9px;
-  }
-
-  .identity {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-  }
-
-  .portrait-wrap {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    min-height: 310px;
-  }
-
-  .portrait-wrap img {
-    object-fit: cover;
-    height: 100%;
-  }
-
-  .profile-socials {
-    grid-column: 2;
-    grid-row: 1;
-    padding: 12px 12px 0;
-  }
-
-  .social-card {
-    font-size: 9px;
-    padding: 9px 6px;
-    gap: 5px;
-  }
-
-  .social-card svg {
-    width: 12px;
-    height: 12px;
-    flex: none;
-  }
-
-  .social-card > span:last-child {
-    display: none;
-  }
-
-  .profile-location {
-    font-size: 9px;
-    gap: 4px;
-    margin-top: 9px;
-    white-space: normal;
-  }
-
-  .identity-record {
-    grid-column: 2;
-    grid-row: 2;
-    padding: 12px;
-  }
-
+@media (max-width: 720px) {
   .why-me-section {
-    margin-top: 36px;
-    padding-top: 28px;
+    padding-block: var(--space-12) var(--space-12);
+    scroll-margin-top: 148px;
   }
 
-  .why-me-heading h2 {
-    font-size: 36px;
-    margin-bottom: 25px;
-  }
-
-  .why-me-section .subheading h3,
-  .why-me-section .archive-heading h3 {
-    font-size: 25px;
-  }
-
-  .toolkit-rail .rail-track {
-    grid-auto-columns: 155px;
-    gap: 8px;
-  }
-
-  .toolkit-score-note {
-    font-size: 9px;
+  .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .why-me-section .intersection-grid {
-    grid-template-columns: 1fr;
-    grid-auto-flow: row;
-    gap: 12px;
-    overflow: visible;
-  }
-
-  .why-me-section .intersection-card {
-    padding: 18px;
-  }
-
-  .intersection-card h4 {
-    font-size: 24px;
-  }
-
-  .subskill-list button {
-    font-size: 12px;
-    min-height: 41px;
-  }
-
-  .why-me-section .credentials {
-    margin-top: 26px;
-    padding-top: 22px;
-  }
-
-  .why-me-section .rating-guide summary {
-    font-size: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 
   .subskill-dialog {
-    padding: 20px;
+    padding: var(--space-5);
   }
 
   .subskill-dialog-heading h2 {
-    font-size: 26px;
-  }
-
-  .site-header nav {
-    gap: 8px;
-    font-size: 10px;
+    font-size: 24px;
   }
 }

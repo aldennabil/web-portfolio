@@ -29,13 +29,15 @@ npm.cmd run build
 
 A missing artifact, duplicate ID, or removed existing project fails synchronization before `src/data/projects.ts` is overwritten.
 
-## 3. Skills, Experience, and Credentials
+## 3. Tools, Skills, Blog, Experience, Activities, and Credentials
 
-- **Skill categories & subskills (`src/data/skills.ts`)**: `SKILL_CATEGORIES` defines the three intersections (`Data Science & ML`, `Statistics & Risk`, `BI & Data Systems`) and 15 subskills. Each subskill maps an explicit list of `projectIds` specific to that method for `SubskillProjectsDialog` (keep its `onClose` callback stable across renders).
-- **Skill toolkit (`src/data/skills.ts`)**: `RATED_SKILLS` holds 35 entries (28 technical/tool entries and 7 interpersonal entries). Ten ratings were supplied directly by Alden: Python 4, R 4, EDA 4, Data cleaning 5, Forecasting 4, ETL 4, SQL 3, PostgreSQL 3, Dashboard development 3, Team leadership 4. All other entries use `score: null` and display `Unrated`. Do not infer additional numeric scores. Tool SVGs live under `public/images/tools/` with `LICENSE.md` and `SOURCES.md`.
-- **Profile (`src/data/profile.ts`)**: Maintains contact email, LinkedIn, Instagram (`https://instagram.com/aldennabilwe`), GitHub, Greater Jakarta location, CV path, and avatar path. Hero `intro` copy in `src/i18n/messages.ts` must stay at or below 30 words in both EN and ID.
-- **Experience (`src/data/experience.ts`)**: Includes teaching appointments and organizational leadership only; coursework collaborations such as DEKA and FinSight stay under Projects.
-- **Credentials (`src/data/certifications.ts`)**: Maintains certificate titles, issuers, years, featured flags, image previews, and PDF links.
+- **Technical tools (`src/data/skills.ts`)**: `TECHNICAL_TOOLS` holds 20 unrated tools across languages, libraries, BI/analytics software, and platforms (including SQL, RStudio, IBM SPSS, SciPy, XGBoost, and LightGBM). Every tool has a matching SVG in `public/images/tools/`. Nontechnical skills and numeric ratings are omitted.
+- **Skill categories & subskills (`src/data/skills.ts`)**: `SKILL_CATEGORIES` defines the three intersections (`Data Science & ML`, `Statistics & Risk`, `BI & Data Systems`) and 15 subskills mapped to specific `projectIds` for `SubskillProjectsDialog`.
+- **Blog (`src/data/blog.ts`)**: Add personal articles to `BLOG_POSTS` using `{ slug, title: { en, id? }, summary: { en, id? }, date, readingMinutes, tags, body: { en, id? } }`. When empty, `BlogPage` displays an honest "Articles coming soon" notice.
+- **Profile (`src/data/profile.ts`)**: Maintains contact email, LinkedIn, Instagram, Medium, GitHub, Greater Jakarta location, CV path, and avatar path. Hero `intro` copy in `src/i18n/messages.ts` must stay at or below 30 words in both EN and ID.
+- **Experience (`src/data/experience.ts`)**: Contains professional work/internship experience only (currently the BRIN Data Engineer Intern entry at the NAVIGASI Platform). Coursework collaborations stay under Projects.
+- **Activities (`src/data/activities.ts`)**: Contains chronological teaching assistantship, student organization, and committee roles (Teaching Assistant first by `startDate`). To add an organization photo, save the image under `public/images/activities/<id>.jpg` and set `image: '/images/activities/<id>.jpg'` (plus optional `imageAlt`) on that item.
+- **Credentials (`src/data/certifications.ts`)**: Maintains certificate titles, issuers, years, 2 to 3 concise `tags`, featured flags, image previews (A4 horizontal), and PDF links. Whole cards link directly to the certificate file.
 
 ## 4. Local Preview and Browser Checks
 

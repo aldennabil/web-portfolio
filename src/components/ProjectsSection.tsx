@@ -2,8 +2,10 @@ import { Locale } from '../types'
 import { PROJECTS_DATA } from '../data/projects'
 import { messages } from '../i18n/messages'
 import { Navigate } from '../hooks/usePortfolioLocation'
+import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
 import { ProjectSpotlight } from './ProjectSpotlight'
-import { ProjectArchive } from './ProjectArchive'
+
+const FEATURED_IDS = ['gammafest', 'finsight'] as const
 
 export function ProjectsSection({
   lang,
@@ -13,36 +15,50 @@ export function ProjectsSection({
   navigate: Navigate
 }) {
   const t = messages(lang)
-  const selected = PROJECTS_DATA.filter(p => p.portfolio?.spotlightOrder).sort(
-    (a, b) => a.portfolio!.spotlightOrder! - b.portfolio!.spotlightOrder!,
-  )
+  const { ref, revealProps } = useRevealOnScroll<HTMLElement>()
+  const featured = FEATURED_IDS.map(id =>
+    PROJECTS_DATA.find(project => project.id === id),
+  ).filter((project): project is NonNullable<typeof project> => Boolean(project))
+  const allProjectsHref = `?page=projects&lang=${lang}`
 
   return (
     <section
+      ref={ref}
       id="projects"
-      className="page-section"
+      className="page-section band-dark reveal-section"
       aria-labelledby="projects-title"
       tabIndex={-1}
+      {...revealProps}
     >
-      <div className="section-heading">
-        <span className="section-number meta">02 / {t.projects}</span>
-        <h2 id="projects-title">
-          {t.selectedTitle}
-          <span className="heading-dot">.</span>
-        </h2>
+      <div className="container">
+        <div className="section-heading section-heading-row">
+          <h2 id="projects-title">
+            {t.featuredProjects}
+            <span className="heading-dot">.</span>
+          </h2>
+          <a
+            className="text-link section-action-link"
+            href={allProjectsHref}
+            onClick={event => navigate(allProjectsHref, event)}
+          >
+            <span>
+              {t.viewAllProjects} ({PROJECTS_DATA.length})
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="spotlight-grid">
+          {featured.map((project, index) => (
+            <ProjectSpotlight
+              key={project.id}
+              project={project}
+              index={index}
+              lang={lang}
+              navigate={navigate}
+            />
+          ))}
+        </div>
       </div>
-      <div className="spotlight-grid">
-        {selected.map((project, index) => (
-          <ProjectSpotlight
-            key={project.id}
-            project={project}
-            index={index}
-            lang={lang}
-            navigate={navigate}
-          />
-        ))}
-      </div>
-      <ProjectArchive lang={lang} navigate={navigate} />
     </section>
   )
 }

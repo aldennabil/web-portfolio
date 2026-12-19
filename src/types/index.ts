@@ -1,3 +1,5 @@
+export type PageView = 'home' | 'projects' | 'activities' | 'blog';
+
 export interface Profile {
   fullName: string;
   roleTitle: string;
@@ -13,6 +15,23 @@ export interface Profile {
   medium: string;
   resumePath: string;
   avatarPath: string;
+}
+
+export interface TechnicalTool {
+  id: string;
+  name: string;
+  logo: string;
+  category: 'language' | 'library' | 'software' | 'platform';
+}
+
+export interface BlogPost {
+  slug: string;
+  title: LocalizedText;
+  summary: LocalizedText;
+  date: string;
+  readingMinutes: number;
+  tags: string[];
+  body: LocalizedText;
 }
 
 export interface ProjectArtifacts {
@@ -78,6 +97,7 @@ export interface Certification {
   issuer: string;
   year: number;
   category: string;
+  tags?: string[];
   image: string;
   pdfUrl?: string;
   isFeatured?: boolean;
@@ -94,5 +114,20 @@ export interface Experience {
   highlights: string[];
   badgeText: string;
   badgeGradient: string;
+  logo?: string;
   gallery?: string[];
+}
+
+export interface Activity {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  startDate: string; // YYYY-MM for chronological ordering
+  category: 'teaching' | 'organization' | 'committee';
+  summary: string;
+  highlights: string[];
+  image?: string;
+  imageAlt?: string;
+  logo?: string;
 }

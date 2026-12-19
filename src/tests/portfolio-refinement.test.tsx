@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { SKILL_CATEGORIES, RATED_SKILLS } from '../data/skills'
+import { SKILL_CATEGORIES, TECHNICAL_TOOLS } from '../data/skills'
 import { PROJECTS_DATA } from '../data/projects'
 import { archiveProjects, ARCHIVE_CATEGORIES } from '../lib/project-filters'
 import { Navbar } from '../components/Navbar'
 import { ExperienceSection } from '../components/ExperienceSection'
+import { ActivitiesPage } from '../components/ActivitiesPage'
+import { ProjectsSection } from '../components/ProjectsSection'
+import { Hero } from '../components/Hero'
 import { messages } from '../i18n/messages'
 
-describe('portfolio refinement', () => {
+describe('portfolio restructure', () => {
   it('offers five category controls that partition the full archive without losing projects', () => {
     expect(ARCHIVE_CATEGORIES.map(c => c.id)).toEqual([
       'all',
@@ -31,21 +34,18 @@ describe('portfolio refinement', () => {
     ).toBe(true)
   })
 
-  it('exposes three intersections with usable subskills and valid evidence links', () => {
+  it('exposes three intersections and 20 technical tools with SVG logos', () => {
     expect(SKILL_CATEGORIES).toHaveLength(3)
     const ids = new Set(PROJECTS_DATA.map(p => p.id))
     for (const category of SKILL_CATEGORIES) {
       expect(category.subskills.length).toBeGreaterThanOrEqual(3)
       expect(category.projectIds.every(id => ids.has(id))).toBe(true)
     }
-    for (const skill of RATED_SKILLS) {
-      expect(
-        skill.score === null || (skill.score >= 1 && skill.score <= 5),
-      ).toBe(true)
-    }
+    expect(TECHNICAL_TOOLS).toHaveLength(20)
+    expect(TECHNICAL_TOOLS.every(t => Boolean(t.logo))).toBe(true)
   })
 
-  it('keeps the personal overview within the requested 30 words in both languages', () => {
+  it('keeps the personal overview within 30 words in both languages', () => {
     for (const lang of ['en', 'id'] as const) {
       expect(
         messages(lang).intro.trim().split(/\s+/).length,
@@ -53,25 +53,66 @@ describe('portfolio refinement', () => {
     }
   })
 
-  it('identifies the full name and student status without the old monogram', () => {
+  it('renders About, Projects, Activities, Blog, and Contact in the floating navbar', () => {
     const html = renderToStaticMarkup(
       <Navbar
         lang="en"
+        activePage="home"
         navigate={() => {}}
         languageHref={lang => `?lang=${lang}`}
       />,
     )
     expect(html).toContain('Alden Nabil Wibowo Effendy')
     expect(html).toContain('Student')
+    expect(html).toContain('About')
+    expect(html).toContain('Projects')
+    expect(html).toContain('Activities')
+    expect(html).toContain('Blog')
+    expect(html).toContain('Contact')
     expect(html).not.toContain('brand-monogram')
   })
 
-  it('keeps coursework collaborations out of the experience presentation', () => {
+  it('renders exactly two featured projects (Gammafest and FinSight) on Home', () => {
+    const html = renderToStaticMarkup(
+      <ProjectsSection lang="en" navigate={() => {}} />,
+    )
+    expect(html).toContain('Football Outcome')
+    expect(html).toContain('FinSight')
+    expect(html).toContain('?page=projects&amp;lang=en')
+    expect(html).not.toContain('Four projects. Different problems')
+  })
+
+  it('renders only BRIN and Looking for Opportunity in Work Experience with a link to Activities', () => {
     const html = renderToStaticMarkup(
       <ExperienceSection lang="en" navigate={() => {}} />,
     )
+    expect(html).toContain('BRIN')
+    expect(html).toContain('NAVIGASI')
+    expect(html).toContain('Looking for Opportunity')
+    expect(html).toContain('#contact')
+    expect(html).toContain('?page=activities&amp;lang=en')
     expect(html).not.toContain('DEKA')
     expect(html).not.toContain('FinSight')
-    expect(html).toContain('Teaching Assistant')
+    expect(html).not.toContain('Teaching Assistant')
+    expect(html).toContain('experience-grid--single')
+  })
+
+  it('renders the IPB University PNG logo in the Hero Education card', () => {
+    const html = renderToStaticMarkup(<Hero lang="en" navigate={() => {}} />)
+    expect(html).toContain('/images/ipb-logo.png')
+    expect(html).toContain('IPB University')
+  })
+
+  it('renders the chronological Activities page with Teaching Assistant first', () => {
+    const html = renderToStaticMarkup(
+      <ActivitiesPage lang="en" navigate={() => {}} />,
+    )
+    const taIndex = html.indexOf('Teaching Assistant')
+    const gsbIndex = html.indexOf('Gamma Sigma Beta')
+    expect(taIndex).toBeGreaterThan(-1)
+    expect(gsbIndex).toBeGreaterThan(taIndex)
+    expect((html.match(/class="activity-item"/g) ?? []).length).toBe(6)
+    expect(html).toContain('activity-media')
+    expect(html).toContain('activity-description')
   })
 })

@@ -4,6 +4,19 @@ import { localized } from '../lib/portfolio-content'
 import { Navigate } from '../hooks/usePortfolioLocation'
 import { ProjectImage } from './ProjectImage'
 
+function artifactBadge(label: string, url: string) {
+  const lower = url.toLowerCase()
+  if (lower.includes('github.com')) return 'REPO'
+  if (label === 'Application' || label === 'Aplikasi') return 'APP'
+  if (lower.endsWith('.ipynb')) return 'IPYNB'
+  if (lower.endsWith('.pdf')) return 'PDF'
+  if (lower.endsWith('.html') || lower.endsWith('.htm')) return 'HTML'
+  if (lower.endsWith('.xlsx') || lower.endsWith('.csv')) return 'DATA'
+  if (lower.endsWith('.pptx')) return 'SLIDES'
+  if (/\.(png|jpe?g|webp|svg)$/i.test(lower)) return 'IMG'
+  return 'LINK'
+}
+
 export default function CaseStudyView({
   project,
   lang,
@@ -14,23 +27,37 @@ export default function CaseStudyView({
   navigate: Navigate
 }) {
   const t = messages(lang)
-  const home = `?lang=${lang}#projects`
+  const projectsHome = `?page=projects&lang=${lang}`
 
   if (!project) {
     return (
-      <div className="not-found">
-        <span className="meta">404</span>
-        <h1>{t.notFound}</h1>
-        <p>{t.notFoundNote}</p>
-        <a className="button" href={home} onClick={e => navigate(home, e)}>
-          {t.back}
-        </a>
+      <div className="band-light">
+        <div className="container">
+          <div className="not-found">
+            <h1>404: {t.notFound}</h1>
+            <p>{t.notFoundNote}</p>
+            <a
+              className="button"
+              href={projectsHome}
+              onClick={e => navigate(projectsHome, e)}
+            >
+              {t.back}
+            </a>
+          </div>
+        </div>
       </div>
     )
   }
 
   const editorial = project.portfolio!
   const caption = editorial.caption ? localized(editorial.caption, lang) : null
+  const contributionText = editorial.contribution
+    ? localized(editorial.contribution, lang)
+    : null
+  const findingsText = localized(
+    editorial.results ?? { en: project.results },
+    lang,
+  )
 
   const block = (title: string, value?: LocalizedText) => {
     if (!value?.en) return null
@@ -62,70 +89,121 @@ export default function CaseStudyView({
     artifacts.push({ label: 'Research report', url: project.paperUrl })
   }
 
+  const gallery = project.gallery ?? []
+
   return (
-    <article className="case-study">
-      <a
-        className="text-link case-back"
-        href={home}
-        onClick={e => navigate(home, e)}
-      >
-        ← {t.back}
-      </a>
-      <header className="case-header">
-        <div className="meta">
-          {localized(editorial.status, lang).text} / {project.period}
-        </div>
-        <h1>{project.title}</h1>
-        <p className="case-deck">{localized(editorial.summary, lang).text}</p>
-        <div className="case-tags">
-          {project.tags.map(tag => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-      </header>
-      <div className="case-layout">
-        <div className="case-main">
-          <figure>
-            <a
-              href={project.image}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t.figure}
-            >
-              <ProjectImage src={project.image} alt={project.title} eager />
-            </a>
-            {caption && (
-              <figcaption lang={caption.lang}>
-                {caption.fallback && <span>{t.fallback} </span>}
-                {caption.text}
-              </figcaption>
+    <div className="band-light">
+      <div className="container">
+        <article className="case-study view-stage">
+          <a
+            className="text-link case-back"
+            href={projectsHome}
+            onClick={e => navigate(projectsHome, e)}
+          >
+            ← {t.back}
+          </a>
+
+          <header className="case-header-grid">
+            <div className="case-header-copy">
+              <h1>{project.title}</h1>
+              <div className="meta">
+                {localized(editorial.status, lang).text} / {project.period}
+              </div>
+              <p className="case-deck">
+                {localized(editorial.summary, lang).text}
+              </p>
+              <div className="case-tags">
+                {project.tags.map(tag => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            </div>
+            <figure className="case-cover-figure">
+              <a
+                href={project.image}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t.figure}
+              >
+                <ProjectImage src={project.image} alt={project.title} eager />
+              </a>
+              {caption && (
+                <figcaption lang={caption.lang}>
+                  {caption.fallback && <span>{t.fallback} </span>}
+                  {caption.text}
+                </figcaption>
+              )}
+            </figure>
+          </header>
+
+          <section className="case-summary-strip" aria-label={t.outcome}>
+            {contributionText && (
+              <div className="case-summary-item">
+                <h2>{t.role}</h2>
+                <p lang={contributionText.lang}>{contributionText.text}</p>
+              </div>
             )}
-          </figure>
-          {block(t.problem, editorial.problem ?? { en: project.problem })}
-          {block(t.role, editorial.contribution)}
-          {block(t.team, editorial.teamContribution)}
-          {block(t.method, editorial.methodology ?? { en: project.methodology })}
-          {block(t.findings, editorial.results ?? { en: project.results })}
-          {block(t.limitations, editorial.limitations)}
-        </div>
-        <aside className="case-sources">
-          <span className="meta">{t.sources}</span>
-          {artifacts.length ? (
-            <ul>
-              {artifacts.map((a, i) => (
-                <li key={`${a.url}-${i}`}>
-                  <a href={a.url} target="_blank" rel="noreferrer">
-                    {a.label}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>{t.noSources}</p>
-          )}
-        </aside>
+            <div className="case-summary-item">
+              <h2>{t.outcome}</h2>
+              <p lang={findingsText.lang}>{findingsText.text}</p>
+            </div>
+          </section>
+
+          <div className="case-layout">
+            <div className="case-main">
+              {block(t.problem, editorial.problem ?? { en: project.problem })}
+              {block(
+                t.method,
+                editorial.methodology ?? { en: project.methodology },
+              )}
+              {block(t.team, editorial.teamContribution)}
+              {block(t.limitations, editorial.limitations)}
+              {gallery.length > 0 && (
+                <section className="case-block">
+                  <h2>{t.outputGallery}</h2>
+                  <div className="case-gallery-grid">
+                    {gallery.map((imgUrl, index) => (
+                      <a
+                        key={imgUrl}
+                        className="case-gallery-item"
+                        href={imgUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} ${t.outputGallery} ${index + 1}`}
+                      >
+                        <ProjectImage
+                          src={imgUrl}
+                          alt={`${project.title} output ${index + 1}`}
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+            <aside className="case-sources">
+              <span className="case-sources-title">{t.sources}</span>
+              {artifacts.length ? (
+                <ul>
+                  {artifacts.map((a, i) => (
+                    <li key={`${a.url}-${i}`}>
+                      <a href={a.url} target="_blank" rel="noreferrer">
+                        <span className="artifact-kind-badge">
+                          {artifactBadge(a.label, a.url)}
+                        </span>
+                        <span className="artifact-label">{a.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{t.noSources}</p>
+              )}
+            </aside>
+          </div>
+        </article>
       </div>
-    </article>
+    </div>
   )
 }

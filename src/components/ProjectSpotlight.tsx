@@ -34,18 +34,18 @@ export function ProjectSpotlight({
         <ProjectImage src={project.image} alt={project.title} />
       </a>
       <div className="spotlight-content">
-        <div className="project-meta meta">
-          <span>
-            0{index + 1} / {localized(editorial.status, lang).text}
-          </span>
-          <span>{project.period}</span>
-        </div>
         <h3>
           <a href={href} onClick={e => navigate(href, e)}>
             {projectSummary(project, lang).text}
           </a>
         </h3>
         <p className="project-name">{project.title}</p>
+        <div className="project-meta meta">
+          <span>
+            0{index + 1} / {localized(editorial.status, lang).text}
+          </span>
+          <span>{project.period}</span>
+        </div>
         {editorial.contribution && (
           <p className="contribution">
             <span className="field-label">{t.role}</span>

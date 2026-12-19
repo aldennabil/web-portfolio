@@ -1,24 +1,63 @@
-import { Locale } from '../types'
+import { Locale, PageView } from '../types'
 import { messages } from '../i18n/messages'
 import { Navigate } from '../hooks/usePortfolioLocation'
 
 export function Navbar({
   lang,
+  activePage = 'home',
+  hasProject = false,
+  hasPost = false,
   navigate,
   languageHref,
 }: {
   lang: Locale
+  activePage?: PageView
+  hasProject?: boolean
+  hasPost?: boolean
   navigate: Navigate
   languageHref: (lang: Locale) => string
 }) {
   const t = messages(lang)
-  const home = `?lang=${lang}#about`
-  const navItems = [
-    { id: 'why-me', label: t.whyMe },
-    ...(['projects', 'experience', 'contact'] as const).map(id => ({
-      id,
-      label: t[id],
-    })),
+  const home = `?lang=${lang}`
+  const navItems: Array<{
+    id: string
+    label: string
+    href: string
+    current?: 'page'
+  }> = [
+    {
+      id: 'about',
+      label: t.about,
+      href: `?lang=${lang}`,
+      current:
+        activePage === 'home' && !hasProject && !hasPost ? 'page' : undefined,
+    },
+    {
+      id: 'projects',
+      label: t.projects,
+      href: `?page=projects&lang=${lang}`,
+      current: activePage === 'projects' || hasProject ? 'page' : undefined,
+    },
+    {
+      id: 'activities',
+      label: t.activities,
+      href: `?page=activities&lang=${lang}`,
+      current:
+        activePage === 'activities' && !hasProject && !hasPost
+          ? 'page'
+          : undefined,
+    },
+    {
+      id: 'blog',
+      label: t.blog,
+      href: `?page=blog&lang=${lang}`,
+      current: activePage === 'blog' || hasPost ? 'page' : undefined,
+    },
+    {
+      id: 'contact',
+      label: t.contact,
+      href: `?lang=${lang}#contact`,
+    },
   ]
 
   return (
@@ -39,8 +78,9 @@ export function Navbar({
           {navItems.map(item => (
             <a
               key={item.id}
-              href={`?lang=${lang}#${item.id}`}
-              onClick={event => navigate(`?lang=${lang}#${item.id}`, event)}
+              href={item.href}
+              aria-current={item.current}
+              onClick={event => navigate(item.href, event)}
             >
               {item.label}
             </a>

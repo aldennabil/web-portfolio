@@ -54,6 +54,14 @@ export function syncProjects() {
     artifacts.extraUrls = artifacts.extraUrls!.filter(item => item.label !== 'Project image')
     const image = portfolio.image ?? cover ?? fm.image
     if (portfolio.image && !fs.existsSync(path.join(publicRoot, portfolio.image))) errors.push(`Missing editorial image: ${portfolio.image}`)
+    const galleryDir = path.join(publicRoot, 'images', 'projects', fm.id)
+    const gallery = fs.existsSync(galleryDir)
+      ? fs
+          .readdirSync(galleryDir)
+          .filter(name => /\.(png|jpe?g|webp)$/i.test(name))
+          .sort((a, b) => a.localeCompare(b))
+          .map(name => `/images/projects/${fm.id}/${name}`)
+      : []
     const record: Project = {
       id: fm.id, title: plainText(fm.title), category: fm.category, period: fm.period,
       summary: portfolio.summary.en, summaryId: portfolio.summary.id,
@@ -62,6 +70,7 @@ export function syncProjects() {
       results: portfolio.results?.en ?? sections.results ?? '',
       tags: fm.tags ?? [], portfolio, artifacts,
       ...(image ? { image } : {}),
+      ...(gallery.length ? { gallery } : {}),
       ...(fm.award ? { award: plainText(fm.award).replace(/[^\p{L}\p{N}\s&.,:()/-]/gu, '').trim() } : {}),
       ...(fm.githubUrl ? { githubUrl: fm.githubUrl } : {}),
       ...(fm.demoUrl ? { demoUrl: fm.demoUrl } : {}),

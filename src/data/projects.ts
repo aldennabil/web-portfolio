@@ -81,6 +81,12 @@ export const PROJECTS_DATA: Project[] = [
       "datasetUrl": "/artifacts/bayesian-spatial/Literature/Old%20Run/XGB%20%2B%20BYM/data_land_23-25.csv"
     },
     "image": "/artifacts/bayesian-spatial/Thumbnail%201.png",
+    "gallery": [
+      "/images/projects/bayesian-spatial/gallery-1.jpg",
+      "/images/projects/bayesian-spatial/gallery-2.jpg",
+      "/images/projects/bayesian-spatial/gallery-3.jpg",
+      "/images/projects/bayesian-spatial/gallery-4.jpg"
+    ],
     "dataScope": "PM2.5 Data: ISPU DKI Jakarta , 5 official stations (DKI1–DKI5), daily readings (Jan 2023 – Feb 2025).\rMeteorological Data: ERA5-Land reanalysis (ECMWF) , temperature (t2m, d2m, skt), wind (u10/v10, wind speed), surface pressure (sp), solar radiation (ssrd), heat flux (sshf), precipitation (tp).\rTemporal Lag Features: PM2.5_lag1, month, day_of_week, is_weekend.\rTrain/Test Split: Jan 2023 – Sep 2024 (train) → Oct 2024 – Feb 2025 (test)."
   },
   {
@@ -125,6 +131,11 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "gallery": [
+      "/images/projects/agrimine/gallery-1.jpg",
+      "/images/projects/agrimine/gallery-2.jpg",
+      "/images/projects/agrimine/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: AgriMine 2025 competition dataset (Kaggle) , not publicly redistributable.\rFormat: Variable-length audio recordings.\rFeatures: Log-Mel spectrograms at multiple frequency resolutions (low/mid/high emphasis).\rChallenge: Limited labeled data; cross-domain generalization."
   },
   {
@@ -169,6 +180,9 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "gallery": [
+      "/images/projects/bank-insurance/gallery-1.jpg"
+    ],
     "dataScope": "Data Source: Bank marketing dataset (Moro et al., 2014) , publicly available.\rScale: ~5,300 training records, ~45,000 testing records.\rTarget: Binary , subscribed to term insurance (yes/no).\rKey Features: Age, job, marital status, education, contact type, prior campaign outcomes.\rImbalance: ~12% positive class."
   },
   {
@@ -253,6 +267,11 @@ export const PROJECTS_DATA: Project[] = [
       "slidesUrl": "/artifacts/finsight/FinSight-Presentation.pdf"
     },
     "image": "/images/projects/spotlight-finsight.jpg",
+    "gallery": [
+      "/images/projects/finsight/gallery-1.jpg",
+      "/images/projects/finsight/gallery-2.jpg",
+      "/images/projects/finsight/gallery-3.jpg"
+    ],
     "demoUrl": "https://finsight-dashboard-monitoring.streamlit.app",
     "dataScope": "Data Source: Corporate balance sheets, income statements, cash flow statements, and historical market volatility series.\rFinancial Metrics: Current Ratio, Quick Ratio, Debt-to-Equity (D/E), Operating Cash Flow margins, Value at Risk (VaR), and Sharpe Ratios.\rData Engine: Automated Python data ingestion, validation, and time-series aggregation pipeline."
   },
@@ -313,6 +332,11 @@ export const PROJECTS_DATA: Project[] = [
       "datasetUrl": "/artifacts/minyakita/Hasil%20Cluster.csv"
     },
     "image": "/artifacts/minyakita/Thumbnail%20Clustering%20Dampak%20Release%20Minyakita%20terhadap%20Harga%20Minyak%20Kemasan%20di%20Indonesia.jpg",
+    "gallery": [
+      "/images/projects/minyakita/gallery-1.jpg",
+      "/images/projects/minyakita/gallery-2.jpg",
+      "/images/projects/minyakita/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: National Strategic Food Price Information Center (PIHPS) and government commodity portals , regional packaged cooking oil prices across all Indonesian regencies.\rObservation: Pre/post-Minyakita price levels and variance across 500+ regencies/cities.\rFeatures for Clustering: Mean price level, price volatility (std deviation), price gap vs. national HET (Harga Eceran Tertinggi/ceiling price)."
   },
   {
@@ -362,6 +386,9 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "rReportUrl": "/artifacts/cox-heart/Cox%20PH%20-%20Heart%20Failure%20Data.html"
     },
+    "gallery": [
+      "/images/projects/cox-heart/gallery-1.jpg"
+    ],
     "dataScope": "Data Source: Heart failure clinical records (Chicco & Jurman, 2020) , publicly available.\rScale: 299 patients, 13 clinical features.\rTarget: Time-to-death (days), followed up to 285 days; ~32% deaths observed.\rKey Features: Serum creatinine, ejection fraction, serum sodium, age, platelets, CPK."
   },
   {
@@ -406,6 +433,9 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "gallery": [
+      "/images/projects/credit-risk-ka/gallery-1.jpg"
+    ],
     "dataScope": "Data Source: German Credit Dataset (UCI Machine Learning Repository / Kaggle) , publicly available.\rScale: ~1,000 loan records.\rTarget: Time-to-default (months), censored at loan maturity.\rKey Variables: Credit amount, duration, purpose, age, employment status, credit history."
   },
   {
@@ -451,6 +481,11 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "gallery": [
+      "/images/projects/bnsp-da/gallery-1.jpg",
+      "/images/projects/bnsp-da/gallery-2.jpg",
+      "/images/projects/bnsp-da/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: ai_student_impact_dataset.csv , 50,000 student records from diverse universities.\rCleaned Dataset: ai_student_clean.csv , post-ETL with validated types, resolved anomalies, and imputed missing values.\rKey Variables: Post-semester GPA (target), Weekly GenAI hours (0–40h), AI dependency score, traditional study hours, institutional policy, burnout risk (Low/Medium/High), exam anxiety, skill retention score."
   },
   {
@@ -502,6 +537,11 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "notebookUrl": "/artifacts/superconductor/LGD_ElasticNet.ipynb"
     },
+    "gallery": [
+      "/images/projects/superconductor/gallery-1.jpg",
+      "/images/projects/superconductor/gallery-2.jpg",
+      "/images/projects/superconductor/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: Academic credit risk dataset (processed).\rTarget: LGD (continuous, bounded 0–1).\rFeatures: 23 credit covariates (amounts, durations, borrower demographics).\rChallenge: Multicollinearity among credit covariates; sparse high-value features."
   },
   {
@@ -594,6 +634,12 @@ export const PROJECTS_DATA: Project[] = [
       "notebookUrl": "/artifacts/gammafest/FINAL/DSC26013_Bumbu%20Ireng%20Pak%20Jenggot/DSC26013_Bumbu_Ireng_Pak_Jenggot_Notebook.ipynb"
     },
     "image": "/images/projects/spotlight-gammafest.jpg",
+    "gallery": [
+      "/images/projects/gammafest/gallery-1.jpg",
+      "/images/projects/gammafest/gallery-2.jpg",
+      "/images/projects/gammafest/gallery-3.jpg",
+      "/images/projects/gammafest/gallery-4.jpg"
+    ],
     "award": "3RD WINNER  GAMMAFEST 2026",
     "githubUrl": "https://github.com/aldennabil/football-outcome-prediction-gammafest",
     "dataScope": "Data Source: Official GammaFest 2026 Competition Dataset (121,000+ historical international matches from 1872 to 2026).\rTarget Variables: Match outcome (Home / Draw / Away) and Poisson expected goals.\rFeature Space: Match metadata, chronological team performance, Elo ratings, and rolling win-rate/goal difference windows (5, 10, 20 matches).\rValidation Strategy: Strict time-series split by season to prevent look-ahead bias."
@@ -645,6 +691,12 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "notebookUrl": "/artifacts/hiv-survival/Code%20Final.ipynb"
     },
+    "gallery": [
+      "/images/projects/hiv-survival/gallery-1.jpg",
+      "/images/projects/hiv-survival/gallery-2.jpg",
+      "/images/projects/hiv-survival/gallery-3.jpg",
+      "/images/projects/hiv-survival/gallery-4.jpg"
+    ],
     "dataScope": "Data Source: ACTG175 dataset (NCT00000625) , public domain clinical trial data.\rScale: 2,139 participants.\rTarget: Time to AIDS-defining event or death (days), censored at study end.\rKey Covariates: Treatment arm, baseline CD4 count, age, prior antiretroviral use."
   },
   {
@@ -713,6 +765,11 @@ export const PROJECTS_DATA: Project[] = [
       "extraUrls": []
     },
     "image": "/images/projects/spotlight-deka.jpg",
+    "gallery": [
+      "/images/projects/deka/gallery-1.jpg",
+      "/images/projects/deka/gallery-2.jpg",
+      "/images/projects/deka/gallery-3.jpg"
+    ],
     "githubUrl": "https://github.com/aldennabil/market-research-analytics-platform",
     "demoUrl": "https://survey-norm.streamlit.app/",
     "dataScope": "Data Source: 17 historical sensory & concept survey projects (8,800+ raw respondent records across FMCG categories).\rScale Types: 3-point, 5-point JAR (Just-About-Right), 7-point, and 9-point Hedonic sensory scales.\rStructure: Automated schema mapping linking demographics, monadic product codes, attribute ratings, and purchase intent."
@@ -779,6 +836,11 @@ export const PROJECTS_DATA: Project[] = [
       "datasetUrl": "/artifacts/consulting-anova/Simplo.xlsx"
     },
     "image": "/artifacts/consulting-anova/plot_proksimat_simplo_1.png",
+    "gallery": [
+      "/images/projects/consulting-anova/gallery-1.jpg",
+      "/images/projects/consulting-anova/gallery-2.jpg",
+      "/images/projects/consulting-anova/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: Lab assay data from 3-month microbial proximate composition experiment (Fapet IPB).\rDesign: Two-Factor Randomized Complete Block Design (RCBD).\rDataset: Simplo.xlsx , replicate measurements across treatment combinations and blocks."
   },
   {
@@ -866,6 +928,11 @@ export const PROJECTS_DATA: Project[] = [
       "datasetUrl": "/artifacts/coffeeshop/MDS%20Final.xlsx"
     },
     "image": "/images/projects/spotlight-coffeeshop.jpg",
+    "gallery": [
+      "/images/projects/coffeeshop/gallery-1.jpg",
+      "/images/projects/coffeeshop/gallery-2.jpg",
+      "/images/projects/coffeeshop/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: Unstructured customer text reviews and 1–5 star ratings scraped from Google Maps API/scrapers for popular coffee shops across Bogor Kota.\rAttributes Analyzed: Wi-Fi speed & stability, socket/electrical outlet availability, ambient acoustics, seating ergonomics, coffee flavor notes, food variety, and pricing tiers.\rPre-processing: Indonesian stopword removal, slang normalization, tokenization, and lexicon-based polarity scoring."
   },
   {
@@ -910,6 +977,11 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "gallery": [
+      "/images/projects/nox-stacked/gallery-1.jpg",
+      "/images/projects/nox-stacked/gallery-2.jpg",
+      "/images/projects/nox-stacked/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: DBS Datamatika 2026 competition dataset (not publicly redistributable).\rTarget: NOx emission level (continuous).\rFeatures: Combustion process variables, operational parameters.\rEvaluation Metric: RMSE on held-out test set."
   },
   {
@@ -963,6 +1035,11 @@ export const PROJECTS_DATA: Project[] = [
       "paperUrl": "/artifacts/boxcox-gdp/Penerapan%20Transformasi%20Box-Cox%20dan%20Regresi%20Stepwise%20dalam%20Pemodelan%20Pertumbuhan%20Ekonomi%20di%20Pulau%20.pdf",
       "datasetUrl": "/artifacts/boxcox-gdp/SUSENAS%202023.xlsx"
     },
+    "gallery": [
+      "/images/projects/boxcox-gdp/gallery-1.jpg",
+      "/images/projects/boxcox-gdp/gallery-2.jpg",
+      "/images/projects/boxcox-gdp/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: SUSENAS 2023 (Survei Sosial Ekonomi Nasional) , BPS Statistics Indonesia.\rUnit of Analysis: 119 regencies/cities (*Kabupaten/Kota*) across Java Island.\rDependent Variable: GDP per capita (PDRB per kapita).\rPredictors: Household food expenditure share, educational attainment, access to clean water, sanitation coverage, employment rates, and poverty depth index."
   },
   {
@@ -1029,6 +1106,11 @@ export const PROJECTS_DATA: Project[] = [
       "notebookUrl": "/artifacts/commodity-ts/LSTM%20Final%20Model.ipynb"
     },
     "image": "/artifacts/commodity-ts/plot_LSTM_Final_Model_1.png",
+    "gallery": [
+      "/images/projects/commodity-ts/gallery-1.jpg",
+      "/images/projects/commodity-ts/gallery-2.jpg",
+      "/images/projects/commodity-ts/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: West Java rice price time series (BPS/PIHPS), monthly granularity.\rObservations: 134 months (2013–2024); train set n=107, test set n=27.\rPre-processing: Missing value imputation via na.approx, ADF/KPSS stationarity tests, Box-Cox variance stabilization, differencing."
   },
   {
@@ -1085,6 +1167,10 @@ export const PROJECTS_DATA: Project[] = [
       "datasetUrl": "/artifacts/susenas/Data%20UAS%20Fixed.csv"
     },
     "image": "/artifacts/susenas/Team.jpeg",
+    "gallery": [
+      "/images/projects/susenas/gallery-1.jpg",
+      "/images/projects/susenas/gallery-2.jpg"
+    ],
     "dataScope": "Data Source: SUSENAS 2023 (Survei Sosial Ekonomi Nasional) , BPS Statistics Indonesia, West Java module.\rScale: 125,000+ household respondent records.\rKey Variables: Total household expenditure, food expenditure breakdown by commodity group, calories/protein intake proxies, household composition, and socio-economic classification."
   },
   {
@@ -1144,6 +1230,11 @@ export const PROJECTS_DATA: Project[] = [
       "datasetUrl": "/artifacts/stunting-sem/prevalensi-stunting.xlsx"
     },
     "image": "/artifacts/stunting-sem/stunting_plot_1.png",
+    "gallery": [
+      "/images/projects/stunting-sem/gallery-1.jpg",
+      "/images/projects/stunting-sem/gallery-2.jpg",
+      "/images/projects/stunting-sem/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: Central Java Provincial Health Profile (*Profil Kesehatan Jawa Tengah*) & BPS SUSENAS Survey.\rUnit of Analysis: 35 Regencies/Cities (*Kabupaten/Kota*).\rTarget Variable ($y$): Stunting prevalence percentage among children under five (%).\rPredictors ($X$): Access to improved sanitation (%), maternal high school education rate, healthcare facility ratio, and per capita food expenditure.\rSpatial Matrix ($W$): 1st-order Queen Contiguity spatial weights."
   },
   {
@@ -1214,6 +1305,11 @@ export const PROJECTS_DATA: Project[] = [
       "datasetUrl": "/artifacts/gsmarena-psd/cleaned.csv"
     },
     "image": "/artifacts/gsmarena-psd/Poster%20UTS.png",
+    "gallery": [
+      "/images/projects/gsmarena-psd/gallery-1.jpg",
+      "/images/projects/gsmarena-psd/gallery-2.jpg",
+      "/images/projects/gsmarena-psd/gallery-3.jpg"
+    ],
     "dataScope": "GSMArena Scraper: Python (Scraper.ipynb) , scraped 500+ Samsung smartphones: processor nm node, RAM, internal storage, display size, battery capacity, primary camera MP.\rShopee Scraper: Python (Shopee Scraper.ipynb) , scraped corresponding market retail prices from Shopee Indonesia.\rMerged Dataset: cleaned.csv , GSMArena specs joined with Shopee retail prices on device model name."
   },
   {
@@ -1265,6 +1361,11 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "notebookUrl": "/artifacts/skincare-nlp/textblob_sentiment_review_skincare.ipynb"
     },
+    "gallery": [
+      "/images/projects/skincare-nlp/gallery-1.jpg",
+      "/images/projects/skincare-nlp/gallery-2.jpg",
+      "/images/projects/skincare-nlp/gallery-3.jpg"
+    ],
     "dataScope": "Data Source: Curated Indonesian skincare product reviews (e-commerce).\rScale: Small curated dataset + noise-injected variant for robustness testing.\rLanguage: Bahasa Indonesia (informal register).\rLabels: Positive / Neutral / Negative."
   }
 ]

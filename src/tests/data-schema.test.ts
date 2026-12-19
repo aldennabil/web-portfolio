@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/certifications'
-import { SKILL_CATEGORIES, RATED_SKILLS } from '../data/skills'
+import { SKILL_CATEGORIES, TECHNICAL_TOOLS } from '../data/skills'
 import { EXPERIENCE_DATA } from '../data/experience'
+import { ACTIVITIES_DATA } from '../data/activities'
 import { PROFILE_DATA } from '../data/profile'
 
 describe('Data Schema & Relational Integrity Seam', () => {
@@ -67,6 +68,10 @@ describe('Data Schema & Relational Integrity Seam', () => {
         expect(c.year).toBeGreaterThanOrEqual(2020)
         expect(c.image).toBeTruthy()
         expect(c.image.startsWith('/') || c.image.startsWith('http')).toBe(true)
+        expect(Array.isArray(c.tags)).toBe(true)
+        expect(c.tags!.length).toBeGreaterThanOrEqual(2)
+        expect(c.tags!.length).toBeLessThanOrEqual(3)
+        expect(c.tags!.every(t => t.trim().length > 0)).toBe(true)
       }
     })
   })
@@ -106,26 +111,27 @@ describe('Data Schema & Relational Integrity Seam', () => {
       }
     })
 
-    it('all rated skills have unique IDs, valid kinds, and valid scores', () => {
-      const skillIds = new Set<string>()
-      const validKinds = new Set(['tool', 'technical', 'people'])
-      expect(RATED_SKILLS.length).toBeGreaterThan(0)
+    it('all technical tools have unique IDs, names, categories, and logo keys', () => {
+      const toolIds = new Set<string>()
+      const validCategories = new Set(['language', 'library', 'software', 'platform'])
+      expect(TECHNICAL_TOOLS.length).toBe(20)
 
-      for (const skill of RATED_SKILLS) {
-        expect(skill.id).toBeTruthy()
-        expect(skillIds.has(skill.id), `Duplicate skill id: ${skill.id}`).toBe(false)
-        skillIds.add(skill.id)
-        expect(skill.name.en).toBeTruthy()
-        expect(validKinds.has(skill.kind)).toBe(true)
-        expect(
-          skill.score === null || (Number.isInteger(skill.score) && skill.score >= 1 && skill.score <= 5)
-        ).toBe(true)
+      for (const tool of TECHNICAL_TOOLS) {
+        expect(tool.id).toBeTruthy()
+        expect(toolIds.has(tool.id), `Duplicate tool id: ${tool.id}`).toBe(false)
+        toolIds.add(tool.id)
+        expect(tool.name).toBeTruthy()
+        expect(tool.logo).toBeTruthy()
+        expect(validCategories.has(tool.category)).toBe(true)
       }
     })
   })
 
   describe('Experience Data Schema', () => {
-    it('all experience items have valid structure, highlights, and badges', () => {
+    it('contains only the BRIN work experience entry with valid structure', () => {
+      expect(EXPERIENCE_DATA).toHaveLength(1)
+      expect(EXPERIENCE_DATA[0].id).toBe('brin')
+
       const ids = new Set<string>()
       for (const exp of EXPERIENCE_DATA) {
         expect(exp.id).toBeTruthy()
@@ -140,6 +146,33 @@ describe('Data Schema & Relational Integrity Seam', () => {
         expect(exp.highlights.length).toBeGreaterThan(0)
         expect(exp.badgeText).toBeTruthy()
         expect(exp.badgeGradient).toBeTruthy()
+      }
+    })
+  })
+
+  describe('Activities Data Schema', () => {
+    it('stores six chronological activities with Teaching Assistant first', () => {
+      expect(ACTIVITIES_DATA).toHaveLength(6)
+      expect(ACTIVITIES_DATA[0].id).toBe('ta-psd')
+
+      const ids = new Set<string>()
+      for (let i = 0; i < ACTIVITIES_DATA.length; i++) {
+        const activity = ACTIVITIES_DATA[i]
+        expect(activity.id).toBeTruthy()
+        expect(ids.has(activity.id), `Duplicate activity id found: ${activity.id}`).toBe(false)
+        ids.add(activity.id)
+
+        expect(activity.role).toBeTruthy()
+        expect(activity.organization).toBeTruthy()
+        expect(activity.period).toBeTruthy()
+        expect(activity.startDate).toMatch(/^\d{4}-\d{2}$/)
+        expect(activity.summary).toBeTruthy()
+        expect(Array.isArray(activity.highlights)).toBe(true)
+        expect(activity.highlights.length).toBeGreaterThan(0)
+
+        if (i > 0) {
+          expect(ACTIVITIES_DATA[i - 1].startDate >= activity.startDate).toBe(true)
+        }
       }
     })
   })

@@ -53,9 +53,11 @@ export function usePortfolioLocation() {
       event?.preventDefault()
       history.replaceState({ ...history.state, scrollY: window.scrollY }, '')
       const next = new URL(href, window.location.href)
+      const currentParams = new URLSearchParams(window.location.search)
       const changingPage =
-        next.searchParams.get('project') !==
-        new URLSearchParams(window.location.search).get('project')
+        next.searchParams.get('project') !== currentParams.get('project') ||
+        next.searchParams.get('page') !== currentParams.get('page') ||
+        next.searchParams.get('post') !== currentParams.get('post')
       const currentLocale = readLocation().lang
       const changingLanguage =
         parseLocation(next.search, currentLocale).lang !== currentLocale

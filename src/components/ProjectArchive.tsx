@@ -28,7 +28,7 @@ export function ProjectArchive({
       <div className="archive-heading">
         <div>
           <h3>{t.archive}</h3>
-          <p>{t.archiveNote}</p>
+          <p>{t.projectsPageNote}</p>
         </div>
         <span className="count meta" role="status">
           {projects.length} / {PROJECTS_DATA.length} {t.results}

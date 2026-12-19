@@ -3,23 +3,25 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/certifications'
-import { RATED_SKILLS } from '../data/skills'
+import { ACTIVITIES_DATA } from '../data/activities'
+import { TECHNICAL_TOOLS } from '../data/skills'
 
 describe('published evidence', () => {
   it('every referenced local image, certificate and artifact exists', () => {
     const urls = PROJECTS_DATA.flatMap(p => [
       p.image,
+      ...(p.gallery ?? []),
       ...(p.artifacts?.extraUrls?.map(a => a.url) ?? []),
     ])
     urls.push(
-      ...RATED_SKILLS.flatMap(skill =>
-        (skill.logos ?? []).map(logo => `/images/tools/${logo}.svg`),
-      ),
+      ...TECHNICAL_TOOLS.map(tool => `/images/tools/${tool.logo}.svg`),
     )
     urls.push(
       ...CERTIFICATIONS_DATA.flatMap(c => [c.image, c.pdfUrl]),
+      ...ACTIVITIES_DATA.map(a => a.image),
       '/resume.pdf',
       '/images/portrait.jpg',
+      '/images/ipb-logo.png',
     )
     const missing = urls
       .filter((url): url is string => Boolean(url?.startsWith('/')))

@@ -1,25 +1,102 @@
+/* hallmark-v2 | theme: swiss-studio-light (preview-v2) | mode: experience */
+/* critique: tokenized strict 2-color alternating full-bleed bands (light <-> dark charcoal), Signal Orange accent, 4px spacing scale. */
 :root {
-  --bg-canvas: #0c0e12;
-  --bg-surface: #13171f;
-  --bg-elevated: #1a1f2c;
-  --border-subtle: rgba(255, 255, 255, 0.11);
-  --border-medium: rgba(255, 255, 255, 0.22);
-  --focus: #38bdf8;
-  --text-display: #f8fafc;
-  --text-body: #cbd5e1;
-  --text-muted: #a5b0bf;
-  --accent-primary: #38bdf8;
-  --font-display: 'Newsreader', Georgia, serif;
-  --font-sans: 'DM Sans', Arial, sans-serif;
-  --font-mono: 'Cascadia Code', Consolas, monospace;
+  /* Ground and elevated surfaces */
+  --bg-canvas: #f3f3f1;
+  --band-bg: #f3f3f1;
+  --bg-surface: #fdfdfc;
+  --bg-elevated: #eae8e3;
+  --bg-nav: #fdfdfc;
+  --bg-media-light: #fcfcfa;
+  --bg-media-frame: #ebe9e4;
+  --bg-backdrop: rgba(20, 21, 23, 0.52);
+
+  /* Hairlines and borders */
+  --border-subtle: #e4e2dc;
+  --border-medium: #ccc9c0;
+  --border-strong: #141517;
+
+  /* Ink hierarchy (WCAG AA+ on #f3f3f1 and #fdfdfc) */
+  --text-display: #141517;
+  --text-body: #2c2f36;
+  --text-muted: #585d66;
+  --text-on-dark: #f8f8f6;
+  --text-on-accent: #fdfdfc;
+
+  /* Single Signal Orange accent (accessible >=4.5:1 with light text) */
+  --accent-primary: #c83709;
+  --accent-primary-hover: #b23007;
+  --accent-ink: #b83208;
+  --accent-tint: #fff1ec;
+  --cta-dark: #141517;
+  --cta-dark-hover: #26282c;
+  --focus: #c83709;
+
+  /* Browser surface tokens */
+  --selection-bg: #c83709;
+  --selection-ink: #fdfdfc;
+  --scrollbar-thumb: #b9b5ab;
+  --scrollbar-track: #e9e7e2;
+
+  /* Elevation shadows */
+  --shadow-nav: 0 8px 28px rgba(20, 21, 23, 0.1);
+  --shadow-card: 0 6px 24px rgba(20, 21, 23, 0.05);
+  --shadow-card-hover: 0 12px 32px rgba(20, 21, 23, 0.09);
+  --shadow-dialog: 0 24px 64px rgba(20, 21, 23, 0.18);
+
+  /* Typography */
+  --font-display: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Radii (Preview v2 rounded architecture) */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* 4px spacing scale */
   --max-width: 1200px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
+  --space-7: 28px;
   --space-8: 32px;
+  --space-10: 40px;
   --space-12: 48px;
+  --space-14: 56px;
   --space-16: 64px;
+  --space-20: 80px;
   --space-24: 96px;
+}
+
+/* Full-bleed 2-color section theme bands */
+.band-light {
+  --band-bg: #f3f3f1;
+}
+
+.band-dark {
+  --band-bg: #21201e;
+  --bg-canvas: #21201e;
+  --bg-surface: #2a2926;
+  --bg-elevated: #33312d;
+  --bg-media-frame: #2e2d29;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-medium: rgba(255, 255, 255, 0.22);
+  --border-strong: #f6f5f2;
+  --text-display: #f6f5f2;
+  --text-body: #d5d3cd;
+  --text-muted: #a4a098;
+  --accent-primary: #f05a28;
+  --accent-primary-hover: #ff6e3d;
+  --accent-ink: #ff7a4d;
+  --accent-tint: rgba(240, 90, 40, 0.16);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.34);
+  --scrollbar-thumb: #57544d;
+  --scrollbar-track: #2b2a27;
 }

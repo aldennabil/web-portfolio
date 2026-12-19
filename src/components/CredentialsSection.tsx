@@ -27,29 +27,27 @@ export function CredentialsSection({ lang }: { lang: Locale }) {
         {credentials.map(item => (
           <article className="credential-card" key={item.id} lang="en">
             <a
+              className="credential-card-link"
               href={item.pdfUrl ?? item.image}
               target="_blank"
               rel="noreferrer"
-              aria-label={item.title}
+              aria-label={`${item.title} (${item.year})`}
             >
               <ProjectImage src={item.image} alt={item.title} />
+              <div className="credential-content">
+                <h4>{item.title}</h4>
+                <span className="meta">
+                  {item.year} / {item.issuer.split('•')[0].trim()}
+                </span>
+                {item.tags && item.tags.length > 0 && (
+                  <ul className="credential-tags">
+                    {item.tags.slice(0, 3).map(tag => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </a>
-            <div className="credential-content">
-              <span className="meta">
-                {item.year} / {item.issuer.split('•')[0].trim()}
-              </span>
-              <h4>{item.title}</h4>
-              <a
-                className="text-link"
-                lang={lang}
-                href={item.pdfUrl ?? item.image}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t.viewCredential}
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
           </article>
         ))}
       </HorizontalRail>
