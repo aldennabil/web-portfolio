@@ -9,7 +9,7 @@ import { ExperienceSection } from '../components/ExperienceSection'
 describe('Tools & Expertise, skills, and single-scroller credentials', () => {
   it('maps subskills to specific, existing evidence instead of returning an entire category', () => {
     const forecasting = SKILL_CATEGORIES[0].subskills[0]
-    const bayesian = SKILL_CATEGORIES[1].subskills[1]
+    const bayesian = SKILL_CATEGORIES[0].subskills[1]
     expect(
       projectsForSubskill(PROJECTS_DATA, forecasting).map(
         project => project.id,
@@ -39,16 +39,21 @@ describe('Tools & Expertise, skills, and single-scroller credentials', () => {
     expect(ids).toContain('lightgbm')
   })
 
-  it('renders Tools & Expertise without ratings or nontechnical rows and uses a single horizontal scroller', () => {
+  it('renders Tools & Expertise without filler subtitle and shows interactive Unique Intersection diagram', () => {
     const html = renderToStaticMarkup(
       <WhyMe lang="en" navigate={() => {}} />,
     )
     expect(html).toContain('Tools &amp; Expertise')
     expect(html).toContain('tools-grid')
+    expect(html).not.toContain('Languages, libraries, and software')
     expect(html).not.toContain('Self-rated')
     expect(html).not.toContain('Nontechnical')
     expect(html).toContain('My credentials')
     expect(html).toContain('Where my skills connect')
+    expect(html).toContain('venn-svg')
+    expect(html).toContain('Predictive &amp; Decision')
+    expect(html).toContain('multiplier-bar')
+    expect(html).toContain('intersection-project-list')
     expect(html).toContain('aria-haspopup="dialog"')
     expect(html).toContain('role="scrollbar"')
     expect(html).not.toContain('rail-controls')

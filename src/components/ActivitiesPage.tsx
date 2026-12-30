@@ -50,7 +50,6 @@ export function ActivitiesPage({
             {t.activitiesTitle}
             <span className="heading-dot">.</span>
           </h1>
-          <p>{t.activitiesNote}</p>
         </div>
         {lang === 'id' && <p className="translation-note">{t.fallback}</p>}
 

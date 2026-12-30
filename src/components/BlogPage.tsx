@@ -88,7 +88,6 @@ export function BlogPage({
             {t.blogTitle}
             <span className="heading-dot">.</span>
           </h1>
-          <p>{t.blogNote}</p>
         </div>
 
         {BLOG_POSTS.length === 0 ? (

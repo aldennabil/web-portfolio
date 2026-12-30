@@ -6,10 +6,7 @@ export function SkillToolkit({ lang }: { lang: Locale }) {
   const t = messages(lang)
 
   return (
-    <div className="skill-toolkit" aria-labelledby="toolkit-title">
-      <div className="subheading">
-        <h3 id="toolkit-title">{t.toolsSubtitle}</h3>
-      </div>
+    <div className="skill-toolkit" aria-label={t.toolsTitle}>
       <ul className="tools-grid">
         {TECHNICAL_TOOLS.map(tool => (
           <li className="tool-chip" key={tool.id} data-tool={tool.id}>

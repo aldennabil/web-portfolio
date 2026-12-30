@@ -1,5 +1,5 @@
 /* hallmark-v2 | theme: swiss-studio-light (preview-v2) | mode: experience */
-/* Tools & Expertise: 20 technical tools (logo + text, no ratings), 3 skill intersections, and subskill dialog. */
+/* Tools & Expertise: 20 technical tools (logo + text, no ratings), interactive Unique Intersection Venn diagram, and subskill dialog. */
 .why-me-section {
   padding-block: var(--space-12) var(--space-12);
   scroll-margin-top: 104px;
@@ -60,7 +60,7 @@
   line-height: 1.3;
 }
 
-/* Competency intersections */
+/* Interactive Unique Intersection Venn diagram */
 .competency-section {
   margin-top: var(--space-8);
 }
@@ -71,67 +71,307 @@
   color: var(--text-display);
 }
 
-.intersection-grid {
+.intersection-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch;
 }
 
-.intersection-card {
-  padding: var(--space-5);
+.intersection-visual-card,
+.intersection-detail-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  padding: var(--space-5);
   box-shadow: var(--shadow-card);
   min-width: 0;
-  scroll-margin-top: 115px;
 }
 
-.intersection-card h4 {
+.intersection-visual-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.venn-svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+
+.venn-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.venn-circle {
+  fill: var(--venn-fill);
+  stroke: var(--border-medium);
+  stroke-width: 1.5;
+  transition: fill 180ms ease, stroke 180ms ease;
+}
+
+.venn-node:hover .venn-circle,
+.venn-node:focus-visible .venn-circle {
+  fill: var(--venn-fill-hover);
+  stroke: var(--accent-primary);
+}
+
+.venn-node[aria-pressed='true'] .venn-circle {
+  fill: var(--venn-fill-active);
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+}
+
+.venn-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--text-display);
+  text-anchor: middle;
+  pointer-events: none;
+  transition: fill 180ms ease;
+}
+
+.venn-node[aria-pressed='true'] .venn-label {
+  fill: var(--accent-ink);
+}
+
+.venn-center-pill {
+  fill: var(--bg-surface);
+  stroke: var(--border-medium);
+  stroke-width: 1.75;
+  transition: fill 180ms ease, stroke 180ms ease;
+}
+
+.venn-node-center:hover .venn-center-pill,
+.venn-node-center:focus-visible .venn-center-pill {
+  stroke: var(--accent-primary);
+}
+
+.venn-node-center[aria-pressed='true'] .venn-center-pill {
+  fill: var(--accent-primary);
+  stroke: var(--accent-primary);
+}
+
+.venn-center-text {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--text-display);
+  text-anchor: middle;
+  pointer-events: none;
+  transition: fill 180ms ease;
+}
+
+.venn-node-center[aria-pressed='true'] .venn-center-text {
+  fill: var(--text-on-accent);
+}
+
+.multiplier-flow {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.multiplier-connector {
+  font-size: 14px;
+  line-height: 1;
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.multiplier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  text-align: center;
+}
+
+.multiplier-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.multiplier-traits {
+  color: var(--text-body);
+  font-weight: 500;
+}
+
+.multiplier-arrow {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.multiplier-outcome {
+  color: var(--text-display);
+  font-weight: 700;
+}
+
+/* Detail panel beside Venn diagram */
+.intersection-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.intersection-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.intersection-tabs button {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--text-body);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.intersection-tabs button:hover {
+  border-color: var(--border-medium);
+  color: var(--text-display);
+}
+
+.intersection-tabs button[aria-pressed='true'] {
+  border-color: var(--accent-primary);
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+}
+
+.intersection-detail-card h4 {
   font-size: 21px;
   line-height: 1.25;
-  margin: 0 0 var(--space-3);
+  margin-top: var(--space-1);
 }
 
-.subskill-list {
+.intersection-meaning {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.intersection-direction {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.intersection-block {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.intersection-block h5 {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-2);
+}
+
+.intersection-project-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.subskill-list li {
+.intersection-project-list li + li {
   border-top: 1px solid var(--border-subtle);
 }
 
-.subskill-list button {
-  display: flex;
-  width: 100%;
-  gap: var(--space-3);
+.intersection-project-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  text-align: left;
-  border: 0;
-  background: none;
-  padding: var(--space-2) 0;
-  color: var(--text-body);
+  gap: var(--space-3);
+  padding: 7px 0;
   font-size: 13px;
-  font-weight: 500;
-  line-height: 1.45;
-  min-height: 36px;
-  transition: color 150ms ease;
+  color: var(--text-display);
+  font-weight: 600;
 }
 
-.subskill-list button:hover {
+.intersection-project-list a:hover {
   color: var(--accent-ink);
 }
 
-.subskill-list button > span:last-child {
-  color: var(--accent-primary);
-  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+.intersection-project-name {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
-.subskill-list button:hover > span:last-child {
-  transform: translate(2px, -2px);
+.intersection-project-meta {
+  white-space: nowrap;
+}
+
+.intersection-project-arrow {
+  color: var(--accent-primary);
+  font-size: 13px;
+}
+
+.intersection-skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.intersection-skill-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--text-body);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.intersection-skill-chips button:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+}
+
+.intersection-skill-chips button > span:last-child {
+  color: var(--accent-primary);
+  font-size: 11px;
 }
 
 /* Subskill modal dialog */
@@ -222,18 +462,14 @@
 }
 
 @media (max-width: 960px) {
-  .intersection-card {
-    padding: var(--space-5);
-  }
-
-  .intersection-card h4 {
-    font-size: 19px;
+  .intersection-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 720px) {
   .why-me-section {
-    padding-block: var(--space-12) var(--space-12);
+    padding-block: var(--space-10) var(--space-10);
     scroll-margin-top: 148px;
   }
 
@@ -241,9 +477,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .why-me-section .intersection-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+  .intersection-visual-card,
+  .intersection-detail-card {
+    padding: var(--space-4);
+  }
+
+  .intersection-project-meta {
+    display: none;
   }
 
   .subskill-dialog {

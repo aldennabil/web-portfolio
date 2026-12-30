@@ -1,5 +1,5 @@
 import { Project } from '../types'
-import { SKILL_CATEGORIES, Subskill } from '../data/skills'
+import { Subskill } from '../data/skills'
 
 export function projectsForSubskill(projects: Project[], skill: Subskill) {
   return projects.filter(project => skill.projectIds.includes(project.id))
@@ -7,7 +7,9 @@ export function projectsForSubskill(projects: Project[], skill: Subskill) {
 
 export const ARCHIVE_CATEGORIES = [
   { id: 'all', label: { en: 'All projects', id: 'Semua proyek' } },
-  ...SKILL_CATEGORIES.map(({ id, label }) => ({ id, label })),
+  { id: 'data-science', label: { en: 'Data Science & ML', id: 'Data Science & ML' } },
+  { id: 'statistics-risk', label: { en: 'Statistics & Risk', id: 'Statistika & Risiko' } },
+  { id: 'bi-systems', label: { en: 'BI & Data Systems', id: 'BI & Sistem Data' } },
   { id: 'others', label: { en: 'Others', id: 'Lainnya' } },
 ]
 

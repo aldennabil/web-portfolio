@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/certifications'
-import { SKILL_CATEGORIES, TECHNICAL_TOOLS } from '../data/skills'
+import {
+  SKILL_CATEGORIES,
+  TECHNICAL_TOOLS,
+  UNIQUE_INTERSECTION,
+} from '../data/skills'
 import { EXPERIENCE_DATA } from '../data/experience'
 import { ACTIVITIES_DATA } from '../data/activities'
 import { PROFILE_DATA } from '../data/profile'
@@ -81,6 +85,13 @@ describe('Data Schema & Relational Integrity Seam', () => {
       const validProjectIds = new Set(PROJECTS_DATA.map(p => p.id))
       const categoryIds = new Set<string>()
       expect(SKILL_CATEGORIES.length).toBeGreaterThan(0)
+
+      for (const pid of UNIQUE_INTERSECTION.projectIds) {
+        expect(
+          validProjectIds.has(pid),
+          `UNIQUE_INTERSECTION references non-existent project id: "${pid}"`
+        ).toBe(true)
+      }
 
       for (const category of SKILL_CATEGORIES) {
         expect(category.id).toBeTruthy()

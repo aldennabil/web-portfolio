@@ -38,6 +38,10 @@ const en = {
     'Languages, libraries, and software I use across data science, analytics, and BI workflows.',
   myCredentials: 'My credentials',
   why: 'Where my skills connect',
+  intersectionHint:
+    'Click a circle or the center to see what it means and related projects.',
+  relevantProjects: 'Relevant projects',
+  exploreSkills: 'Inspect by skill',
   featuredProjects: 'Featured Projects',
   viewAllProjects: 'View all projects',
   projectsPageTitle: 'Projects',
@@ -124,6 +128,10 @@ const id: Record<keyof typeof en, string> = {
     'Bahasa pemrograman, pustaka, dan software yang saya gunakan dalam alur kerja data science, analitik, dan BI.',
   myCredentials: 'Kredensial saya',
   why: 'Titik temu kemampuan saya',
+  intersectionHint:
+    'Klik salah satu lingkaran atau titik tengah untuk melihat arti dan proyek terkait.',
+  relevantProjects: 'Proyek relevan',
+  exploreSkills: 'Telusuri per keahlian',
   featuredProjects: 'Proyek Pilihan',
   viewAllProjects: 'Lihat semua proyek',
   projectsPageTitle: 'Proyek',

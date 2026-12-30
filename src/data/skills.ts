@@ -13,13 +13,41 @@ export interface SkillCategory {
   projectIds: string[]
 }
 
+export const UNIQUE_INTERSECTION = {
+  id: 'intersection',
+  title: {
+    en: 'Predictive & Decision Intelligence',
+    id: 'Predictive & Decision Intelligence',
+  },
+  shortLabel: {
+    en: 'Unique Intersection',
+    id: 'Irisan Unik',
+  },
+  meaning: {
+    en: 'Combining statistical rigor, reliable data pipelines, and risk context so predictive models directly guide real business decisions.',
+    id: 'Memadukan ketepatan statistik, pipeline data yang andal, dan konteks risiko agar model prediktif langsung mendukung keputusan nyata.',
+  },
+  directionNote: {
+    en: 'Current core: Statistical Modeling, Forecasting, and Data Engineering. Expanding into MLOps and Macroeconomic Risk.',
+    id: 'Kekuatan utama saat ini: Pemodelan Statistik, Peramalan, dan Data Engineering. Berkembang ke arah MLOps dan Risiko Makroekonomi.',
+  },
+  multiplierLabel: { en: 'Multiplier', id: 'Penguat' },
+  multiplierTraits: {
+    en: 'Communication · Presentation · Leadership',
+    id: 'Komunikasi · Presentasi · Kepemimpinan',
+  },
+  multiplierOutcome: { en: 'Business Impact', id: 'Dampak Bisnis' },
+  projectIds: ['gammafest', 'deka', 'commodity-ts', 'finsight'],
+  subskillKeys: ['forecasting', 'bayesian', 'etl', 'risk', 'leadership'],
+} as const
+
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    id: 'data-science',
-    label: { en: 'Data Science & ML', id: 'Data Science & ML' },
+    id: 'statistical-science',
+    label: { en: 'Statistical Science', id: 'Sains Statistika' },
     intersection: {
-      en: 'Statistical thinking meets predictive modeling: preparing data, engineering features, and interpreting patterns before choosing a model.',
-      id: 'Penalaran statistik bertemu pemodelan prediktif: menyiapkan data, merekayasa fitur, dan menafsirkan pola sebelum memilih model.',
+      en: 'Building valid statistical models, time-series forecasts, and uncertainty estimates rather than relying on black-box predictions.',
+      id: 'Membangun model statistik yang valid, peramalan deret waktu, dan estimasi ketidakpastian melampaui sekadar prediksi black-box.',
     },
     subskills: [
       {
@@ -29,16 +57,67 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         projectIds: ['commodity-ts'],
       },
       {
-        en: 'Exploratory data analysis',
-        id: 'Analisis data eksploratif',
-        key: 'eda',
+        en: 'Bayesian & spatial modeling',
+        id: 'Pemodelan Bayesian & spasial',
+        key: 'bayesian',
+        projectIds: ['bayesian-spatial'],
+      },
+      {
+        en: 'Hypothesis testing & inference',
+        id: 'Pengujian hipotesis & inferensi',
+        key: 'inference',
         projectIds: [
-          'gammafest',
-          'coffeeshop',
-          'susenas',
-          'gsmarena-psd',
-          'commodity-ts',
+          'consulting-anova',
+          'cox-heart',
+          'hiv-survival',
+          'boxcox-gdp',
         ],
+      },
+      {
+        en: 'Model assumptions & diagnostics',
+        id: 'Asumsi & diagnostik model',
+        key: 'diagnostics',
+        projectIds: [
+          'consulting-anova',
+          'boxcox-gdp',
+          'hiv-survival',
+          'cox-heart',
+        ],
+      },
+      {
+        en: 'Statistical ML & optimization',
+        id: 'ML statistik & optimisasi',
+        key: 'classification',
+        projectIds: ['gammafest', 'superconductor', 'bank-insurance', 'agrimine'],
+      },
+    ],
+    projectIds: [
+      'commodity-ts',
+      'bayesian-spatial',
+      'superconductor',
+      'gammafest',
+      'consulting-anova',
+    ],
+  },
+  {
+    id: 'data-ml-engineering',
+    label: { en: 'Data & ML Engineering', id: 'Rekayasa Data & ML' },
+    intersection: {
+      en: 'Turning messy raw sources into reliable ETL pipelines, relational databases, engineered features, and self-service analytical dashboards.',
+      id: 'Mengubah data mentah menjadi pipeline ETL yang andal, database relasional, fitur terstruktur, dan dashboard analitis mandiri.',
+    },
+    subskills: [
+      {
+        en: 'ETL & data pipelines',
+        id: 'ETL & pipeline data',
+        key: 'etl',
+        projectIds: ['deka', 'finsight', 'susenas'],
+      },
+      {
+        en: 'SQL & relational databases',
+        id: 'SQL & database relasional',
+        key: 'sql',
+        projectIds: ['deka'],
       },
       {
         en: 'Data cleaning & feature engineering',
@@ -53,14 +132,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         ],
       },
       {
-        en: 'Classification & model evaluation',
-        id: 'Klasifikasi & evaluasi model',
-        key: 'classification',
-        projectIds: ['gammafest', 'bank-insurance', 'agrimine'],
+        en: 'Dashboard development',
+        id: 'Pengembangan dashboard',
+        key: 'dashboards',
+        projectIds: ['deka', 'finsight', 'susenas'],
       },
       {
-        en: 'Python & R',
-        id: 'Python & R',
+        en: 'Python & R workflows',
+        id: 'Alur kerja Python & R',
         key: 'python-r',
         projectIds: [
           'gammafest',
@@ -71,99 +150,61 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         ],
       },
     ],
-    projectIds: ['gammafest', 'commodity-ts'],
+    projectIds: ['deka', 'finsight', 'gammafest', 'susenas', 'gsmarena-psd'],
   },
   {
-    id: 'statistics-risk',
-    label: { en: 'Statistics & Risk', id: 'Statistika & Risiko' },
+    id: 'risk-decision',
+    label: { en: 'Risk & Decision Analytics', id: 'Analitik Risiko & Keputusan' },
     intersection: {
-      en: 'Inference meets decision context: examining assumptions, uncertainty, and multivariate relationships rather than relying on a single prediction.',
-      id: 'Inferensi bertemu konteks keputusan: mengkaji asumsi, ketidakpastian, dan hubungan multivariat, melampaui satu angka prediksi.',
+      en: 'Quantifying credit risk, churn, survival patterns, and market trade-offs to turn analytical outputs into concrete recommendations.',
+      id: 'Mengukur risiko kredit, churn, pola ketahanan, dan dinamika pasar agar hasil analisis menjadi rekomendasi keputusan yang nyata.',
     },
     subskills: [
       {
-        en: 'Hypothesis testing & inference',
-        id: 'Pengujian hipotesis & inferensi',
-        key: 'inference',
-        projectIds: [
-          'consulting-anova',
-          'cox-heart',
-          'hiv-survival',
-          'boxcox-gdp',
-        ],
+        en: 'Credit & survival risk',
+        id: 'Risiko kredit & survival',
+        key: 'risk',
+        projectIds: ['credit-risk-ka', 'hiv-survival', 'cox-heart', 'finsight'],
       },
       {
-        en: 'Bayesian reasoning',
-        id: 'Penalaran Bayesian',
-        key: 'bayesian',
-        projectIds: ['bayesian-spatial'],
-      },
-      {
-        en: 'Multivariate analysis',
-        id: 'Analisis multivariat',
+        en: 'Multivariate & market analysis',
+        id: 'Analisis multivariat & pasar',
         key: 'multivariate',
         projectIds: ['coffeeshop', 'stunting-sem', 'minyakita'],
       },
       {
-        en: 'Model assumptions & diagnostics',
-        id: 'Asumsi & diagnostik model',
-        key: 'diagnostics',
+        en: 'Exploratory & economic analysis',
+        id: 'Analisis eksploratif & ekonomi',
+        key: 'eda',
         projectIds: [
-          'consulting-anova',
-          'boxcox-gdp',
-          'hiv-survival',
-          'cox-heart',
+          'gammafest',
+          'coffeeshop',
+          'susenas',
+          'gsmarena-psd',
+          'commodity-ts',
         ],
       },
       {
-        en: 'Uncertainty & risk interpretation',
-        id: 'Interpretasi ketidakpastian & risiko',
-        key: 'risk',
-        projectIds: ['credit-risk-ka', 'hiv-survival', 'cox-heart', 'finsight'],
-      },
-    ],
-    projectIds: ['bayesian-spatial', 'consulting-anova'],
-  },
-  {
-    id: 'bi-systems',
-    label: { en: 'BI & Data Systems', id: 'BI & Sistem Data' },
-    intersection: {
-      en: 'Data workflows meet stakeholder needs: building ETL and dashboards while coordinating people, requirements, and analytical delivery.',
-      id: 'Alur data bertemu kebutuhan pengguna: membangun ETL dan dashboard sambil mengoordinasikan tim, kebutuhan, dan penyampaian analisis.',
-    },
-    subskills: [
-      {
-        en: 'ETL & data preparation',
-        id: 'ETL & persiapan data',
-        key: 'etl',
-        projectIds: ['deka', 'finsight', 'susenas'],
-      },
-      {
-        en: 'SQL & database workflows',
-        id: 'SQL & alur database',
-        key: 'sql',
-        projectIds: ['deka'],
-      },
-      {
-        en: 'Dashboard development',
-        id: 'Pengembangan dashboard',
-        key: 'dashboards',
-        projectIds: ['deka', 'finsight', 'susenas'],
-      },
-      {
-        en: 'Analytical visualization',
-        id: 'Visualisasi analitis',
+        en: 'Decision benchmarking & visuals',
+        id: 'Benchmarking & visualisasi keputusan',
         key: 'visualization',
         projectIds: ['deka', 'finsight', 'coffeeshop', 'susenas', 'minyakita'],
       },
       {
-        en: 'Stakeholder communication & team leadership',
-        id: 'Komunikasi pengguna & kepemimpinan tim',
+        en: 'Stakeholder communication & leadership',
+        id: 'Komunikasi stakeholder & kepemimpinan',
         key: 'leadership',
         projectIds: ['deka', 'gammafest'],
       },
     ],
-    projectIds: ['deka', 'finsight', 'coffeeshop'],
+    projectIds: [
+      'credit-risk-ka',
+      'bank-insurance',
+      'hiv-survival',
+      'cox-heart',
+      'boxcox-gdp',
+      'stunting-sem',
+    ],
   },
 ]
 

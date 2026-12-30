@@ -34,7 +34,6 @@ export function ProjectsPage({
               {t.projectsPageTitle}
               <span className="heading-dot">.</span>
             </h1>
-            <p>{t.projectsPageNote}</p>
           </div>
           <span className="count meta" role="status">
             {projects.length} / {PROJECTS_DATA.length} {t.results}

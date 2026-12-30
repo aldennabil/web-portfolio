@@ -46,7 +46,6 @@ export function ContactSection({ lang }: { lang: Locale }) {
           <div className="contact-layout">
             <div>
               <h2 id="contact-title">{t.contactTitle}</h2>
-              <p>{t.contactNote}</p>
               <a className="email-link" href={`mailto:${profile.email}`}>
                 {profile.email} <span aria-hidden="true">↗</span>
               </a>

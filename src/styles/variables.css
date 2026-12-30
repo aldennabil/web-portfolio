@@ -14,6 +14,9 @@
   --media-control-bg-hover: rgba(200, 55, 9, 0.92);
   --media-control-ink: #fdfdfc;
   --media-dot-idle: rgba(253, 253, 252, 0.55);
+  --venn-fill: rgba(20, 21, 23, 0.035);
+  --venn-fill-hover: rgba(200, 55, 9, 0.08);
+  --venn-fill-active: rgba(200, 55, 9, 0.14);
 
   /* Hairlines and borders */
   --border-subtle: #e4e2dc;

@@ -98,6 +98,15 @@ try {
 
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
 
+  // Test interactive Unique Intersection Venn diagram and subtitle cleanup
+  assert.ok(await evaluate(`!document.querySelector('#tools').innerText.includes('Languages, libraries, and software')`), 'tools subtitle removed')
+  assert.equal(await evaluate(`document.querySelectorAll('.venn-svg [data-pillar]').length`), 4)
+  await evaluate(`document.querySelector('.venn-svg [data-pillar="data-ml-engineering"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`)
+  await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Data & ML Engineering')`), 'Venn pillar click updates panel')
+  assert.ok(await evaluate(`document.querySelector('.intersection-project-list').innerText.includes('FinSight')`), 'Data & ML Engineering shows FinSight')
+  await evaluate(`document.querySelector('.venn-svg [data-pillar="intersection"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`)
+  await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Predictive & Decision Intelligence')`), 'Venn center click restores intersection')
+
   // Test subskill dialog lifecycle
   await evaluate(`document.querySelector('[data-subskill=forecasting]').focus();document.querySelector('[data-subskill=forecasting]').click()`)
   await until(() => evaluate(`Boolean(document.querySelector('.subskill-dialog[open]'))`), 'subskill popup opens')
