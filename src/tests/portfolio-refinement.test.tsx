@@ -82,7 +82,7 @@ describe('portfolio restructure', () => {
     expect(html).not.toContain('Four projects. Different problems')
   })
 
-  it('renders only BRIN and Looking for Opportunity in Work Experience with a link to Activities', () => {
+  it('renders only BRIN (with sneak peek photo) and Looking for Opportunity in Work Experience', () => {
     const html = renderToStaticMarkup(
       <ExperienceSection lang="en" navigate={() => {}} />,
     )
@@ -90,7 +90,12 @@ describe('portfolio restructure', () => {
     expect(html).toContain('NAVIGASI')
     expect(html).toContain('Looking for Opportunity')
     expect(html).toContain('#contact')
-    expect(html).toContain('?page=activities&amp;lang=en')
+    expect(html).toContain('/images/experience/brin-1.jpg')
+    expect(html).toContain('media-carousel')
+    expect(html).not.toContain(
+      'Applied data science and data engineering internship experience',
+    )
+    expect(html).not.toContain('?page=activities')
     expect(html).not.toContain('DEKA')
     expect(html).not.toContain('FinSight')
     expect(html).not.toContain('Teaching Assistant')
@@ -113,6 +118,10 @@ describe('portfolio restructure', () => {
     expect(gsbIndex).toBeGreaterThan(taIndex)
     expect((html.match(/class="activity-item"/g) ?? []).length).toBe(6)
     expect(html).toContain('activity-media')
+    expect(html).toContain('media-carousel')
+    expect(html).toContain('/images/activities/gsb-1.jpg')
+    expect(html).toContain('activity-top--no-media')
+    expect(html).not.toContain('fesma.jpg')
     expect(html).toContain('activity-description')
   })
 })

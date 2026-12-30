@@ -10,6 +10,7 @@ import { Locale } from '../types'
 import { ACTIVITIES_DATA } from '../data/activities'
 import { messages } from '../i18n/messages'
 import { Navigate } from '../hooks/usePortfolioLocation'
+import { MediaCarousel } from './MediaCarousel'
 
 function activityIcon(id: string) {
   switch (id) {
@@ -58,6 +59,11 @@ export function ActivitiesPage({
             const Icon = activityIcon(item.id)
             const period = item.period.replace(/[\u2013\u2014]/g, '-')
             const role = item.role.replace(/[\u2013\u2014]/g, ',')
+            const slides = item.images?.length
+              ? item.images
+              : item.image
+                ? [{ src: item.image, alt: item.imageAlt ?? item.organization }]
+                : []
             return (
               <article
                 className="activity-item"
@@ -76,7 +82,9 @@ export function ActivitiesPage({
                 </div>
 
                 <div className="activity-content">
-                  <div className="activity-top">
+                  <div
+                    className={`activity-top${slides.length === 0 ? ' activity-top--no-media' : ''}`}
+                  >
                     <div className="activity-header">
                       <h2>{item.organization}</h2>
                       <p className="experience-role">{role}</p>
@@ -84,20 +92,15 @@ export function ActivitiesPage({
                       <p className="activity-summary">{item.summary}</p>
                     </div>
 
-                    <div className="activity-media">
-                      {item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.imageAlt ?? `${item.organization} photo`}
-                          loading="lazy"
+                    {slides.length > 0 && (
+                      <div className="activity-media">
+                        <MediaCarousel
+                          slides={slides}
+                          label={item.organization}
+                          lang={lang}
                         />
-                      ) : (
-                        <div className="activity-media-placeholder" lang={lang}>
-                          <Icon size={28} aria-hidden="true" />
-                          <span>{t.activityPhotoSlot}</span>
-                        </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="activity-description">

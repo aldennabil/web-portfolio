@@ -30,6 +30,24 @@ export const ACTIVITIES_DATA: Activity[] = [
       'Coordinated inter-university benchmarking event with Statistics student associations of Universitas Padjadjaran involving 220 participants.',
       'Spearheaded the engineering and administration of a central alumni relational database, systematically tracing and archiving graduate records back to the class of 2005.',
     ],
+    images: [
+      {
+        src: '/images/activities/gsb-1.jpg',
+        alt: 'Gamma Sigma Beta External and Creative Economics team',
+      },
+      {
+        src: '/images/activities/gsb-2.jpg',
+        alt: 'Serving as MC during inter-university benchmarking with Undip',
+      },
+      {
+        src: '/images/activities/gsb-3.jpg',
+        alt: 'Gamma Sigma Beta and Undip Mathematics benchmarking visit group photo',
+      },
+      {
+        src: '/images/activities/gsb-4.jpg',
+        alt: 'ECE department team gathering during Statistrip',
+      },
+    ],
   },
   {
     id: 'sre',
@@ -45,6 +63,20 @@ export const ACTIVITIES_DATA: Activity[] = [
       'Expanded brand reach to an active network of over 100 community participants.',
       'Directed external relations strategies and stakeholder engagement, fostering sustainable collaborations.',
     ],
+    images: [
+      {
+        src: '/images/activities/sre-1.jpg',
+        alt: 'SRE IPB University chapter team gathering',
+      },
+      {
+        src: '/images/activities/sre-2.jpg',
+        alt: 'SRE IPB Chapter benchmarking visit with Telkom University',
+      },
+      {
+        src: '/images/activities/sre-3.jpg',
+        alt: 'External and Public Relations division at IPB University emblem',
+      },
+    ],
   },
   {
     id: 'stem',
@@ -58,6 +90,24 @@ export const ACTIVITIES_DATA: Activity[] = [
     highlights: [
       'Led a 32-person committee to plan and execute an introductory Computer Science, Design Thinking, and AI seminar, coordinating 3 guest speakers from planning through delivery.',
       'Delivered the program to 77 high school students, achieving a 4.72/5.00 post-event satisfaction score.',
+    ],
+    images: [
+      {
+        src: '/images/activities/stem-1.jpg',
+        alt: 'STEM 2024 seminar participants and committee group photo',
+      },
+      {
+        src: '/images/activities/stem-2.jpg',
+        alt: 'Design Thinking presentation session with BeyondResearch.id',
+      },
+      {
+        src: '/images/activities/stem-3.jpg',
+        alt: 'Facilitating brainstorming session with high school participants',
+      },
+      {
+        src: '/images/activities/stem-4.jpg',
+        alt: 'Introductory AI session at STEM 2024 auditorium',
+      },
     ],
   },
   {
@@ -86,6 +136,24 @@ export const ACTIVITIES_DATA: Activity[] = [
     highlights: [
       'Completed collaborations with 5+ external student organizations.',
       'Provided 10+ suitable speakers and talents matching department criteria.',
+    ],
+    images: [
+      {
+        src: '/images/activities/pku-1.jpg',
+        alt: 'Executive PKU Student Organization cabinet gathering',
+      },
+      {
+        src: '/images/activities/pku-2.jpg',
+        alt: 'Anjangsana visit with SMAN 79 Jakarta at IPB University',
+      },
+      {
+        src: '/images/activities/pku-3.jpg',
+        alt: 'Inter-department benchmarking session with Executive PKU',
+      },
+      {
+        src: '/images/activities/pku-4.jpg',
+        alt: 'Executive PKU welcoming party with division members',
+      },
     ],
   },
 ]

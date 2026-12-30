@@ -38,8 +38,6 @@ prototype_hero.html
 # Local implementation snapshots
 .superpowers/
 
-# Local raw experience archives and personal AI context notes
-Experience/
-docs/ai-context/
-docs/GRILL_SPEC.md
-docs/report.md
+# Local raw experience archives and personal documentation/AI notes
+/Experience/
+/docs/

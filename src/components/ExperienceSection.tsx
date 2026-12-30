@@ -1,11 +1,11 @@
 import { Building2, Briefcase, Compass } from 'lucide-react'
 import { Locale } from '../types'
 import { EXPERIENCE_DATA } from '../data/experience'
-import { ACTIVITIES_DATA } from '../data/activities'
 import { PROFILE_DATA } from '../data/profile'
 import { messages } from '../i18n/messages'
 import { Navigate } from '../hooks/usePortfolioLocation'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
+import { MediaCarousel } from './MediaCarousel'
 
 function experienceIcon(id: string) {
   switch (id) {
@@ -26,7 +26,6 @@ export function ExperienceSection({
   const t = messages(lang)
   const { ref, revealProps } = useRevealOnScroll<HTMLElement>()
   const isSingle = EXPERIENCE_DATA.length === 1
-  const activitiesHref = `?page=activities&lang=${lang}`
   const contactHref = `?lang=${lang}#contact`
 
   return (
@@ -40,20 +39,10 @@ export function ExperienceSection({
     >
       <div className="container">
         <div className="section-heading">
-          <div className="section-heading-row">
-            <h2 id="experience-title">
-              {t.workExperience}
-              <span className="heading-dot">.</span>
-            </h2>
-            <a
-              className="text-link section-action-link"
-              href={activitiesHref}
-              onClick={event => navigate?.(activitiesHref, event)}
-            >
-              {t.viewActivities} ({ACTIVITIES_DATA.length}) ↗
-            </a>
-          </div>
-          <p>{t.experienceNote}</p>
+          <h2 id="experience-title">
+            {t.workExperience}
+            <span className="heading-dot">.</span>
+          </h2>
         </div>
         {lang === 'id' && <p className="translation-note">{t.fallback}</p>}
         <div
@@ -64,8 +53,17 @@ export function ExperienceSection({
             const period = item.period.replace(/[\u2013\u2014]/g, '-')
             const role = item.role.replace(/[\u2013\u2014]/g, ',')
             const org = item.organization.split('•')[0].trim()
+            const slides = item.images?.length
+              ? item.images
+              : item.image
+                ? [{ src: item.image, alt: item.imageAlt ?? org }]
+                : []
             return (
-              <article className="experience-item" key={item.id} lang="en">
+              <article
+                className={`experience-item${slides.length > 0 ? ' experience-item--with-media' : ''}`}
+                key={item.id}
+                lang="en"
+              >
                 <div className="experience-rail-col" aria-hidden="true">
                   <div className="experience-icon-box">
                     {item.logo ? (
@@ -89,6 +87,11 @@ export function ExperienceSection({
                     </ul>
                   </details>
                 </div>
+                {slides.length > 0 && (
+                  <div className="experience-media">
+                    <MediaCarousel slides={slides} label={org} lang={lang} />
+                  </div>
+                )}
               </article>
             )
           })}

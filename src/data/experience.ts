@@ -15,5 +15,19 @@ export const EXPERIENCE_DATA: Experience[] = [
     ],
     badgeText: 'BRIN NAVIGASI',
     badgeGradient: 'linear-gradient(135deg, #c83709, #21201e)',
+    images: [
+      {
+        src: '/images/experience/brin-1.jpg',
+        alt: 'Alden Nabil Wibowo Effendy and IPB Statistics interns at BRIN',
+      },
+      {
+        src: '/images/experience/brin-2.jpg',
+        alt: 'NAVIGASI Platform internship cohort at BRIN',
+      },
+      {
+        src: '/images/experience/brin-3.jpg',
+        alt: 'Visit at the BJ Habibie aircraft monument at BRIN Serpong',
+      },
+    ],
   },
 ]

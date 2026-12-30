@@ -66,6 +66,11 @@ try {
   assert.equal(await evaluate(`document.querySelector('#experience #credentials-track')`), null)
   assert.ok(await evaluate(`document.querySelector('.brand').textContent.includes('Alden Nabil Wibowo Effendy')`))
   assert.ok(await evaluate(`document.querySelector('#experience').innerText.includes('BRIN') && document.querySelector('#experience').innerText.includes('Looking for Opportunity') && !document.querySelector('#experience').innerText.includes('DEKA') && !document.querySelector('#experience').innerText.includes('FinSight')`))
+  assert.ok(await evaluate(`!document.querySelector('#experience').innerText.includes('Applied data science and data engineering internship experience.') && !document.querySelector('#experience').innerText.includes('View activities')`), 'experience subtitle and view activities link removed')
+  assert.ok(await evaluate(`document.querySelector('#experience .experience-media img')?.naturalWidth > 0`), 'BRIN sneak peek photo loaded')
+  assert.ok(await evaluate(`document.querySelectorAll('#experience .media-carousel-slide').length >= 3`), 'BRIN carousel has >= 3 slides')
+  await evaluate(`document.querySelector('#experience .media-carousel-next').click()`)
+  await until(() => evaluate(`document.querySelector('#experience .media-carousel-counter')?.textContent.trim() === '2 / 3'`), 'BRIN carousel advances to slide 2')
   assert.ok(await evaluate(`document.querySelector('#credentials-track').scrollWidth>document.querySelector('#credentials-track').clientWidth`), 'credentials scroll locally')
   assert.ok(await evaluate(`Boolean(document.querySelector('[role="scrollbar"]'))`), 'single full-width scrollbar present')
 
@@ -131,6 +136,11 @@ try {
   assert.equal(await evaluate(`document.querySelectorAll('.activity-item').length`), 6)
   assert.ok(await evaluate(`document.querySelector('.activity-item').innerText.includes('Teaching Assistant')`), 'TA is first on Activities page')
   assert.ok(await evaluate(`Boolean(document.querySelector('.activity-media')) && Boolean(document.querySelector('.activity-description'))`), 'activity media slot and description present')
+  assert.equal(await evaluate(`document.querySelector('[data-activity-id="fesma"] .activity-media')`), null, 'fesma has no photo slot')
+  assert.ok(await evaluate(`document.querySelectorAll('[data-activity-id="gsb"] .media-carousel-slide').length >= 3`), 'GSB carousel has >= 3 slides')
+  await until(() => evaluate(`(() => { const imgs = [...document.querySelectorAll('.activity-media img')]; return imgs.length >= 15 && imgs.every(img => img.complete && img.naturalWidth > 0) })()`), 'all activity carousel photos loaded')
+  await evaluate(`document.querySelector('[data-activity-id="gsb"] .media-carousel-next').click()`)
+  await until(() => evaluate(`document.querySelector('[data-activity-id="gsb"] .media-carousel-counter')?.textContent.trim() === '2 / 4'`), 'GSB carousel advances to slide 2')
   assert.ok(await evaluate(`(() => { const items = [...document.querySelectorAll('.activity-item')].map(el => el.getBoundingClientRect()); return items[1].top >= items[0].bottom - 4 && Math.abs(items[1].left - items[0].left) < 4 })()`), 'activities stack in single column')
   await screenshot('activities-page.png')
 

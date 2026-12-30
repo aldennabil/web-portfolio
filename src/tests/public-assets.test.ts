@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/certifications'
+import { EXPERIENCE_DATA } from '../data/experience'
 import { ACTIVITIES_DATA } from '../data/activities'
 import { TECHNICAL_TOOLS } from '../data/skills'
 
@@ -18,7 +19,14 @@ describe('published evidence', () => {
     )
     urls.push(
       ...CERTIFICATIONS_DATA.flatMap(c => [c.image, c.pdfUrl]),
-      ...ACTIVITIES_DATA.map(a => a.image),
+      ...EXPERIENCE_DATA.flatMap(e => [
+        e.image,
+        ...(e.images?.map(i => i.src) ?? []),
+      ]),
+      ...ACTIVITIES_DATA.flatMap(a => [
+        a.image,
+        ...(a.images?.map(i => i.src) ?? []),
+      ]),
       '/resume.pdf',
       '/images/portrait.jpg',
       '/images/ipb-logo.png',

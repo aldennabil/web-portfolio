@@ -131,6 +131,7 @@ describe('Data Schema & Relational Integrity Seam', () => {
     it('contains only the BRIN work experience entry with valid structure', () => {
       expect(EXPERIENCE_DATA).toHaveLength(1)
       expect(EXPERIENCE_DATA[0].id).toBe('brin')
+      expect((EXPERIENCE_DATA[0].images ?? []).length).toBeGreaterThanOrEqual(3)
 
       const ids = new Set<string>()
       for (const exp of EXPERIENCE_DATA) {
@@ -174,6 +175,14 @@ describe('Data Schema & Relational Integrity Seam', () => {
           expect(ACTIVITIES_DATA[i - 1].startDate >= activity.startDate).toBe(true)
         }
       }
+
+      for (const id of ['gsb', 'sre', 'stem', 'pku']) {
+        const entry = ACTIVITIES_DATA.find(a => a.id === id)
+        expect((entry?.images ?? []).length, `${id} needs >= 3 photos`).toBeGreaterThanOrEqual(3)
+      }
+      const fesma = ACTIVITIES_DATA.find(a => a.id === 'fesma')
+      expect(fesma?.image).toBeUndefined()
+      expect(fesma?.images).toBeUndefined()
     })
   })
 })

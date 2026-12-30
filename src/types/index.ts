@@ -105,6 +105,11 @@ export interface Certification {
   openImageOnly?: boolean;
 }
 
+export interface MediaSlide {
+  src: string;
+  alt: string;
+}
+
 export interface Experience {
   id: string;
   role: string;
@@ -115,6 +120,9 @@ export interface Experience {
   badgeText: string;
   badgeGradient: string;
   logo?: string;
+  image?: string;
+  imageAlt?: string;
+  images?: MediaSlide[];
   gallery?: string[];
 }
 
@@ -129,5 +137,6 @@ export interface Activity {
   highlights: string[];
   image?: string;
   imageAlt?: string;
+  images?: MediaSlide[];
   logo?: string;
 }
