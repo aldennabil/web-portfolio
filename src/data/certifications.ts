@@ -6,25 +6,25 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     title: "BNSP Certified Data Analyst",
     issuer: "LSP TIK Global • National Professional Certification Board",
     year: 2026,
-    category: "Professional National Certification",
-    tags: ["Data Analysis", "National License", "BNSP"],
+    category: "National Professional Certification",
+    tags: ["Data Analysis", "BNSP"],
     image: "/images/certifications/BNSP_Data Analyst_Alden.png",
     pdfUrl: "/images/certifications/BNSP_Data Analyst_Alden.png",
     isFeatured: true,
-    featuredBadge: "⭐ FEATURED CREDENTIAL",
+    featuredBadge: "Featured",
     openImageOnly: true
   },
   {
     id: "toeic",
-    title: "TOEIC Official Certificate (Score: 930/990)",
-    issuer: "ILA IPB University • Top 1% Working Proficiency",
+    title: "TOEIC Listening and Reading (930/990)",
+    issuer: "ILA IPB University",
     year: 2025,
     category: "International English Proficiency",
-    tags: ["English", "TOEIC 930", "Professional"],
+    tags: ["English", "TOEIC"],
     image: "/images/certifications/TOEIC_Alden Nabil Wibowo Effendy.png",
     pdfUrl: "/images/certifications/TOEIC_Alden Nabil Wibowo Effendy.png",
     isFeatured: true,
-    featuredBadge: "⭐ OFFICIAL SCORE 930/990",
+    featuredBadge: "Listening and Reading",
     openImageOnly: true
   },
   {
@@ -37,14 +37,14 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     image: "/images/certifications/Project Management Ready, PMI 2024.png",
     pdfUrl: "/images/certifications/Project Management Ready, PMI 2024.pdf",
     isFeatured: true,
-    featuredBadge: "⭐ GLOBAL PMI CREDENTIAL"
+    featuredBadge: "Project Management"
   },
   {
     id: "gammafest-cert",
     title: "Gammafest Data Science Competition",
     issuer: "Gamma Sigma Beta • IPB University",
     year: 2026,
-    category: "🏆 3rd Winner & Most Applicable",
+    category: "3rd Place & Most Applicable Award",
     tags: ["Data Science", "Competition", "3rd Place"],
     image: "/images/certifications/Sertifikat Gammafest 2026 - Alden Nabil.png",
     pdfUrl: "/images/certifications/Sertifikat Gammafest 2026 - Alden Nabil.pdf"
@@ -65,7 +65,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "Microsoft & LinkedIn",
     year: 2025,
     category: "Analytics",
-    tags: ["Data Analysis", "BI", "Microsoft"],
+    tags: ["Data Analysis", "Business Intelligence"],
     image: "/images/certifications/Career Essentials in Data Analysis by Microsoft and LinkedIn.png",
     pdfUrl: "/images/certifications/Career Essentials in Data Analysis by Microsoft and LinkedIn.pdf"
   },
@@ -155,7 +155,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     issuer: "LinkedIn Learning",
     year: 2025,
     category: "Decision Making",
-    tags: ["Critical Thinking", "Problem Solving", "Decisions"],
+    tags: ["Critical Thinking", "Problem Solving"],
     image: "/images/certifications/CertificateOfCompletion_Develop Critical Thinking DecisionMaking and ProblemSolving Skills.png",
     pdfUrl: "/images/certifications/CertificateOfCompletion_Develop Critical Thinking DecisionMaking and ProblemSolving Skills.pdf"
   },
@@ -171,9 +171,9 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   },
   {
     id: "asprak-psd",
-    title: "Teaching Assistant: Data Science Programming",
-    issuer: "IPB University • Dept. of Statistics",
-    year: 2025,
+    title: "Teaching Assistant: Introduction to Data Science",
+    issuer: "IPB University",
+    year: 2026,
     category: "Academic Instruction",
     tags: ["Teaching", "Python", "Data Science"],
     image: "/images/certifications/Asprak PSD - Alden Nabil Wibowo.png",

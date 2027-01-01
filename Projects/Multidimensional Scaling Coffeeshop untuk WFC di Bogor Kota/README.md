@@ -1,10 +1,10 @@
 ---
 id: "coffeeshop"
-title: "Bogor Coffee Wars: MDS & Sentiment NLP"
+title: "Bogor Coffee Shops: Workspaces, Ambience and Taste"
 category: "Market Intelligence"
 period: "2025"
-formulaBadge: "2D Non-Metric MDS & Lexicon NLP"
-tags: ["Python", "MDS", "NLP", "Google Maps Scraping", "Market Intelligence"]
+formulaBadge: "Multidimensional scaling and sentiment analysis"
+tags: ["Review analysis", "MDS", "Python", "Sentiment analysis", "Google Maps"]
 
 artifacts:
   paper: ""
@@ -25,7 +25,7 @@ gallery:
   - "/artifacts/coffeeshop/plot_cell_23_1.png"
   - "/artifacts/coffeeshop/plot_text_analysis_22.png"
 
-portfolio: {"spotlightOrder": 4, "status": {"en": "Personal project", "id": "Proyek pribadi"}, "summary": {"en": "Mapping how Bogor coffee shops compete.", "id": "Memetakan persaingan kedai kopi Bogor."}, "competencyIds": ["forecasting", "bi"], "contribution": {"en": "I developed this personal analysis of customer reviews and coffee-shop positioning.", "id": "Saya mengembangkan analisis pribadi tentang ulasan pelanggan dan posisi kedai kopi."}, "problem": {"en": "Review text contains practical signals about work-friendly and lifestyle-oriented venues.", "id": "Teks ulasan memuat informasi praktis tentang kedai untuk bekerja dan bersosialisasi."}, "methodology": {"en": "Text processing, sentiment analysis and multidimensional scaling were used to compare venue profiles.", "id": "Pemrosesan teks, analisis sentimen, dan multidimensional scaling digunakan untuk membandingkan profil kedai."}, "results": {"en": "A perceptual map makes differences between venue profiles easier to inspect and discuss.", "id": "Peta persepsi memudahkan peninjauan dan pembahasan perbedaan profil kedai."}, "limitations": {"en": "Online reviews are a self-selected sample. Map proximity summarizes the chosen attributes and is not proof of a commercial opportunity.", "id": "Ulasan daring merupakan sampel yang terseleksi sendiri. Kedekatan pada peta merangkum atribut terpilih, bukan bukti peluang komersial."}, "caption": {"en": "Coffee-shop perceptual map from the original analysis.", "id": "Peta persepsi kedai kopi dari analisis asli."}, "image": "/images/projects/spotlight-coffeeshop.jpg"}
+portfolio: {"spotlightOrder": 4, "status": {"en": "Personal project", "id": "Proyek pribadi"}, "summary": {"en": "Google Maps reviews reveal which cafés customers describe in similar terms, even when the venues are far apart.", "id": "Peta persepsi dari ulasan Google Maps menunjukkan kedai yang dinilai serupa oleh pelanggan meski letaknya berjauhan."}, "competencyIds": ["statistics", "bi"], "contribution": {"en": "I analyzed customer reviews from Google Maps and mapped similarities between coffee shops in Bogor.", "id": "Saya menganalisis ulasan pelanggan di Google Maps dan memetakan kemiripan antarkedai kopi di Bogor."}, "problem": {"en": "Reviews describe individual visits. I wanted to see which cafés customers described in similar terms.", "id": "Setiap ulasan menceritakan pengalaman satu pengunjung. Saya ingin mengetahui kedai mana saja yang dinilai serupa oleh pelanggan."}, "methodology": {"en": "The notebook scores words associated with taste, ambience and facilities for working.\n\nThe analysis assigned each café an attribute profile based on review sentiment. It calculated Euclidean distances between standardized profiles, then projected those differences onto a two-dimensional map using MDS.", "id": "Notebook memberi skor pada kata yang berkaitan dengan rasa, suasana, dan fasilitas untuk bekerja.\n\nAnalisis ini menyusun profil atribut setiap kedai berdasarkan sentimen ulasan. Jarak Euclidean dihitung untuk setiap pasangan profil yang telah dibakukan, lalu dipetakan ke dua dimensi menggunakan MDS."}, "results": {"en": "Reviewers singled out Titik Kumpul for work facilities and Kopi Wangsa for taste. The map shows how their profiles compare with other cafés in Bogor.", "id": "Ulasan pelanggan menonjolkan fasilitas bekerja di Titik Kumpul dan cita rasa di Kopi Wangsa. Peta memperlihatkan posisi kedua kedai tersebut dibandingkan dengan kedai lain di Bogor."}, "limitations": {"en": "Online reviewers may not represent all customers. Distances on the map reflect only the attributes I analyzed.", "id": "Penulis ulasan daring belum tentu mewakili seluruh pelanggan. Jarak pada peta hanya mencerminkan atribut yang saya analisis."}, "image": "/images/project-covers/coffeeshop.webp", "interpretation": {"en": "Two nearby points represent cafés with similar review profiles, even if the venues are far apart in the city. The distance summarizes several attributes, so individual comments remain useful for identifying which facilities or menu items shaped a rating.", "id": "Dua titik yang berdekatan mewakili kedai dengan profil ulasan serupa meski lokasi fisiknya berjauhan. Jarak pada peta merangkum beberapa atribut. Komentar pelanggan membantu menjelaskan fasilitas atau menu yang mendasari penilaian tersebut."}, "figures": [{"file": "figure-1.webp", "en": "Perceptual map of Bogor cafés", "id": "Peta persepsi kedai kopi di Bogor"}]}
 ---
 
 # Bogor Coffee Wars: MDS & Sentiment NLP
@@ -48,9 +48,8 @@ The coffee shop industry in Bogor Kota has experienced rapid saturation, splitti
 With rising commercial real estate lease costs in Bogor, coffee shop operators need empirical market intelligence regarding which functional and emotional attributes drive customer loyalty before choosing venue concepts and equipment investments.
 
 ### 3. Data Collection & Source
-- **Data Source**: Unstructured customer text reviews and 1–5 star ratings scraped from Google Maps API/scrapers for popular coffee shops across Bogor Kota.
-- **Attributes Analyzed**: Wi-Fi speed & stability, socket/electrical outlet availability, ambient acoustics, seating ergonomics, coffee flavor notes, food variety, and pricing tiers.
-- **Pre-processing**: Indonesian stopword removal, slang normalization, tokenization, and lexicon-based polarity scoring.
+
+Customer reviews of coffee shops in Bogor from Google Maps.
 
 ### 4. Methodology
 1. **Natural Language Processing & Sentiment Scoring**: Built text parsing pipelines in Python to extract attribute mentions and compute polarity sentiment indices across venues.

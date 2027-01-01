@@ -3,7 +3,7 @@ import { Profile } from '../types'
 export const PROFILE_DATA: Profile = {
   fullName: "ALDEN NABIL WIBOWO EFFENDY",
   roleTitle: "Applied Data Scientist",
-  tagline: "Final-year Statistics & Data Science undergraduate at IPB University. Machine learning, forecasting, and analytics for practical decisions.",
+  tagline: "Final-year Statistics & Data Science undergraduate at IPB University. I build forecasting models, prepare data pipelines, and develop analytical dashboards.",
   university: "IPB University",
   degree: "B.S. in Statistics & Data Science (in progress)",
   gpa: "3.83 / 4.00",

@@ -1,10 +1,10 @@
 ---
 id: "commodity-ts"
-title: "Commodity Price Early-Warning Forecasting"
+title: "West Java Rice Price Forecasts: ETS and LSTM"
 category: "Predictive ML"
 period: "Dec 2025"
-formulaBadge: "ETS vs LSTM • MAPE: 3.26%"
-tags: ["Python", "R", "ETS", "ARIMA", "LSTM", "Prophet", "Time Series"]
+formulaBadge: "ETS test MAPE of 3.26%"
+tags: ["Time series", "ETS", "LSTM", "Python", "R"]
 
 artifacts:
   paper: "Kelompok 8 Paralel 1.pdf"
@@ -24,7 +24,7 @@ gallery:
   - "/artifacts/commodity-ts/plot_RM_1.png"
   - "/artifacts/commodity-ts/Ujian Lisan 1.jpeg"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Comparing statistical and neural approaches to commodity forecasting.", "id": "Membandingkan pendekatan statistik dan neural untuk peramalan komoditas."}, "competencyIds": ["forecasting", "ml"], "results": {"en": "Compare ETS and LSTM in a limited-data forecasting setting. Inspect forecast horizon, preprocessing and evaluation in the report."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Time series forecasting", "id": "Peramalan deret waktu"}, "summary": {"en": "For medium-grade rice at mills, exponential smoothing tracked test prices more closely than an LSTM.", "id": "Pada data uji harga beras medium di tingkat penggilingan, ramalan pemulusan eksponensial lebih mendekati harga aktual daripada LSTM."}, "competencyIds": ["forecasting", "ml"], "results": {"en": "ETS achieved a test MAPE of 3.26%, compared with 4.54% for the LSTM. Test RMSE was also lower for ETS, at 589.92 versus 762.37.", "id": "MAPE data uji mencapai 3,26% untuk ETS dan 4,54% untuk LSTM. RMSE uji ETS juga lebih rendah, yaitu 589,92 dibandingkan dengan 762,37."}, "limitations": {"en": "The ranking reflects one commodity, one region, and a limited time series. It may change with a longer forecast horizon.", "id": "Hasil ini terbatas pada satu komoditas dan satu wilayah dengan deret waktu yang pendek. Urutan kinerja model dapat berubah untuk horizon peramalan yang lebih panjang."}, "problem": {"en": "With a limited monthly series, would an LSTM capture seasonal price changes more accurately than exponential smoothing?", "id": "Dengan data bulanan yang terbatas, apakah LSTM lebih akurat daripada pemulusan eksponensial dalam memprediksi perubahan harga musiman?"}, "methodology": {"en": "ETS models the level, trend and seasonality of the price series. The LSTM learns sequences from earlier prices.\n\nThe monthly series spans 2013 to 2024. Earlier observations formed the training set, and later months formed the test set. Both models were evaluated on the same prices using percentage error, absolute error and RMSE.", "id": "ETS memodelkan level, tren, dan pola musiman harga. LSTM mempelajari urutan perubahan harga dari pengamatan sebelumnya.\n\nDeret bulanan mencakup 2013 hingga 2024. Pengamatan awal digunakan untuk melatih model, sedangkan bulan-bulan terakhir menjadi data uji. Kedua model dievaluasi pada harga yang sama menggunakan galat persentase, galat absolut, dan RMSE."}, "interpretation": {"en": "Both metrics favor ETS for this series. The monthly data provide relatively few examples of unusual price jumps. Comparing the forecast lines with actual prices shows where a model followed the broader trend but missed the timing of a change.", "id": "Kedua ukuran galat mendukung ETS untuk deret ini. Data bulanan memuat relatif sedikit contoh lonjakan harga yang tidak biasa. Grafik harga aktual dan ramalan memperlihatkan kapan model mengikuti tren umum tetapi meleset dalam memperkirakan waktu perubahan harga."}, "image": "/images/project-covers/commodity-ts.webp", "figures": [{"file": "figure-1.webp", "en": "Monthly rice prices at mills in West Java", "id": "Harga bulanan beras di tingkat penggilingan di Jawa Barat"}, {"file": "figure-2.webp", "en": "LSTM forecasts and observed prices in the test period", "id": "Harga aktual dan ramalan LSTM pada periode uji"}, {"file": "figure-3.webp", "en": "Trend, seasonal pattern and residuals in rice prices", "id": "Tren, pola musiman, dan residual harga beras"}, {"file": "figure-4.webp", "en": "ETS forecasts compared with observed mill prices", "id": "Ramalan ETS dan harga aktual di penggilingan"}]}
 ---
 
 # Seasonal Commodity Price Forecasting: ETS vs LSTM Deep Learning
@@ -47,9 +47,8 @@ West Java rice prices exhibit strong upward trends with irregular seasonal spike
 Unforecasted food price spikes disproportionately affect low-income households and trigger localized inflation. A 6-month early-warning window gives food agencies sufficient lead time for supply-side interventions.
 
 ### 3. Data Collection & Source
-- **Data Source**: West Java rice price time series (BPS/PIHPS), monthly granularity.
-- **Observations**: 134 months (2013–2024); train set n=107, test set n=27.
-- **Pre-processing**: Missing value imputation via `na.approx`, ADF/KPSS stationarity tests, Box-Cox variance stabilization, differencing.
+
+Monthly prices for medium-grade rice at mills in West Java.
 
 ### 4. Methodology
 1. **ETS (Holt-Winters)**: State-space Exponential Smoothing with MLE parameter estimation.

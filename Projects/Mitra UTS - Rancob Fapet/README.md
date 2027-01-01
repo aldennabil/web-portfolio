@@ -1,10 +1,10 @@
 ---
 id: "consulting-anova"
-title: "Statistical Consulting: RCBD ANOVA Research"
+title: "Comparing Protein Levels Across Four Sausage Formulations"
 category: "Statistical Research"
-period: "Jan – Mar 2026"
-formulaBadge: "Two-Factor RCBD ANOVA + Tukey HSD"
-tags: ["R", "RCBD ANOVA", "Tukey HSD", "Statistical Consulting", "ADEPT Framework"]
+period: "Jan - Mar 2026"
+formulaBadge: "ANOVA and Tukey comparisons"
+tags: ["ANOVA", "Tukey HSD", "R", "Experimental design", "Statistical consulting"]
 
 artifacts:
   paper: "TA1.Project1.Summaries_Kelompok 13.pdf"
@@ -22,7 +22,7 @@ gallery:
   - "/artifacts/consulting-anova/plot_proksimat_simplo_9.png"
   - "/artifacts/consulting-anova/Poster.pdf"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Experimental-design diagnostics and ANOVA for research.", "id": "Diagnostik rancangan percobaan dan ANOVA untuk penelitian."}, "competencyIds": ["statistics"], "results": {"en": "Inspect experimental assumptions, ANOVA and post-hoc comparisons in the research report."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Statistical consulting", "id": "Konsultasi statistika"}, "summary": {"en": "A laboratory experiment tested whether differences in protein content persisted after accounting for experimental blocks.", "id": "Percobaan laboratorium menguji apakah kadar protein antarformulasi tetap berbeda setelah memperhitungkan variasi antarkelompok percobaan."}, "competencyIds": ["statistics"], "results": {"en": "Formulations P2 and P4 had significantly higher mean protein levels than P1 and P3. The Tukey comparisons did not distinguish P2 from P4.", "id": "Rata-rata kadar protein P2 dan P4 lebih tinggi secara signifikan daripada P1 dan P3. Uji Tukey tidak menemukan perbedaan signifikan antara P2 dan P4."}, "limitations": {"en": "These comparisons apply to the formulations and experimental conditions in the study.", "id": "Hasil perbandingan hanya berlaku untuk formulasi dan kondisi percobaan yang diteliti."}, "problem": {"en": "A researcher needed to determine which formulations differed in composition while accounting for variation between experimental blocks.", "id": "Peneliti perlu mengidentifikasi perbedaan komposisi antarformulasi dengan memperhitungkan keragaman antarkelompok percobaan."}, "methodology": {"en": "The randomized complete block design separated variation between blocks from variation between formulations. Residual plots helped assess model assumptions. Tukey intervals then showed which pairs differed after accounting for multiple comparisons.", "id": "Rancangan acak kelompok lengkap memisahkan keragaman antarkelompok percobaan dari keragaman antarformulasi. Grafik residual membantu memeriksa asumsi model. Selang Tukey menunjukkan pasangan yang berbeda setelah memperhitungkan banyaknya perbandingan."}, "interpretation": {"en": "In the interval plot, a comparison that crosses zero is consistent with equal means. The evidence supports two groups of formulations. Protein alone does not settle which recipe is preferable on other measures, such as texture or storage stability.", "id": "Pada grafik selang, pasangan dengan selang yang mencakup nol masih mungkin memiliki rata-rata yang sama. Hasil uji mendukung pengelompokan formulasi berdasarkan kadar protein. Pemilihan resep juga memerlukan penilaian aspek lain seperti tekstur atau stabilitas penyimpanan."}, "image": "/images/project-covers/consulting-anova.webp", "figures": [{"file": "figure-1.webp", "en": "Tukey intervals for pairwise differences", "id": "Selang Tukey untuk perbedaan rata-rata antarperlakuan"}, {"file": "figure-2.webp", "en": "Normal quantile plot for model residuals", "id": "Plot kuantil normal residual model"}, {"file": "figure-3.webp", "en": "Residuals in observation order", "id": "Residual menurut urutan pengamatan"}]}
 ---
 
 # Statistical Consulting: Two-Factor RCBD ANOVA
@@ -45,9 +45,8 @@ A postgraduate researcher in the Faculty of Animal Science (Fapet IPB) required 
 Improper statistical modeling (e.g., ignoring block effects or applying t-tests instead of ANOVA with appropriate post-hoc corrections) leads to inflated false discovery rates and unreliable scientific conclusions unsuitable for peer-reviewed publication.
 
 ### 3. Data Collection & Source
-- **Data Source**: Lab assay data from 3-month microbial proximate composition experiment (Fapet IPB).
-- **Design**: Two-Factor Randomized Complete Block Design (RCBD).
-- **Dataset**: `Simplo.xlsx` — replicate measurements across treatment combinations and blocks.
+
+Laboratory measurements of sausage composition under different experimental treatments.
 
 ### 4. Methodology
 1. **Assumption Verification**: Shapiro-Wilk test (normality of residuals), Bartlett's test (homogeneity of variance), Tukey's non-additivity test (block × treatment non-interaction).

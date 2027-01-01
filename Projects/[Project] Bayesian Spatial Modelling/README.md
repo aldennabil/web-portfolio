@@ -1,10 +1,11 @@
 ---
 id: "bayesian-spatial"
-title: "Hybrid XGBoost–Bayesian Spatial Calibration for PM2.5"
+title: "Estimating PM2.5 at Unmonitored Locations in Jakarta"
+paperUrl: "https://doi.org/10.29244/ijsa.v10i2p169-181"
 category: "Statistical Research"
-period: "2025 – 2026"
-formulaBadge: "DBSC · R² = 0.642 (RMSE 14.26 μg/m³)"
-tags: ["Python", "R", "XGBoost", "R-INLA", "BYM2", "SPDE", "Bayesian Spatial Modelling", "Air Quality", "PM2.5"]
+period: "2025 - 2026"
+formulaBadge: "Leave-one-station-out validation"
+tags: ["Spatial statistics", "XGBoost", "INLA-SPDE", "R", "Python"]
 
 artifacts:
   paper: "BAYES_K1_2 (1).docx"
@@ -28,7 +29,7 @@ gallery:
   - "/artifacts/bayesian-spatial-pm25/plot_06_model_comparison_1.png"
   - "/artifacts/bayesian-spatial-pm25/plot_06_model_comparison_2.png"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Bayesian spatial calibration for Jakarta air-quality estimates.", "id": "Kalibrasi spasial Bayesian untuk estimasi kualitas udara Jakarta."}, "competencyIds": ["statistics", "ml"], "results": {"en": "Compare tree-based prediction with spatial residual modeling; inspect the original report for validation assumptions."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Published in IJSA, volume 10, issue 2", "id": "Terbit di IJSA, volume 10, nomor 2"}, "summary": {"en": "Each test used four stations to predict daily pollution at the fifth. The Bayesian model performed best across sites.", "id": "Setiap pengujian menggunakan empat stasiun untuk memprediksi polusi harian di stasiun kelima. Model Bayesian memberi hasil terbaik antarlokasi."}, "competencyIds": ["statistics", "ml"], "results": {"en": "INLA-SPDE had the lowest error at held-out stations. The published RMSE was 17.24 µg/m³, MAE was 12.25 µg/m³ and R² was 0.47.", "id": "INLA-SPDE menghasilkan galat terendah di stasiun uji. Artikel yang terbit melaporkan RMSE 17,24 µg/m³, MAE 12,25 µg/m³, dan R² 0,47."}, "limitations": {"en": "With only five stations, the study could assess performance at just a few locations. Estimates elsewhere in Jakarta remain uncertain.", "id": "Validasi hanya mencakup lima lokasi. Ketepatan estimasi di wilayah Jakarta lainnya masih belum pasti."}, "problem": {"en": "Jakarta had only five public monitoring stations in the study dataset. A random split of daily readings could place the same station in both training and test data. The research question was how well a model could estimate PM2.5 somewhere it had never observed.", "id": "Data penelitian hanya mencakup lima stasiun pemantauan publik di Jakarta. Jika pengamatan harian dibagi secara acak, stasiun yang sama bisa masuk ke data latih dan data uji. Penelitian ini menguji seberapa akurat model mengestimasi PM2.5 di lokasi yang belum pernah diamati."}, "methodology": {"en": "The study compared XGBoost, Bayesian INLA-SPDE, and hybrid models.\n\nThe inputs combined daily observations from January 2024 to February 2025 with ERA5-Land weather data. Each validation round trained on four sites and predicted the fifth, so the model had to generalize to an unfamiliar location.", "id": "Studi ini membandingkan XGBoost, INLA-SPDE Bayesian, dan model gabungan.\n\nData masukan menggabungkan pengamatan harian dari Januari 2024 hingga Februari 2025 dengan data cuaca ERA5-Land. Setiap putaran validasi menggunakan empat stasiun untuk melatih model dan satu stasiun lain sebagai lokasi uji."}, "caption": {"en": "Metrics from the published article. The local draft reports an earlier evaluation.", "id": "Metrik mengacu pada artikel yang terbit. Draf lokal memuat evaluasi terdahulu."}, "interpretation": {"en": "Adding XGBoost to the spatial model did not improve its performance in this test. The gap between RMSE and MAE reflects the extra weight RMSE gives to large errors. These scores measure how well predictions transfer across sites. Forecasting future days would require a separate test over time.", "id": "Penambahan XGBoost tidak memperbaiki kinerja model spasial dalam pengujian ini. RMSE lebih peka terhadap galat besar sehingga nilainya lebih tinggi daripada MAE. Skor ini mengukur kemampuan model memprediksi lokasi lain. Kemampuan meramalkan hari berikutnya perlu diuji secara terpisah."}, "image": "/images/project-covers/bayesian-spatial.webp", "figures": [{"file": "figure-1.webp", "en": "Five monitoring sites in Jakarta", "id": "Lima stasiun pemantauan di Jakarta"}, {"file": "figure-2.webp", "en": "Daily PM2.5 estimates and uncertainty at two stations", "id": "Estimasi harian PM2.5 dan ketidakpastian di dua stasiun"}, {"file": "figure-3.webp", "en": "Spatial model parameters across validation folds", "id": "Parameter model spasial pada tiap lipatan validasi"}]}
 ---
 
 # Hybrid XGBoost — Dynamic Bayesian Spatial Calibration for PM2.5 Prediction
@@ -51,10 +52,8 @@ PM2.5 (particulate matter < 2.5 μm) is a primary health hazard causing cardiova
 Accurate daily PM2.5 forecasting enables public health early-warning systems, pollution episode alerts, and evidence-based traffic/industry regulation. Jakarta's sparse monitoring network currently limits the spatial precision of official air quality estimates, leaving millions of residents in unmonitored areas without reliable exposure data.
 
 ### 3. Data Collection & Source
-- **PM2.5 Data**: ISPU DKI Jakarta — 5 official stations (DKI1–DKI5), daily readings (Jan 2023 – Feb 2025).
-- **Meteorological Data**: ERA5-Land reanalysis (ECMWF) — temperature (t2m, d2m, skt), wind (u10/v10, wind speed), surface pressure (sp), solar radiation (ssrd), heat flux (sshf), precipitation (tp).
-- **Temporal Lag Features**: PM2.5_lag1, month, day_of_week, is_weekend.
-- **Train/Test Split**: Jan 2023 – Sep 2024 (train) → Oct 2024 – Feb 2025 (test).
+
+Daily PM2.5 readings from five monitoring stations in Jakarta.
 
 ### 4. Methodology
 1. **XGBoost (Stage 1)**: Hyperparameter-tuned regressor (max_depth=2, lr=0.05, n_estimators=200) on meteorological features; XGBoost imputation for missing values.

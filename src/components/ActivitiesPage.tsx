@@ -51,10 +51,11 @@ export function ActivitiesPage({
             <span className="heading-dot">.</span>
           </h1>
         </div>
-        {lang === 'id' && <p className="translation-note">{t.fallback}</p>}
 
         <div className="activities-timeline">
-          {ACTIVITIES_DATA.map(item => {
+          {ACTIVITIES_DATA.map(entry => {
+            const translation = lang === 'id' ? entry.indonesian : undefined
+            const item = translation ? { ...entry, ...translation } : entry
             const Icon = activityIcon(item.id)
             const period = item.period.replace(/[\u2013\u2014]/g, '-')
             const role = item.role.replace(/[\u2013\u2014]/g, ',')
@@ -68,7 +69,7 @@ export function ActivitiesPage({
                 className="activity-item"
                 key={item.id}
                 data-activity-id={item.id}
-                lang="en"
+                lang={translation ? 'id' : 'en'}
               >
                 <div className="experience-rail-col" aria-hidden="true">
                   <div className="experience-icon-box">

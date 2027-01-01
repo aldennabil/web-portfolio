@@ -3,30 +3,45 @@ import { Experience } from '../types'
 export const EXPERIENCE_DATA: Experience[] = [
   {
     id: 'brin',
-    role: 'Data Engineer Intern at NAVIGASI Platform',
+    role: 'Data Engineering Intern, NAVIGASI Platform',
     organization: 'National Research and Innovation Agency (BRIN)',
     period: 'Sep 2026 - Dec 2026',
-    summary:
-      'Developed a Deep Learning (LSTM + Optuna) commodity price forecasting pipeline, a 5-indicator BPS Input-Output/AHP scoring model for 23 priority industrial commodities, and multi-source Python and PostgreSQL integration on the live BRIN-NAVIGASI platform.',
+    summary: "I worked on commodity price forecasting and data integration for BRIN's NAVIGASI platform. I also developed a model to rank industrial commodities.",
     highlights: [
-      'Developed and validated a monthly commodity price forecasting pipeline using Deep Learning (LSTM) and Optuna across 1-, 3-, and 5-year horizons, applying automated model benchmarking (MAE vs. naive baseline).',
-      'Built a 5-indicator scoring model in Python using BPS Input-Output multipliers and AHP weighting to evaluate and rank 23 priority industrial commodities on the live BRIN-NAVIGASI platform.',
-      'Integrated and cleaned multi-source datasets (2.84M+ trade records, 382K+ patents, 54.6K prices) in Python and PostgreSQL within a 10-intern team, enforcing data reliability through 914+ unit tests and 187 PostgreSQL integration tests.',
+      'Built an LSTM pipeline to forecast monthly prices one, three, and five years ahead. I tuned the model with Optuna and compared its MAE with a naive forecast.',
+      'Ranked 23 priority commodities in Python using five indicators, input-output multipliers from BPS, and AHP weights.',
+      'Worked with nine other interns to clean and combine data in Python and PostgreSQL. The datasets covered over 2.84 million trade records, over 382,000 patents, and 54,600 price observations.',
+      'The team checked the pipeline with over 914 unit tests and 187 PostgreSQL integration tests.',
     ],
+    indonesian: {
+      role: 'Peserta Magang Data Engineering, Platform NAVIGASI',
+      organization: 'Badan Riset dan Inovasi Nasional (BRIN)',
+      period: 'Sep 2026 - Des 2026',
+      summary: 'Selama magang di BRIN, saya mengembangkan model peramalan harga dan pemeringkatan komoditas industri untuk platform NAVIGASI. Saya juga membantu tim mengintegrasikan data dari berbagai sumber.',
+      highlights: [
+        'Saya membangun pipeline LSTM untuk meramalkan harga bulanan satu, tiga, dan lima tahun ke depan. Saya menyetel model dengan Optuna dan membandingkan MAE model dengan MAE peramalan naif.',
+        'Saya menyusun peringkat 23 komoditas prioritas di Python menggunakan lima indikator, angka pengganda dari tabel input-output BPS, dan bobot AHP.',
+        'Bersama sembilan peserta magang lainnya, saya membersihkan dan menggabungkan data dengan Python dan PostgreSQL. Data tersebut mencakup lebih dari 2,84 juta catatan perdagangan, lebih dari 382 ribu paten, dan 54.600 catatan harga.',
+        'Tim melakukan lebih dari 914 uji unit dan 187 uji integrasi PostgreSQL untuk memeriksa hasil pengolahan data.',
+      ],
+    },
     badgeText: 'BRIN NAVIGASI',
     badgeGradient: 'linear-gradient(135deg, #c83709, #21201e)',
     images: [
       {
         src: '/images/experience/brin-1.jpg',
         alt: 'Alden Nabil Wibowo Effendy and IPB Statistics interns at BRIN',
+        altId: 'Alden dan peserta magang Statistika IPB di BRIN',
       },
       {
         src: '/images/experience/brin-2.jpg',
         alt: 'NAVIGASI Platform internship cohort at BRIN',
+        altId: 'Peserta magang platform NAVIGASI di BRIN',
       },
       {
         src: '/images/experience/brin-3.jpg',
         alt: 'Visit at the BJ Habibie aircraft monument at BRIN Serpong',
+        altId: 'Kunjungan ke monumen pesawat B.J. Habibie di BRIN Serpong',
       },
     ],
   },

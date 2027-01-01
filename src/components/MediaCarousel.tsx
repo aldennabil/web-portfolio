@@ -125,9 +125,9 @@ export function MediaCarousel({
               rel="noreferrer"
               draggable={false}
               onClick={onSlideClick}
-              aria-label={slide.alt}
+              aria-label={lang === 'id' ? slide.altId ?? slide.alt : slide.alt}
             >
-              <img src={slide.src} alt={slide.alt} draggable={false} />
+              <img src={slide.src} alt={lang === 'id' ? slide.altId ?? slide.alt : slide.alt} draggable={false} />
             </a>
           </div>
         ))}

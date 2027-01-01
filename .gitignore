@@ -29,6 +29,7 @@ dist-ssr
 Projects/**
 !Projects/*/
 !Projects/*/README.md
+!Projects/Olist Business Intelligence/olist.py
 Certifications/
 *.docx
 /*.pdf

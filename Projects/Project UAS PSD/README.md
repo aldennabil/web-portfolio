@@ -1,10 +1,10 @@
 ---
 id: "susenas"
-title: "West Java Food Spending & Nutrition Dashboard"
+title: "Predicting Dissatisfaction with Public Service Wait Times"
 category: "BI & Analytics"
 period: "May 2025"
-formulaBadge: "Susenas Big Data (125k+ rows)"
-tags: ["Python", "R", "SUSENAS", "ETL", "Survey Analytics", "Data Visualization"]
+formulaBadge: "Random forest and SHAP"
+tags: ["Survey analysis", "Random forest", "SHAP", "SMOTE", "Data visualization"]
 
 artifacts:
   paper: ""
@@ -21,7 +21,7 @@ gallery:
   - "/artifacts/susenas/Team 2.jpeg"
   - "/artifacts/susenas/Team.jpeg"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Structuring household food-spending data for visual analysis.", "id": "Menata data belanja pangan rumah tangga untuk analisis visual."}, "competencyIds": ["bi", "etl"], "results": {"en": "An analytical dashboard supports comparison of household spending and nutrition indicators."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Survey analysis", "id": "Analisis survei"}, "summary": {"en": "Among 2,337 residents surveyed, clear information about completion times helped predict satisfaction across service types.", "id": "Dalam survei terhadap 2.337 warga, kejelasan waktu penyelesaian membantu memprediksi kepuasan pada berbagai jenis layanan."}, "competencyIds": ["bi", "etl"], "results": {"en": "Clear information about completion times consistently helped predict dissatisfaction. The strongest additional signals varied by service type.", "id": "Kejelasan informasi waktu penyelesaian secara konsisten membantu memprediksi ketidakpuasan. Faktor penting lainnya berbeda menurut jenis layanan."}, "limitations": {"en": "The survey reflects the experiences of respondents in the city studied. Priorities may differ in other cities.", "id": "Survei mencerminkan pengalaman responden di kota yang diteliti. Prioritas layanan di kota lain bisa berbeda."}, "problem": {"en": "The survey asked residents how important each aspect of a service was and how satisfied they were with it. The challenge was to identify the largest gaps.", "id": "Survei meminta warga menilai tingkat kepentingan dan kepuasan untuk setiap aspek layanan. Analisis ini menelusuri aspek dengan kesenjangan terbesar."}, "methodology": {"en": "The team compared service segments, used SMOTE to balance classes for a random forest model, and examined feature contributions with SHAP.\n\nThe 2024 survey covered 2,337 respondents in 11 districts. Respondents rated 31 aspects of service. Separate models for each segment allowed the analysis to compare the drivers of dissatisfaction across service types.", "id": "Tim membandingkan kelompok layanan, menggunakan SMOTE untuk menyeimbangkan kelas pada model random forest, lalu menelaah kontribusi tiap variabel dengan SHAP.\n\nSurvei tahun 2024 mencakup 2.337 responden di 11 kecamatan. Warga menilai 31 aspek pelayanan. Model terpisah untuk tiap kelompok layanan membantu membandingkan faktor yang berkaitan dengan ketidakpuasan warga."}, "interpretation": {"en": "In administration and licensing, the model achieved 91.66% recall for the minority class. For infrastructure and the environment, recall was 55.55%. This difference matters because high overall accuracy can hide cases where the model misses dissatisfied residents.", "id": "Pada layanan administrasi dan perizinan, recall kelas minoritas mencapai 91,66%. Pada layanan infrastruktur dan lingkungan, angkanya 55,55%. Perbedaan ini penting karena akurasi keseluruhan yang tinggi bisa menyamarkan banyaknya warga tidak puas yang luput dari prediksi."}, "image": "/images/project-covers/susenas.webp", "figures": [{"file": "figure-1.webp", "en": "Public service survey and segment priorities", "id": "Hasil survei dan prioritas kelompok layanan"}, {"file": "figure-2.webp", "en": "Random forest metrics and SHAP results", "id": "Metrik random forest dan hasil analisis SHAP"}]}
 ---
 
 # West Java Food Spending & Nutrition Dashboard
@@ -44,9 +44,8 @@ West Java's SUSENAS 2023 survey data contains rich household-level spending, con
 Regional nutrition and food insecurity patterns are invisible without standardized, analyzable data infrastructure. Policymakers require district-level household expenditure breakdowns to allocate social assistance programs and monitor progress toward SDG indicators.
 
 ### 3. Data Collection & Source
-- **Data Source**: SUSENAS 2023 (Survei Sosial Ekonomi Nasional) — BPS Statistics Indonesia, West Java module.
-- **Scale**: 125,000+ household respondent records.
-- **Key Variables**: Total household expenditure, food expenditure breakdown by commodity group, calories/protein intake proxies, household composition, and socio-economic classification.
+
+Survey responses on the importance and quality of public services in 2024.
 
 ### 4. Methodology
 1. **ETL Pipeline**: Standardized raw SUSENAS variable codes, merged sub-modules (consumption, expenditure, demographics), and applied domain-specific recoding.

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Locale } from '../types'
 import { PROJECTS_DATA } from '../data/projects'
 import { messages } from '../i18n/messages'
-import { ARCHIVE_CATEGORIES, archiveProjects } from '../lib/project-filters'
+import { ARCHIVE_CATEGORIES, archiveCategory, archiveProjects } from '../lib/project-filters'
 import {
   localized,
   projectHref,
@@ -74,7 +74,10 @@ export function ProjectsPage({
                   <ProjectImage src={project.image} alt={project.title} />
                 </a>
                 <div className="archive-card-content">
-                  <span className="meta">{project.period}</span>
+                  <span className="meta">
+                    {project.portfolio?.figures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
+                    {project.period}
+                  </span>
                   <h2>
                     <a href={href} onClick={event => navigate(href, event)}>
                       {project.title}

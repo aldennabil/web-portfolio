@@ -65,7 +65,7 @@ try {
   assert.ok(await evaluate(`Boolean(document.querySelector('#tools #credentials-track'))`))
   assert.equal(await evaluate(`document.querySelector('#experience #credentials-track')`), null)
   assert.ok(await evaluate(`document.querySelector('.brand').textContent.includes('Alden Nabil Wibowo Effendy')`))
-  assert.ok(await evaluate(`document.querySelector('#experience').innerText.includes('BRIN') && document.querySelector('#experience').innerText.includes('Looking for Opportunity') && !document.querySelector('#experience').innerText.includes('DEKA') && !document.querySelector('#experience').innerText.includes('FinSight')`))
+  assert.ok(await evaluate(`document.querySelector('#experience').innerText.includes('BRIN') && document.querySelector('#experience').innerText.includes('Open to Opportunities') && !document.querySelector('#experience').innerText.includes('DEKA') && !document.querySelector('#experience').innerText.includes('FinSight')`))
   assert.ok(await evaluate(`!document.querySelector('#experience').innerText.includes('Applied data science and data engineering internship experience.') && !document.querySelector('#experience').innerText.includes('View activities')`), 'experience subtitle and view activities link removed')
   assert.ok(await evaluate(`document.querySelector('#experience .experience-media img')?.naturalWidth > 0`), 'BRIN sneak peek photo loaded')
   assert.ok(await evaluate(`document.querySelectorAll('#experience .media-carousel-slide').length >= 3`), 'BRIN carousel has >= 3 slides')
@@ -105,13 +105,13 @@ try {
   await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Data & ML Engineering')`), 'Venn pillar click updates panel')
   assert.ok(await evaluate(`document.querySelector('.intersection-project-list').innerText.includes('FinSight')`), 'Data & ML Engineering shows FinSight')
   await evaluate(`document.querySelector('.venn-svg [data-pillar="intersection"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`)
-  await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Predictive & Decision Intelligence')`), 'Venn center click restores intersection')
+  await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Applied Data Science')`), 'Venn center click restores intersection')
 
   // Test subskill dialog lifecycle
   await evaluate(`document.querySelector('[data-subskill=forecasting]').focus();document.querySelector('[data-subskill=forecasting]').click()`)
   await until(() => evaluate(`Boolean(document.querySelector('.subskill-dialog[open]'))`), 'subskill popup opens')
   assert.equal(await evaluate(`document.querySelectorAll('.subskill-projects li').length`), 1)
-  assert.ok(await evaluate(`document.querySelector('.subskill-dialog').innerText.includes('Commodity Price')`))
+  assert.ok(await evaluate(`document.querySelector('.subskill-dialog').innerText.includes('Rice Price')`))
   assert.equal(await evaluate(`document.body.style.overflow`), 'hidden')
   await screenshot('subskill-dialog.png')
   await send('Input.dispatchKeyEvent', { type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27 })
@@ -124,9 +124,9 @@ try {
   await until(() => evaluate(`Boolean(document.querySelector('#projects-page-title'))`), 'projects page opens')
   assert.equal(await evaluate(`document.querySelectorAll('.category-card').length`), 5)
   assert.ok(await evaluate(`document.querySelector('.category-card').getBoundingClientRect().height <= 48`), 'project filter pills are compact')
-  assert.equal(await evaluate(`document.querySelectorAll('.projects-catalog-grid .archive-card').length`), 21)
+  assert.equal(await evaluate(`document.querySelectorAll('.projects-catalog-grid .archive-card').length`), 22)
   await screenshot('projects-page.png')
-  for (const [category, count] of [['data-science',5],['statistics-risk',7],['bi-systems',5],['others',4],['all',21]]) {
+  for (const [category, count] of [['data-science',5],['statistics-risk',7],['bi-systems',6],['others',4],['all',22]]) {
     await evaluate(`document.querySelector('[data-category="${category}"]').click()`)
     await until(() => evaluate(`document.querySelectorAll('.projects-catalog-grid .archive-card').length===${count}`), `category ${category}`)
   }
@@ -160,12 +160,12 @@ try {
   assert.ok(await evaluate(`Boolean(document.querySelector('.blog-empty-card'))`))
   await screenshot('blog-page.png')
 
-  // Test invalid project & English fallback
+  // Test invalid project and Indonesian case study
   await send('Page.navigate', { url: `${base}/?project=missing&lang=id` })
   await until(() => evaluate(`Boolean(document.querySelector('.not-found'))`), 'invalid case')
   await send('Page.navigate', { url: `${base}/?project=commodity-ts&lang=id` })
-  await until(() => evaluate(`Boolean(document.querySelector('.case-study .translation-note'))`), 'English fallback')
-  assert.ok(await evaluate(`Boolean(document.querySelector('.case-copy[lang=en]'))`))
+  await until(() => evaluate(`Boolean(document.querySelector('.case-copy[lang=id]'))`), 'Indonesian case study')
+  assert.equal(await evaluate(`document.querySelectorAll('.case-study .translation-note, .case-copy[lang=en]').length`), 0)
 
   // Test clipboard success/failure on Home Contact band
   await send('Page.navigate', { url: `${base}/?lang=en#contact` }); await ready()
@@ -176,7 +176,7 @@ try {
   await evaluate(`document.querySelector('.copy-row button').click()`)
   await until(() => evaluate(`document.querySelector('.copy-row [role=status]').textContent==='Email copied.'`), 'clipboard success')
   assert.deepEqual(errors, [], 'browser runtime errors')
-  console.log('Browser checks passed: multi-page Home/Projects/Activities/Blog/CaseStudy, BRIN Work Experience, 6 chronological Activities (TA first, 1-col), 20 tool logos, single full-width scrollbar, 2 featured projects, 5 category filters (21 projects), cover beside title in CaseStudyView, subskill dialog, mobile EN-ID, fallbacks, and clipboard states.')
+  console.log('Browser checks passed: multi-page Home/Projects/Activities/Blog/CaseStudy, BRIN Work Experience, 6 chronological Activities (TA first, 1-col), 20 tool logos, single full-width scrollbar, 2 featured projects, 5 category filters (22 projects), cover beside title in CaseStudyView, subskill dialog, mobile EN-ID, localized case study, and clipboard states.')
 } finally {
   if (socket?.readyState === WebSocket.OPEN) { await send('Browser.close').catch(() => {}); socket.close() }
   browser.kill()

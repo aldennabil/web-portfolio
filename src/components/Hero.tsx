@@ -33,8 +33,7 @@ export function Hero({ lang, navigate }: { lang: Locale; navigate: Navigate }) {
         <div className="hero-grid">
           <div className="hero-copy">
             <h1 id="hero-title" className="hero-anim-1">
-              Applied Data Scientist,{' '}
-              <span className="hero-surname">ML &amp; Analytics</span> Engineer
+              <span className="hero-surname">{t.heroHeadline}</span>
             </h1>
             <p className="hero-intro hero-anim-2">{t.intro}</p>
             <div className="hero-socials hero-anim-3">
@@ -82,7 +81,7 @@ export function Hero({ lang, navigate }: { lang: Locale; navigate: Navigate }) {
                   src="/images/ipb-logo.png"
                   width="34"
                   height="34"
-                  alt="IPB University logo"
+                  alt={lang === 'id' ? 'Logo IPB University' : 'IPB University logo'}
                 />
                 <div className="education-info">
                   <p className="education-program">

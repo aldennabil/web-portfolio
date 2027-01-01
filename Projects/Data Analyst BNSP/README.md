@@ -1,10 +1,10 @@
 ---
 id: "bnsp-da"
-title: "BNSP Data Analyst Certification: AI Impact"
+title: "Generative AI, Study Habits and Student Performance"
 category: "BI & Analytics"
 period: "2026"
-formulaBadge: "BNSP Certified · 50k Student Records"
-tags: ["Python", "Streamlit", "EDA", "Regression", "BI Dashboard", "Certification", "BNSP"]
+formulaBadge: "BNSP data analysis assessment"
+tags: ["Exploratory analysis", "Python", "Streamlit", "Regression"]
 
 artifacts:
   paper: ""
@@ -25,7 +25,7 @@ gallery:
   - "/artifacts/bnsp-da/visualisasi/3_burnout_by_policy.png"
   - "/artifacts/bnsp-da/visualisasi/4_retention_vs_ai_dependency.png"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Data-analysis work for a professional competency assessment.", "id": "Analisis data untuk asesmen kompetensi profesional."}, "competencyIds": ["bi", "statistics"], "results": {"en": "Explore the assessment context and available visual artifacts. Avoid interpreting observational comparisons as causal effects."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "BNSP competency assessment", "id": "Asesmen kompetensi BNSP"}, "summary": {"en": "The analysis compared starting grades, AI use and independent study time across 50,000 student records.", "id": "Analisis ini membandingkan IPK awal, intensitas penggunaan AI, dan waktu belajar mandiri dari 50.000 catatan mahasiswa."}, "competencyIds": ["bi", "statistics"], "results": {"en": "Starting GPA was the strongest predictor of final GPA. Students with moderate AI use showed the largest average GPA gains in the assessment.", "id": "IPK awal merupakan prediktor terkuat untuk IPK akhir. Kelompok dengan penggunaan AI tingkat sedang mencatat rata-rata kenaikan IPK terbesar dalam asesmen ini."}, "limitations": {"en": "The data show associations. They cannot establish how an individual student's grades would change if they used AI more or less often.", "id": "Hubungan dalam data ini belum menjelaskan bagaimana perubahan frekuensi penggunaan AI akan memengaruhi nilai seorang mahasiswa."}, "problem": {"en": "Students started with different grades and spent different amounts of time studying independently. Both factors complicate comparisons across levels of AI use.", "id": "IPK awal dan waktu belajar mandiri tiap mahasiswa berbeda. Keduanya perlu diperhatikan saat membandingkan prestasi berdasarkan intensitas penggunaan AI."}, "methodology": {"en": "Students were grouped by weekly AI use and compared on changes in GPA and knowledge retention.\n\nThe assessment covered 50,000 student records. The dashboard distinguishes starting GPA from final GPA and lets readers examine AI use alongside independent study hours, knowledge retention and reported burnout risk.", "id": "Mahasiswa dikelompokkan menurut durasi penggunaan AI per minggu untuk membandingkan perubahan IPK dan retensi pengetahuan.\n\nAsesmen ini mencakup 50.000 catatan mahasiswa. Dashboard membedakan IPK awal dan akhir serta menyandingkan penggunaan AI dengan jam belajar mandiri, retensi pengetahuan, dan risiko kelelahan akademik."}, "interpretation": {"en": "The assessment defined moderate use as 5 to 15 hours a week. Comparing final grades alone can obscure differences that existed before the observation period. Reading GPA changes alongside starting levels helps account for this difference.", "id": "Asesmen ini mendefinisikan penggunaan sedang sebagai 5 hingga 15 jam per minggu. Perbandingan IPK akhir saja dapat menyamarkan perbedaan yang sudah ada sejak awal. Karena itu, perubahan IPK perlu dibaca bersama IPK awal tiap kelompok."}, "image": "/images/project-covers/bnsp-da.webp", "figures": [{"file": "figure-1.webp", "en": "Reported reliance on AI by burnout risk", "id": "Ketergantungan pada AI menurut risiko kelelahan akademik"}, {"file": "figure-2.webp", "en": "Burnout risk by campus AI policy", "id": "Risiko kelelahan akademik menurut kebijakan AI di kampus"}, {"file": "figure-3.webp", "en": "Correlation matrix for the student dataset", "id": "Matriks korelasi data mahasiswa"}, {"file": "figure-4.webp", "en": "AI usage hours, final GPA and knowledge retention", "id": "Durasi penggunaan AI, IPK akhir, dan retensi pengetahuan"}]}
 ---
 
 # BNSP Data Analyst Certification: AI Impact on Student Academic Performance & Well-being
@@ -48,9 +48,8 @@ Universities and education consulting firms need evidence-based data to formulat
 The rapid adoption of GenAI tools (ChatGPT, Copilot, Gemini) in higher education has outpaced policy development. Institutions urgently require quantitative evidence to define appropriate usage guidelines, distinguish beneficial AI use from over-dependency, and identify vulnerable student profiles before burnout and GPA decline materialize.
 
 ### 3. Data Collection & Source
-- **Data Source**: `ai_student_impact_dataset.csv` — 50,000 student records from diverse universities.
-- **Cleaned Dataset**: `ai_student_clean.csv` — post-ETL with validated types, resolved anomalies, and imputed missing values.
-- **Key Variables**: Post-semester GPA (target), Weekly GenAI hours (0–40h), AI dependency score, traditional study hours, institutional policy, burnout risk (Low/Medium/High), exam anxiety, skill retention score.
+
+Student records on AI use, study habits, and academic performance.
 
 ### 4. Methodology
 1. **Business Requirements**: Defined 6 analytical questions for the education consulting firm's AI governance mandate.

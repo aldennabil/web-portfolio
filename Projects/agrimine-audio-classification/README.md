@@ -1,10 +1,10 @@
 ---
 id: "agrimine"
-title: "Agricultural Sound Classification — AgriMine 2025"
+title: "AgriMine: Classifying 44 Environmental Sounds with CNN14"
 category: "Predictive ML"
 period: "2025"
-formulaBadge: "CNN-14 + EfficientNet-B0 · Multi-Res Spectrogram"
-tags: ["Python", "PyTorch", "Librosa", "CNN-14", "EfficientNet", "Audio Classification", "Competition"]
+formulaBadge: "Transfer learning with CNN14"
+tags: ["Audio classification", "CNN14", "PyTorch", "Librosa", "Transfer learning"]
 
 artifacts:
   paper: ""
@@ -17,7 +17,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Classifying agricultural audio with spectrogram-based models.", "id": "Mengklasifikasikan audio pertanian dengan model berbasis spektrogram."}, "competencyIds": ["ml"], "results": {"en": "Inspect the competition notebook for feature representations and model comparisons."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Competition entry", "id": "Proyek kompetisi"}, "summary": {"en": "Five CNN14 models learned to distinguish sounds as different as birdsong and machinery from five-second recordings.", "id": "Lima model CNN14 belajar membedakan bunyi seperti kicau burung dan suara mesin dari rekaman lima detik."}, "competencyIds": ["ml"], "results": {"en": "Mean out-of-fold accuracy was 74.26%. The ensemble scored 94% on the private competition test set.", "id": "Rata-rata akurasi validasi di luar data latih tiap fold mencapai 74,26%. Akurasi gabungan model pada data uji privat kompetisi mencapai 94%."}, "limitations": {"en": "Background noise and differences in recording conditions can make similar sounds harder to distinguish.", "id": "Kebisingan latar dan perbedaan kondisi perekaman dapat menyulitkan model membedakan bunyi yang mirip."}, "problem": {"en": "The recordings range from animal calls to household appliances. Some classes have similar sound patterns.", "id": "Rekaman mencakup suara hewan hingga bunyi peralatan rumah tangga. Beberapa jenis bunyi memiliki pola yang mirip."}, "methodology": {"en": "The project used a pretrained CNN14 audio classifier and added examples from ESC-50 and FSD50K to the training data.\n\nEach clip lasts five seconds. To reduce sensitivity to a particular split of the training data, five models were trained on different folds. Their predicted probabilities were averaged before selecting the most likely sound class.", "id": "Model klasifikasi audio CNN14 yang sudah dilatih sebelumnya disesuaikan dengan data kompetisi dan rekaman tambahan dari ESC-50 serta FSD50K.\n\nSetiap rekaman berdurasi lima detik. Lima model dilatih pada pembagian data yang berbeda. Probabilitas prediksi kelima model kemudian dirata-ratakan untuk menentukan kelas bunyi yang paling mungkin."}, "interpretation": {"en": "The validation score describes performance on clips set aside during training. The private score comes from a different set of recordings. Their difference cannot establish how much the external audio helped. That would require comparing models with and without the added clips on the same test set.", "id": "Akurasi validasi berasal dari rekaman yang disisihkan selama pelatihan. Skor privat menggunakan kumpulan rekaman berbeda. Untuk mengukur manfaat data tambahan, model dengan dan tanpa rekaman eksternal perlu dibandingkan pada data uji yang sama."}, "image": "/images/project-covers/agrimine.webp", "figures": [{"file": "figure-1.webp", "en": "Training clips by sound class", "id": "Jumlah rekaman latih per kelas bunyi"}, {"file": "figure-2.webp", "en": "Training data and competition results", "id": "Data pelatihan dan hasil kompetisi"}, {"file": "figure-3.webp", "en": "Class weights used to address uneven sample sizes", "id": "Bobot kelas untuk mengatasi perbedaan jumlah sampel"}]}
 ---
 
 # Agricultural Sound Classification — AgriMine 2025
@@ -40,10 +40,8 @@ Automated audio classification of agricultural sounds enables precision agricult
 Precision agriculture reduces resource waste and increases crop yield through timely interventions. Automated acoustic monitoring is a cost-effective alternative to sensor networks for early detection of field events.
 
 ### 3. Data Collection & Source
-- **Data Source**: AgriMine 2025 competition dataset (Kaggle) — not publicly redistributable.
-- **Format**: Variable-length audio recordings.
-- **Features**: Log-Mel spectrograms at multiple frequency resolutions (low/mid/high emphasis).
-- **Challenge**: Limited labeled data; cross-domain generalization.
+
+AgriMine 2025 audio clips and additional recordings from ESC-50 and FSD50K.
 
 ### 4. Methodology
 1. **Feature Extraction**: Log-Mel spectrograms at multiple resolutions — captures different temporal-frequency structures simultaneously.

@@ -1,10 +1,10 @@
 ---
 id: "minyakita"
-title: "Minyakita Market Impact: Spatial Price Clustering"
+title: "Regional Cooking Oil Prices Around the Launch of Minyakita"
 category: "Decision Science & Risk"
 period: "2024"
-formulaBadge: "Spatial Price Dispersion (K-Means)"
-tags: ["Python", "Geospatial", "K-Means Clustering", "Web Scraping", "Policy Analytics"]
+formulaBadge: "Regional price clustering"
+tags: ["Price analysis", "Clustering", "Python", "Geospatial analysis"]
 
 artifacts:
   paper: ""
@@ -25,7 +25,7 @@ gallery:
   - "/artifacts/minyakita/plot_Clustering_Minyak_4.png"
   - "/artifacts/minyakita/plot_G1401231088_Alden_Nabil_W_1.png"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Mapping regional cooking-oil price patterns.", "id": "Memetakan pola harga minyak goreng regional."}, "competencyIds": ["bi", "statistics"], "results": {"en": "Spatial clustering supports descriptive comparison; it does not by itself establish a policy effect."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Regional price analysis", "id": "Analisis harga regional"}, "summary": {"en": "Across 448 districts and cities, average prices and volatility changed at different rates after the product launch.", "id": "Harga rata-rata dan volatilitas berubah dengan laju berbeda di 448 kabupaten dan kota setelah peluncuran Minyakita."}, "competencyIds": ["bi", "statistics"], "results": {"en": "The model grouped 448 districts and cities into five clusters. The largest contained 312 regions, with an average price decline of 14.9%.", "id": "Model membagi 448 kabupaten dan kota menjadi lima kelompok. Kelompok terbesar mencakup 312 wilayah dengan penurunan harga rata-rata 14,9%."}, "limitations": {"en": "Other market conditions also changed during this period. The comparison cannot isolate the effect of Minyakita.", "id": "Kondisi pasar juga berubah selama periode tersebut. Perbandingan ini belum dapat memisahkan pengaruh Minyakita dari faktor lain."}, "problem": {"en": "National averages can hide differences in how local prices changed.", "id": "Rata-rata nasional dapat menyamarkan perbedaan perubahan harga antardaerah."}, "methodology": {"en": "For each region, the notebook calculated changes in price and variance, the size of the price spike, time to the peak and subsequent recovery. It standardized these features and compared Gaussian mixture models using BIC.", "id": "Untuk tiap wilayah, notebook menghitung perubahan harga dan varians, besarnya lonjakan, waktu menuju puncak harga, serta pemulihan setelahnya. Fitur tersebut dibakukan sebelum membandingkan model campuran Gaussian menggunakan BIC."}, "interpretation": {"en": "Regions with similar average price changes could differ in how quickly prices peaked or settled. One cluster contained a single region with an unusually large change in variance. Its trajectory warrants a separate check before drawing conclusions about the wider market.", "id": "Wilayah dengan perubahan harga rata-rata yang mirip bisa mencapai puncak atau kembali stabil pada waktu berbeda. Satu kelompok hanya berisi satu wilayah dengan perubahan varians yang sangat besar. Pola tersebut perlu diperiksa tersendiri sebelum digunakan untuk menyimpulkan kondisi pasar."}, "image": "/images/project-covers/minyakita.webp", "figures": [{"file": "figure-1.webp", "en": "Cooking oil price trends by cluster", "id": "Tren harga minyak goreng tiap kelompok"}, {"file": "figure-2.webp", "en": "Regional price changes and recovery times", "id": "Perubahan harga daerah dan waktu pemulihan"}, {"file": "figure-3.webp", "en": "Regional clustering diagnostics and model selection", "id": "Diagnostik pengelompokan wilayah dan pemilihan model"}]}
 ---
 
 # Minyakita Market Impact: Spatial Price Clustering
@@ -48,9 +48,8 @@ The Indonesian government launched Minyakita (subsidized cooking oil) in 2022 to
 Cooking oil is a household staple for 270+ million Indonesians. Uneven price stabilization leaves vulnerable low-income communities in price-stressed regions without effective subsidy protection.
 
 ### 3. Data Collection & Source
-- **Data Source**: National Strategic Food Price Information Center (PIHPS) and government commodity portals — regional packaged cooking oil prices across all Indonesian regencies.
-- **Observation**: Pre/post-Minyakita price levels and variance across 500+ regencies/cities.
-- **Features for Clustering**: Mean price level, price volatility (std deviation), price gap vs. national HET (Harga Eceran Tertinggi/ceiling price).
+
+Regional cooking oil prices before and after the launch of Minyakita.
 
 ### 4. Methodology
 1. **Data Collection & Cleaning**: Scraped and merged multi-source price data; handled missing values and regional code alignment.

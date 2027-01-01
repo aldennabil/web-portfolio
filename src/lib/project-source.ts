@@ -114,6 +114,8 @@ export function publicEditorial(
     'results',
     'limitations',
     'caption',
+    'interpretation',
+    'figures',
     'image',
     'competencyIds',
   ]

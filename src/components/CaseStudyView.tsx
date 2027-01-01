@@ -1,14 +1,28 @@
+import { archiveCategory } from '../lib/project-filters'
 import { Locale, LocalizedText, Project } from '../types'
 import { messages } from '../i18n/messages'
 import { localized } from '../lib/portfolio-content'
 import { Navigate } from '../hooks/usePortfolioLocation'
 import { ProjectImage } from './ProjectImage'
 
+const sourceLabelsId: Record<string, string> = {
+  'Research report': 'Laporan penelitian',
+  'Analysis report': 'Laporan analisis',
+  Presentation: 'Presentasi',
+  'Analysis script': 'Skrip analisis',
+  'User Guide': 'Panduan pengguna',
+  'Third-place certificate': 'Sertifikat juara 3',
+  'Most Applicable award': 'Penghargaan Most Applicable',
+}
+
 function artifactBadge(label: string, url: string) {
   const lower = url.toLowerCase()
+  if (lower.startsWith('https://doi.org/')) return 'DOI'
+  if (lower.endsWith('.py')) return 'PY'
   if (lower.includes('github.com')) return 'REPO'
   if (label === 'Application' || label === 'Aplikasi') return 'APP'
   if (lower.endsWith('.ipynb')) return 'IPYNB'
+  if (lower.endsWith('.docx')) return 'DOCX'
   if (lower.endsWith('.pdf')) return 'PDF'
   if (lower.endsWith('.html') || lower.endsWith('.htm')) return 'HTML'
   if (lower.endsWith('.xlsx') || lower.endsWith('.csv')) return 'DATA'
@@ -86,7 +100,9 @@ export default function CaseStudyView({
     })
   }
   if (project.paperUrl) {
-    artifacts.push({ label: 'Research report', url: project.paperUrl })
+    const draft = artifacts.findIndex(a => a.label === 'Research report')
+    if (draft >= 0) artifacts[draft] = { ...artifacts[draft], label: t.draft }
+    artifacts.unshift({ label: t.publication, url: project.paperUrl })
   }
 
   const gallery = project.gallery ?? []
@@ -107,6 +123,7 @@ export default function CaseStudyView({
             <div className="case-header-copy">
               <h1>{project.title}</h1>
               <div className="meta">
+                {editorial.figures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
                 {localized(editorial.status, lang).text} / {project.period}
               </div>
               <p className="case-deck">
@@ -156,27 +173,32 @@ export default function CaseStudyView({
                 t.method,
                 editorial.methodology ?? { en: project.methodology },
               )}
+              {block(t.interpretation, editorial.interpretation)}
               {block(t.team, editorial.teamContribution)}
               {block(t.limitations, editorial.limitations)}
               {gallery.length > 0 && (
                 <section className="case-block">
                   <h2>{t.outputGallery}</h2>
                   <div className="case-gallery-grid">
-                    {gallery.map((imgUrl, index) => (
-                      <a
-                        key={imgUrl}
-                        className="case-gallery-item"
-                        href={imgUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${project.title} ${t.outputGallery} ${index + 1}`}
-                      >
-                        <ProjectImage
-                          src={imgUrl}
-                          alt={`${project.title} output ${index + 1}`}
-                        />
-                      </a>
-                    ))}
+                    {gallery.map((imgUrl, index) => {
+                      const figure = editorial.figures?.[index]
+                      const label = figure
+                        ? localized(figure, lang).text
+                        : `${project.title} ${t.outputGallery} ${index + 1}`
+                      return (
+                        <a
+                          key={imgUrl}
+                          className="case-gallery-item"
+                          href={imgUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${t.figure}: ${label}`}
+                        >
+                          <ProjectImage src={imgUrl} alt={label} />
+                          {figure && <span className="figure-caption">{label}</span>}
+                        </a>
+                      )
+                    })}
                   </div>
                 </section>
               )}
@@ -191,7 +213,9 @@ export default function CaseStudyView({
                         <span className="artifact-kind-badge">
                           {artifactBadge(a.label, a.url)}
                         </span>
-                        <span className="artifact-label">{a.label}</span>
+                        <span className="artifact-label">
+                          {lang === 'id' ? sourceLabelsId[a.label] ?? a.label : a.label}
+                        </span>
                         <span aria-hidden="true">↗</span>
                       </a>
                     </li>

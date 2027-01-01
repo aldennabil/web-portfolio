@@ -1,10 +1,10 @@
 ---
 id: "credit-risk-ka"
-title: "Credit Risk Time-to-Default (Kaplan-Meier)"
-category: "Biostatistics"
+title: "Bank Customer Retention by Gender and Account Tenure"
+category: "Decision Science & Risk"
 period: "2025"
-formulaBadge: "Kaplan-Meier · Log-rank p < 0.05"
-tags: ["R", "survival", "ggplot2", "Kaplan-Meier", "Log-rank", "Credit Risk", "Survival Analysis"]
+formulaBadge: "Kaplan-Meier estimates"
+tags: ["Kaplan-Meier", "Log-rank test", "R", "Survival analysis", "Customer retention"]
 
 artifacts:
   paper: ""
@@ -17,7 +17,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Comparing time-to-default patterns with survival analysis.", "id": "Membandingkan pola waktu gagal bayar dengan analisis survival."}, "competencyIds": ["statistics"], "results": {"en": "Kaplan-Meier and log-rank comparisons describe observed default trajectories in the study data."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Survival analysis", "id": "Analisis survival"}, "summary": {"en": "Kaplan-Meier curves track how the share of active customers changed over time in a sample of 10,000 accounts.", "id": "Kurva Kaplan-Meier menunjukkan perubahan proporsi nasabah aktif dari waktu ke waktu pada sampel 10.000 nasabah."}, "competencyIds": ["statistics"], "results": {"en": "The estimated retention curve for male customers fell below the curve for female customers in most observed intervals.", "id": "Kurva estimasi peluang bertahan nasabah laki-laki berada di bawah kurva nasabah perempuan pada sebagian besar interval pengamatan."}, "limitations": {"en": "The comparison describes the sample. It does not explain why customers left or account for other differences between groups.", "id": "Perbandingan ini hanya menggambarkan sampel. Analisis belum memperhitungkan perbedaan lain antarkelompok atau menjelaskan alasan nasabah berhenti."}, "problem": {"en": "An average based only on former customers leaves out everyone who still uses the bank.", "id": "Rata-rata yang hanya dihitung dari mantan nasabah mengabaikan nasabah yang masih aktif."}, "methodology": {"en": "The dataset covers 10,000 customers. At each observed departure, the Kaplan-Meier estimator updates the retention probability using customers still at risk. A log-rank test compared the two curves across the observed period. The analysis treats customers still active at the end of observation as censored.", "id": "Data mencakup 10.000 nasabah. Setiap kali ada nasabah yang berhenti, penduga Kaplan-Meier memperbarui peluang bertahan berdasarkan jumlah nasabah yang masih berisiko. Uji log-rank membandingkan kedua kurva sepanjang masa pengamatan. Nasabah yang masih aktif pada akhir pengamatan tercatat sebagai observasi tersensor."}, "interpretation": {"en": "The curves describe when differences emerged. The counts below the curves show how many customers remained under observation at each point. Estimates near the end rely on fewer customers and should be read alongside those counts.", "id": "Kurva menunjukkan kapan perbedaan mulai terlihat. Angka di bawah kurva menunjukkan jumlah nasabah yang masih diamati pada tiap waktu. Estimasi pada akhir periode bertumpu pada lebih sedikit nasabah sehingga perlu dibaca bersama jumlah tersebut."}, "image": "/images/project-covers/credit-risk-ka.webp", "figures": [{"file": "figure-1.webp", "en": "Kaplan-Meier retention curve", "id": "Kurva Kaplan-Meier untuk retensi nasabah"}, {"file": "figure-2.webp", "en": "Retention curves by gender", "id": "Kurva retensi menurut jenis kelamin"}]}
 ---
 
 # Credit Risk & Survival Analysis — Time-to-Default Modeling
@@ -40,10 +40,8 @@ In credit risk, understanding *when* a borrower defaults — not just *whether* 
 Provisioning based only on default probability (PD) without considering time dynamics misestimates expected loss timing. Institutions that identify early default windows (first 12 months) can deploy targeted interventions — hardship programs, restructuring — before default becomes irreversible.
 
 ### 3. Data Collection & Source
-- **Data Source**: German Credit Dataset (UCI Machine Learning Repository / Kaggle) — publicly available.
-- **Scale**: ~1,000 loan records.
-- **Target**: Time-to-default (months), censored at loan maturity.
-- **Key Variables**: Credit amount, duration, purpose, age, employment status, credit history.
+
+Bank customer records covering tenure, gender, and whether the customer left the bank.
 
 ### 4. Methodology
 1. **Life Table Construction**: Actuarial method to estimate survival probability at each observed event time.

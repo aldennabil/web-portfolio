@@ -3,8 +3,8 @@ id: "superconductor"
 title: "Elastic Net Regularization & Optimization"
 category: "Predictive ML"
 period: "2025"
-formulaBadge: "ElasticNet · 6/23 Features Zeroed"
-tags: ["Python", "Scikit-learn", "ElasticNet", "Lasso", "Ridge", "Credit Risk", "Regularization"]
+formulaBadge: "SGD and proximal gradient descent"
+tags: ["Elastic Net", "Optimization", "Python", "Regularization", "Regression"]
 
 artifacts:
   paper: ""
@@ -18,7 +18,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Comparing regularization and optimization for regression.", "id": "Membandingkan regularisasi dan optimasi untuk regresi."}, "competencyIds": ["ml", "statistics"], "results": {"en": "The source folder includes LGD and material-property notebooks. Compare regularization and optimization choices in the individual analyses."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Optimization study", "id": "Studi optimasi"}, "summary": {"en": "Two algorithms used the same 81 material properties to predict the temperature at which a material becomes superconducting.", "id": "Dua algoritma menggunakan 81 sifat material yang sama untuk memprediksi suhu saat bahan mulai bersifat superkonduktif."}, "competencyIds": ["ml", "statistics"], "results": {"en": "After tuning, SGD predicted critical temperature with a test RMSE of 17.72 and R² of 0.733. PGD recorded 18.54 and 0.708 respectively.", "id": "Setelah penyetelan, SGD memprediksi suhu kritis dengan RMSE uji 17,72 dan R² 0,733. Untuk PGD, kedua nilai tersebut masing-masing 18,54 dan 0,708."}, "limitations": {"en": "The comparison applies to the reported training settings. Learning rates and stopping criteria can change how each optimizer converges.", "id": "Hasil ini berlaku untuk pengaturan pelatihan dalam studi. Laju pembelajaran dan kriteria penghentian dapat memengaruhi konvergensi tiap algoritma."}, "problem": {"en": "How does the choice of optimizer affect predictions of critical temperature from material properties?", "id": "Bagaimana pilihan algoritma optimasi memengaruhi prediksi suhu kritis berdasarkan sifat material?"}, "methodology": {"en": "The study compared stochastic gradient descent (SGD) with proximal gradient descent (PGD) for Elastic Net regression.\n\nThe dataset contains 21,197 observations and 81 material properties. Both optimizers fitted the same penalized regression model. Five-fold cross-validation guided the choice of penalty strength, mix of penalties and learning rate before testing on held-out materials.", "id": "Studi ini membandingkan stochastic gradient descent (SGD) dan proximal gradient descent (PGD) untuk regresi Elastic Net.\n\nData mencakup 21.197 pengamatan dan 81 sifat material. Kedua algoritma mengestimasi model regresi berpenalti yang sama. Validasi silang lima lipatan digunakan untuk memilih kekuatan dan kombinasi penalti serta laju pembelajaran sebelum evaluasi pada data uji."}, "interpretation": {"en": "Both searches selected a penalty strength of 0.001 and an L1 ratio of 0.8. SGD had lower error in cross-validation and on the test set. The two tables separate the scores used to select settings from those used to assess the final models.", "id": "Kedua algoritma menghasilkan pilihan kekuatan penalti 0,001 dan rasio L1 sebesar 0,8. SGD mencatat galat lebih rendah saat validasi silang maupun pengujian. Tabel pertama memuat skor pemilihan parameter, sedangkan tabel kedua menunjukkan kinerja akhir."}, "image": "/images/project-covers/superconductor.webp", "figures": [{"file": "figure-1.webp", "en": "Cross-validation results by optimizer", "id": "Hasil validasi silang tiap algoritma optimasi"}, {"file": "figure-2.webp", "en": "Performance on the test set", "id": "Kinerja model pada data uji"}]}
 ---
 
 # LGD Prediction with ElasticNet Regularization
@@ -41,10 +41,8 @@ Loss Given Default (LGD) — the fraction of an exposure lost when a borrower de
 Inaccurate LGD models lead to systematic under- or over-provisioning of capital reserves. Under Basel III, banks must demonstrate model robustness and stability; ElasticNet's combined regularization directly addresses the correlated predictor challenge common in credit datasets.
 
 ### 3. Data Collection & Source
-- **Data Source**: Academic credit risk dataset (processed).
-- **Target**: LGD (continuous, bounded 0–1).
-- **Features**: 23 credit covariates (amounts, durations, borrower demographics).
-- **Challenge**: Multicollinearity among credit covariates; sparse high-value features.
+
+Material properties and critical temperatures from the UCI Superconductivity dataset.
 
 ### 4. Methodology
 1. **Baseline OLS**: Reference model without regularization.

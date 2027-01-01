@@ -1,10 +1,10 @@
 ---
 id: "boxcox-gdp"
-title: "Java Economic Growth Modeling: Box-Cox"
+title: "Modeling Regional GDP in Java with Box-Cox Regression"
 category: "Econometrics"
 period: "May 2025"
-formulaBadge: "y^(λ) = β₀ + Σ βⱼxⱼ + ε"
-tags: ["R", "Box-Cox", "Stepwise Regression", "SUSENAS", "Econometrics"]
+formulaBadge: "Box-Cox transformation and stepwise regression"
+tags: ["Box-Cox", "Stepwise regression", "R", "Econometrics"]
 
 artifacts:
   paper: "Penerapan Transformasi Box-Cox dan Regresi Stepwise dalam Pemodelan Pertumbuhan Ekonomi di Pulau .pdf"
@@ -16,7 +16,7 @@ artifacts:
     - "SUSENAS 2023.xlsx"
   cover_image: ""
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Examining response transformations in regional economic regression.", "id": "Mengkaji transformasi respons dalam regresi ekonomi regional."}, "competencyIds": ["statistics"], "results": {"en": "Box-Cox transformation and variable selection illustrate model diagnostics. Error-reduction claims require comparable evaluation scales."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Regression study", "id": "Studi regresi"}, "summary": {"en": "Large differences in regional output left the first model with skewed residuals. A Box-Cox transformation improved the fit.", "id": "Perbedaan besar PDRB antarwilayah membuat residual model awal menceng. Transformasi Box-Cox memperbaiki kecocokan model."}, "competencyIds": ["statistics"], "results": {"en": "Five predictors remained after stepwise selection. The final regression had an adjusted R² of 0.8073 on the transformed scale.", "id": "Lima prediktor tersisa setelah seleksi stepwise. Model akhir menghasilkan R² terkoreksi sebesar 0,8073 pada skala hasil transformasi."}, "limitations": {"en": "The two models report errors on different scales. A direct comparison of their MAE values would be misleading.", "id": "Galat kedua model berada pada skala berbeda. Nilai MAE baru dapat dibandingkan setelah prediksi dikembalikan ke skala yang sama."}, "problem": {"en": "Residuals from the initial model departed from normality, making the regression assumptions worth revisiting.", "id": "Residual model awal menyimpang dari distribusi normal sehingga asumsi regresi perlu diperiksa kembali."}, "methodology": {"en": "The analysis transformed the response using Box-Cox, selected predictors with stepwise regression, and checked the residuals again.\n\nThe study used district and city indicators from BPS for 2023. The initial fit provided a reference for examining the distribution of residuals. The transformed model was assessed on its own response scale.", "id": "Analisis ini menerapkan transformasi Box-Cox pada variabel respons, memilih prediktor dengan regresi stepwise, lalu memeriksa kembali residual model.\n\nStudi ini menggunakan indikator kabupaten dan kota dari BPS tahun 2023. Model awal menjadi acuan pemeriksaan distribusi residual. Model setelah transformasi dievaluasi pada skala responsnya sendiri."}, "interpretation": {"en": "The initial distribution had a long right tail. Transforming GDP reduced the influence of extreme values on the response scale and improved the residual pattern. Adjusted R² describes fit on that scale. It does not measure the error in rupiah that a regional planner would observe.", "id": "Distribusi awal memiliki ekor kanan panjang. Transformasi PDRB memperkecil jarak antarnilai yang sangat besar dan memperbaiki pola residual. R² terkoreksi menggambarkan kecocokan pada skala tersebut. Besarnya galat dalam rupiah masih perlu dihitung pada skala asli."}, "image": "/images/project-covers/boxcox-gdp.webp", "figures": [{"file": "figure-1.webp", "en": "Distribution of regional GDP", "id": "Distribusi PDRB kabupaten dan kota"}, {"file": "figure-2.webp", "en": "Correlations among regional indicators", "id": "Korelasi antarindikator regional"}, {"file": "figure-3.webp", "en": "Comparing the spread of regional indicators", "id": "Perbandingan sebaran indikator regional"}]}
 ---
 
 # Java Economic Growth Modeling: Box-Cox Power Transformation & Stepwise Regression
@@ -39,10 +39,8 @@ GDP per capita (PDRB) across Java's 119 regencies/cities is highly right-skewed 
 Accurate district-level GDP modeling is essential for equitable fiscal transfer allocation (Dana Perimbangan) and targeted poverty reduction investments. Biased models misidentify key economic drivers and misdirect development spending.
 
 ### 3. Data Collection & Source
-- **Data Source**: SUSENAS 2023 (Survei Sosial Ekonomi Nasional) — BPS Statistics Indonesia.
-- **Unit of Analysis**: 119 regencies/cities (*Kabupaten/Kota*) across Java Island.
-- **Dependent Variable**: GDP per capita (PDRB per kapita).
-- **Predictors**: Household food expenditure share, educational attainment, access to clean water, sanitation coverage, employment rates, and poverty depth index.
+
+Regional economic and social indicators from BPS for districts and cities in Java in 2023.
 
 ### 4. Methodology
 1. **Diagnostics**: Normality (Shapiro-Wilk), heteroscedasticity (Breusch-Pagan), and multicollinearity (VIF) tests on raw data.

@@ -1,10 +1,10 @@
 ---
 id: "bank-insurance"
-title: "Bank Insurance Membership Prediction"
+title: "Predicting Term Deposit Subscriptions from Bank Campaigns"
 category: "Predictive ML"
 period: "2025"
-formulaBadge: "Random Forest · ~12% Positive Class"
-tags: ["R", "RMarkdown", "caret", "Random Forest", "Logistic Regression", "SMOTE", "Classification"]
+formulaBadge: "Sensitivity and specificity"
+tags: ["XGBoost", "Classification", "R", "R Markdown", "Decision trees"]
 
 artifacts:
   paper: ""
@@ -17,7 +17,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Modeling bank insurance membership under class imbalance.", "id": "Memodelkan kepesertaan asuransi bank pada kelas tidak seimbang."}, "competencyIds": ["ml"], "results": {"en": "Inspect the classification workflow and evaluation trade-offs in the available report."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Classification study", "id": "Studi klasifikasi"}, "summary": {"en": "A decision tree achieved 90.2% accuracy yet missed most subscribers. XGBoost detected more than three times as many.", "id": "Akurasi pohon keputusan mencapai 90,2%, tetapi sebagian besar deposan luput dari prediksi. XGBoost mengenali lebih dari tiga kali lipat jumlah deposan."}, "competencyIds": ["ml"], "results": {"en": "XGBoost had the highest F1 score at 0.56, with 76.7% sensitivity and 88.1% specificity.", "id": "XGBoost mencatat F1 tertinggi sebesar 0,56, dengan sensitivitas 76,7% dan spesifisitas 88,1%."}, "limitations": {"en": "The choice of classification threshold depends on the cost of contacting customers and missing potential subscribers.", "id": "Ambang klasifikasi bergantung pada biaya menghubungi nasabah dan potensi kerugian jika calon deposan terlewat."}, "problem": {"en": "Few customers opened a deposit after the marketing campaign. A model could score well on accuracy while missing most subscribers.", "id": "Hanya sebagian kecil nasabah yang membuka deposito setelah kampanye pemasaran. Akurasi model bisa tinggi meski sebagian besar nasabah tersebut luput dari prediksi."}, "methodology": {"en": "The comparison included logistic regression, a decision tree, random forest and XGBoost. Sensitivity measures the share of subscribers detected. Specificity measures the share of customers who declined and were correctly identified.", "id": "Model yang dibandingkan meliputi regresi logistik, pohon keputusan, random forest, dan XGBoost. Sensitivitas mengukur proporsi deposan yang berhasil dikenali. Spesifisitas mengukur proporsi nasabah yang menolak penawaran dan diprediksi dengan benar."}, "interpretation": {"en": "The decision tree classified 90.2% of all cases correctly but identified only 20.3% of subscribers. A team choosing whom to call would miss most potential subscribers with that model. F1 gives more weight to the quality of the positive predictions.", "id": "Pohon keputusan memprediksi 90,2% seluruh kasus dengan benar, tetapi hanya mengenali 20,3% deposan. Jika model ini dipakai untuk menentukan siapa yang dihubungi, sebagian besar calon deposan akan terlewat. F1 merangkum ketepatan dan cakupan prediksi untuk kelas positif."}, "image": "/images/project-covers/bank-insurance.webp", "figures": [{"file": "figure-1.webp", "en": "Classification metrics by model", "id": "Perbandingan metrik klasifikasi tiap model"}, {"file": "figure-2.webp", "en": "XGBoost feature importance", "id": "Tingkat kepentingan fitur pada XGBoost"}]}
 ---
 
 # Bank Insurance Membership Prediction
@@ -40,11 +40,8 @@ Insurance cross-selling through bank channels (bancassurance) is cost-effective 
 Without predictive modeling, marketing campaigns must contact all customers, inflating cost per acquisition by ~8× for bancassurance products. Deploying a classification model reduces outreach volume while increasing conversion through better targeting.
 
 ### 3. Data Collection & Source
-- **Data Source**: Bank marketing dataset (Moro et al., 2014) — publicly available.
-- **Scale**: ~5,300 training records, ~45,000 testing records.
-- **Target**: Binary — subscribed to term insurance (yes/no).
-- **Key Features**: Age, job, marital status, education, contact type, prior campaign outcomes.
-- **Imbalance**: ~12% positive class.
+
+Bank marketing records with customer characteristics, campaign history, and term deposit subscriptions.
 
 ### 4. Methodology
 1. **Exploratory Analysis**: Distribution and association analysis; identified prior campaign success as the strongest predictor.

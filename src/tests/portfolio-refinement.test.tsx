@@ -22,8 +22,8 @@ describe('portfolio restructure', () => {
     const groups = ARCHIVE_CATEGORIES.slice(1).flatMap(c =>
       archiveProjects(PROJECTS_DATA, c.id).map(p => p.id),
     )
-    expect(groups.length).toBe(21)
-    expect(new Set(groups).size).toBe(21)
+    expect(groups.length).toBe(22)
+    expect(new Set(groups).size).toBe(22)
     expect(
       archiveProjects(PROJECTS_DATA, 'others').some(p => p.id === 'agrimine'),
     ).toBe(true)
@@ -51,6 +51,15 @@ describe('portfolio restructure', () => {
         messages(lang).intro.trim().split(/\s+/).length,
       ).toBeLessThanOrEqual(30)
     }
+  })
+
+  it('renders BRIN and all six activities in Indonesian', () => {
+    const work = renderToStaticMarkup(<ExperienceSection lang="id" />)
+    const activities = renderToStaticMarkup(<ActivitiesPage lang="id" />)
+    expect(work).toContain('Badan Riset dan Inovasi Nasional')
+    expect(activities).toContain('Asisten Praktikum Pengantar Sains Data')
+    expect((activities.match(/class="activity-item"[^>]+lang="id"/g) ?? []).length).toBe(6)
+    expect(work + activities).not.toContain('translation-note')
   })
 
   it('renders About, Projects, Activities, Blog, and Contact in the floating navbar', () => {
@@ -82,13 +91,13 @@ describe('portfolio restructure', () => {
     expect(html).not.toContain('Four projects. Different problems')
   })
 
-  it('renders only BRIN (with sneak peek photo) and Looking for Opportunity in Work Experience', () => {
+  it('renders only BRIN (with sneak peek photo) and Open to Opportunities in Work Experience', () => {
     const html = renderToStaticMarkup(
       <ExperienceSection lang="en" navigate={() => {}} />,
     )
     expect(html).toContain('BRIN')
     expect(html).toContain('NAVIGASI')
-    expect(html).toContain('Looking for Opportunity')
+    expect(html).toContain('Open to Opportunities')
     expect(html).toContain('#contact')
     expect(html).toContain('/images/experience/brin-1.jpg')
     expect(html).toContain('media-carousel')

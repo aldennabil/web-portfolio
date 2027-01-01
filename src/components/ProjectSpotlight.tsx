@@ -1,3 +1,4 @@
+import { archiveCategory } from '../lib/project-filters'
 import { Locale, Project } from '../types'
 import { messages } from '../i18n/messages'
 import {
@@ -42,7 +43,8 @@ export function ProjectSpotlight({
         <p className="project-name">{project.title}</p>
         <div className="project-meta meta">
           <span>
-            0{index + 1} / {localized(editorial.status, lang).text}
+            {editorial.figures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
+            {localized(editorial.status, lang).text}
           </span>
           <span>{project.period}</span>
         </div>

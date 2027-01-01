@@ -1,10 +1,10 @@
 ---
 id: "deka"
-title: "Centralized Normative Database & Benchmarking Platform"
+title: "DEKA: Historical Benchmarks for Consumer Surveys"
 category: "BI & Analytics"
-period: "June 2026"
-formulaBadge: "ETL & Norm(TB/T2B/P75)"
-tags: ["Python", "Streamlit", "SQL ETL", "Statistical Norms", "SQLite"]
+period: "Jun 2026"
+formulaBadge: "ETL and survey benchmarks"
+tags: ["SQLite", "ETL", "Streamlit", "Python", "Survey benchmarks"]
 githubUrl: "https://github.com/aldennabil/market-research-analytics-platform"
 demoUrl: "https://survey-norm.streamlit.app/"
 
@@ -23,7 +23,7 @@ gallery:
   - "/artifacts/deka/Photo 3.jpg"
   - "/artifacts/deka/Foto bareng.jpeg"
 
-portfolio: {"spotlightOrder": 2, "status": {"en": "Collaborative analytics project", "id": "Proyek analitik kolaboratif"}, "summary": {"en": "From scattered surveys to one benchmarking workflow.", "id": "Dari survei terpisah menjadi satu alur benchmarking."}, "competencyIds": ["etl", "bi"], "contribution": {"en": "I led stakeholder discussions and work allocation, and implemented the dashboard and ETL workflow.", "id": "Saya memimpin diskusi pemangku kepentingan dan pembagian tugas, serta mengimplementasikan dashboard dan alur ETL."}, "teamContribution": {"en": "A teammate handled exploration, analytical visualizations, data cleaning and database insertion.", "id": "Rekan tim menangani eksplorasi, visualisasi analitis, pembersihan data, dan pemasukan ke database."}, "problem": {"en": "Separate survey workbooks made cross-project comparison difficult.", "id": "Workbook survei yang terpisah menyulitkan perbandingan antarproyek."}, "methodology": {"en": "The team consolidated survey records into a SQLite-backed application with a Streamlit interface and normative comparisons.", "id": "Tim menyatukan data survei dalam aplikasi berbasis SQLite, antarmuka Streamlit, dan perbandingan normatif."}, "results": {"en": "A single interface for finding historical norms and comparing survey results.", "id": "Satu antarmuka untuk mencari norma historis dan membandingkan hasil survei."}, "limitations": {"en": "The manual workflow was estimated at approximately four hours; no measured before/after timing is available. Cross-scale comparisons depend on comparable survey constructs.", "id": "Alur manual diperkirakan sekitar empat jam; belum ada pengukuran waktu sebelum dan sesudah. Perbandingan lintas skala bergantung pada kesetaraan konstruk survei."}, "caption": {"en": "Project presentation: the benchmarking workflow and expected benefits.", "id": "Presentasi proyek: alur benchmarking dan manfaat yang diharapkan."}, "image": "/images/projects/spotlight-deka.jpg"}
+portfolio: {"spotlightOrder": 2, "status": {"en": "Team project", "id": "Proyek tim"}, "summary": {"en": "Researchers can look up product benchmarks from 17 previous surveys without opening each spreadsheet separately.", "id": "Peneliti dapat mencari acuan produk dari 17 survei terdahulu tanpa membuka setiap berkas secara terpisah."}, "competencyIds": ["etl", "bi"], "contribution": {"en": "I discussed requirements with stakeholders, assigned tasks, and built the ETL pipeline and dashboard.", "id": "Saya membahas kebutuhan pengguna, membagi tugas tim, serta mengembangkan pipeline ETL dan dashboard."}, "teamContribution": {"en": "My teammate explored and cleaned the survey data, created visualizations, and loaded the records into SQLite.", "id": "Rekan tim saya mengeksplorasi dan membersihkan data survei, membuat visualisasi, lalu memasukkan data ke SQLite."}, "problem": {"en": "Each survey had its own spreadsheet. To compare results, researchers had to look up past surveys one file at a time.", "id": "Setiap survei tersimpan dalam berkas terpisah. Untuk membandingkan hasilnya, peneliti harus membuka satu per satu berkas survei terdahulu."}, "methodology": {"en": "An ETL pipeline aligned records from separate workbooks before loading them into SQLite. The Streamlit interface lets researchers look up previous surveys and select a comparison relevant to the product being evaluated.", "id": "Pipeline ETL menyelaraskan catatan dari sejumlah berkas sebelum memuatnya ke SQLite. Antarmuka Streamlit membantu peneliti mencari survei terdahulu dan memilih pembanding yang relevan dengan produk yang dinilai."}, "results": {"en": "The team brought 17 historical surveys into one searchable dashboard. Researchers can retrieve benchmark values and compare them with a new survey score.", "id": "Tim menyatukan 17 survei terdahulu dalam satu dashboard. Peneliti dapat mencari nilai acuan lalu membandingkannya dengan skor survei baru."}, "limitations": {"en": "The manual process took an estimated four hours. We did not measure time savings. Comparing scores across scales is meaningful only when the questions measure the same concept.", "id": "Proses manual diperkirakan memerlukan empat jam. Kami belum mengukur penghematan waktunya. Skor dari skala berbeda hanya dapat dibandingkan jika pertanyaannya mengukur konsep yang sama."}, "image": "/images/project-covers/deka.webp", "interpretation": {"en": "An average score alone gives little context. The comparison shows how a product ranks against earlier results, provided that the question, scale and reference group are suitable. The dashboard makes those past results easier to retrieve, but the researcher still chooses the appropriate benchmark.", "id": "Skor rata-rata perlu dibaca dalam konteks hasil produk sebelumnya. Peneliti perlu memastikan pertanyaan, skala, dan kelompok pembanding sesuai. Dashboard memudahkan pencarian data terdahulu, sementara peneliti tetap menentukan acuan yang tepat."}, "figures": [{"file": "figure-1.webp", "en": "DEKA dashboard and survey database", "id": "Dashboard DEKA dan ringkasan basis data survei"}, {"file": "gallery-1.jpg", "en": "Survey data cleaning pipeline", "id": "Alur pembersihan data survei"}, {"file": "gallery-2.jpg", "en": "Benchmark calculation workflow", "id": "Alur perhitungan nilai acuan"}]}
 ---
 
 # Deka Insight – Centralized Normative Database System
@@ -46,9 +46,8 @@ Market research agencies conduct dozens of product sensory and concept tests ann
 Cross-project comparisons previously required hours of manual Excel wrangling, risking human formula errors and delaying client deliverable turnarounds. An automated normative engine was essential to provide real-time competitive positioning.
 
 ### 3. Data Collection & Source
-- **Data Source**: 17 historical sensory & concept survey projects (8,800+ raw respondent records across FMCG categories).
-- **Scale Types**: 3-point, 5-point JAR (Just-About-Right), 7-point, and 9-point Hedonic sensory scales.
-- **Structure**: Automated schema mapping linking demographics, monadic product codes, attribute ratings, and purchase intent.
+
+Historical sensory and concept surveys stored in separate spreadsheets.
 
 ### 4. Methodology
 1. **Automated ETL & Validation Pipeline**: Built validation logic checking for column structure integrity, value domain constraints, and automated raw backups before loading to SQLite.

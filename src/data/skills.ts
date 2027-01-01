@@ -16,27 +16,27 @@ export interface SkillCategory {
 export const UNIQUE_INTERSECTION = {
   id: 'intersection',
   title: {
-    en: 'Predictive & Decision Intelligence',
-    id: 'Predictive & Decision Intelligence',
+    en: 'Applied Data Science',
+    id: 'Applied Data Science',
   },
   shortLabel: {
-    en: 'Unique Intersection',
-    id: 'Irisan Unik',
+    en: 'Combined skills',
+    id: 'Keterkaitan keahlian',
   },
   meaning: {
-    en: 'Combining statistical rigor, reliable data pipelines, and risk context so predictive models directly guide real business decisions.',
-    id: 'Memadukan ketepatan statistik, pipeline data yang andal, dan konteks risiko agar model prediktif langsung mendukung keputusan nyata.',
+    en: 'I use statistical models to study patterns and uncertainty. I build data pipelines and dashboards so others can explore the results.',
+    id: 'Saya menggunakan model statistik untuk menelaah pola dan mengukur ketidakpastian. Saya juga membangun pipeline data dan dashboard agar orang lain dapat menelusuri hasil analisis.',
   },
   directionNote: {
-    en: 'Current core: Statistical Modeling, Forecasting, and Data Engineering. Expanding into MLOps and Macroeconomic Risk.',
-    id: 'Kekuatan utama saat ini: Pemodelan Statistik, Peramalan, dan Data Engineering. Berkembang ke arah MLOps dan Risiko Makroekonomi.',
+    en: 'I focus on statistical modeling, forecasting, and data engineering. I am also learning to deploy and monitor machine learning models.',
+    id: 'Fokus saya saat ini adalah pemodelan statistik, peramalan, dan rekayasa data. Saya juga sedang mempelajari cara menerapkan dan memantau model machine learning.',
   },
-  multiplierLabel: { en: 'Multiplier', id: 'Penguat' },
+  multiplierLabel: { en: 'Supporting skills', id: 'Keahlian pendukung' },
   multiplierTraits: {
     en: 'Communication · Presentation · Leadership',
     id: 'Komunikasi · Presentasi · Kepemimpinan',
   },
-  multiplierOutcome: { en: 'Business Impact', id: 'Dampak Bisnis' },
+  multiplierOutcome: { en: 'Clearer findings', id: 'Hasil yang mudah dipahami' },
   projectIds: ['gammafest', 'deka', 'commodity-ts', 'finsight'],
   subskillKeys: ['forecasting', 'bayesian', 'etl', 'risk', 'leadership'],
 } as const
@@ -44,10 +44,10 @@ export const UNIQUE_INTERSECTION = {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'statistical-science',
-    label: { en: 'Statistical Science', id: 'Sains Statistika' },
+    label: { en: 'Statistical Science', id: 'Statistika' },
     intersection: {
-      en: 'Building valid statistical models, time-series forecasts, and uncertainty estimates rather than relying on black-box predictions.',
-      id: 'Membangun model statistik yang valid, peramalan deret waktu, dan estimasi ketidakpastian melampaui sekadar prediksi black-box.',
+      en: 'I fit statistical models, check their assumptions, and estimate uncertainty in forecasts.',
+      id: 'Saya menyusun model statistik, memeriksa asumsinya, dan mengukur ketidakpastian dalam peramalan.',
     },
     subskills: [
       {
@@ -85,8 +85,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         ],
       },
       {
-        en: 'Statistical ML & optimization',
-        id: 'ML statistik & optimisasi',
+        en: 'Statistical learning & optimization',
+        id: 'Pembelajaran statistik & optimasi',
         key: 'classification',
         projectIds: ['gammafest', 'superconductor', 'bank-insurance', 'agrimine'],
       },
@@ -103,8 +103,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'data-ml-engineering',
     label: { en: 'Data & ML Engineering', id: 'Rekayasa Data & ML' },
     intersection: {
-      en: 'Turning messy raw sources into reliable ETL pipelines, relational databases, engineered features, and self-service analytical dashboards.',
-      id: 'Mengubah data mentah menjadi pipeline ETL yang andal, database relasional, fitur terstruktur, dan dashboard analitis mandiri.',
+      en: 'I build ETL pipelines to clean and combine data from different sources. I use that data to develop features for models and build dashboards.',
+      id: 'Saya membangun pipeline ETL untuk membersihkan dan menggabungkan data dari berbagai sumber. Data ini saya gunakan untuk menyusun fitur model dan membuat dashboard.',
     },
     subskills: [
       {
@@ -115,7 +115,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       },
       {
         en: 'SQL & relational databases',
-        id: 'SQL & database relasional',
+        id: 'SQL & basis data relasional',
         key: 'sql',
         projectIds: ['deka'],
       },
@@ -150,19 +150,19 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         ],
       },
     ],
-    projectIds: ['deka', 'finsight', 'gammafest', 'susenas', 'gsmarena-psd'],
+    projectIds: ['deka', 'finsight', 'gammafest', 'susenas', 'gsmarena-psd', 'olist'],
   },
   {
     id: 'risk-decision',
     label: { en: 'Risk & Decision Analytics', id: 'Analitik Risiko & Keputusan' },
     intersection: {
-      en: 'Quantifying credit risk, churn, survival patterns, and market trade-offs to turn analytical outputs into concrete recommendations.',
-      id: 'Mengukur risiko kredit, churn, pola ketahanan, dan dinamika pasar agar hasil analisis menjadi rekomendasi keputusan yang nyata.',
+      en: 'I use survival analysis to study when customers leave a bank and multivariate methods to compare customer preferences.',
+      id: 'Saya menggunakan analisis survival untuk mengkaji kapan nasabah berhenti menggunakan layanan bank dan metode multivariat untuk membandingkan preferensi pelanggan.',
     },
     subskills: [
       {
-        en: 'Credit & survival risk',
-        id: 'Risiko kredit & survival',
+        en: 'Customer retention & survival analysis',
+        id: 'Retensi nasabah & analisis survival',
         key: 'risk',
         projectIds: ['credit-risk-ka', 'hiv-survival', 'cox-heart', 'finsight'],
       },
@@ -180,19 +180,20 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
           'gammafest',
           'coffeeshop',
           'susenas',
+          'olist',
           'gsmarena-psd',
           'commodity-ts',
         ],
       },
       {
-        en: 'Decision benchmarking & visuals',
-        id: 'Benchmarking & visualisasi keputusan',
+        en: 'Benchmarking & data visualization',
+        id: 'Benchmarking & visualisasi data',
         key: 'visualization',
-        projectIds: ['deka', 'finsight', 'coffeeshop', 'susenas', 'minyakita'],
+        projectIds: ['deka', 'finsight', 'coffeeshop', 'susenas', 'minyakita', 'olist'],
       },
       {
         en: 'Stakeholder communication & leadership',
-        id: 'Komunikasi stakeholder & kepemimpinan',
+        id: 'Komunikasi dengan pemangku kepentingan & kepemimpinan',
         key: 'leadership',
         projectIds: ['deka', 'gammafest'],
       },

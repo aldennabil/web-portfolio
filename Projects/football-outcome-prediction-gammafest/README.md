@@ -2,9 +2,9 @@
 id: "gammafest"
 title: "Football Outcome & Score Prediction"
 category: "Predictive ML"
-period: "Apr – Jun 2026"
-award: "🏆 3RD WINNER • GAMMAFEST 2026"
-formulaBadge: "λ ~ Poisson(Elo_diff)"
+period: "Apr - Jun 2026"
+award: "3rd Place at Gammafest 2026"
+formulaBadge: "Elo ratings, Poisson and LightGBM"
 tags: ["Python", "LightGBM", "Optuna", "Elo Rating", "Ensemble Stacking"]
 githubUrl: "https://github.com/aldennabil/football-outcome-prediction-gammafest"
 
@@ -27,7 +27,7 @@ gallery:
   - "/artifacts/gammafest/3.jpg"
   - "/artifacts/gammafest/4.jpg"
   - "/artifacts/gammafest/5.jpg"
-portfolio: {"spotlightOrder": 1, "status": {"en": "Competition team leader", "id": "Ketua tim kompetisi"}, "summary": {"en": "Reconstructing team history for football prediction.", "id": "Merekonstruksi riwayat tim untuk prediksi sepak bola."}, "competencyIds": ["ml", "forecasting"], "contribution": {"en": "I led the team, cleaned the data, and contributed to feature engineering.", "id": "Saya memimpin tim, membersihkan data, dan berkontribusi pada rekayasa fitur."}, "teamContribution": {"en": "Teammates led model selection, optimization and tuning. The team approach combined chronological Elo features with Poisson and LightGBM models.", "id": "Rekan tim menangani pemilihan model, optimasi, dan tuning. Pendekatan tim menggabungkan fitur Elo kronologis dengan model Poisson dan LightGBM."}, "problem": {"en": "Historical performance features were missing from the competition test data.", "id": "Fitur performa historis tidak tersedia pada data uji kompetisi."}, "methodology": {"en": "The team reconstructed historical features and compared predictions using the competition-specific AW-MAE loss.", "id": "Tim merekonstruksi fitur historis dan membandingkan prediksi menggunakan loss AW-MAE khusus kompetisi."}, "results": {"en": "Third place at Gammafest 2026. My work focused on data readiness, feature engineering and team coordination.", "id": "Juara tiga Gammafest 2026. Kontribusi saya berfokus pada kesiapan data, rekayasa fitur, dan koordinasi tim."}, "limitations": {"en": "Internal validation and leaderboard scores describe different evaluations. The improvement figure is withheld while the matching run is reconciled.", "id": "Validasi internal dan skor leaderboard berasal dari evaluasi berbeda. Angka peningkatan belum ditampilkan sampai sumber eksperimennya dipastikan."}, "caption": {"en": "Gammafest competition and team documentation.", "id": "Dokumentasi tim dan kompetisi Gammafest."}, "image": "/images/projects/spotlight-gammafest.jpg"}
+portfolio: {"spotlightOrder": 1, "status": {"en": "Competition team leader", "id": "Ketua tim kompetisi"}, "summary": {"en": "Rebuilding match histories to predict football scores", "id": "Menyusun kembali riwayat pertandingan untuk memprediksi skor sepak bola"}, "competencyIds": ["ml", "forecasting"], "contribution": {"en": "I led the team, cleaned match records, and helped build features from past results.", "id": "Saya memimpin tim, membersihkan data pertandingan, dan membantu menyusun fitur dari hasil pertandingan sebelumnya."}, "teamContribution": {"en": "My teammates selected and tuned the Poisson and LightGBM models.", "id": "Rekan tim saya memilih dan menyetel model Poisson dan LightGBM."}, "problem": {"en": "The competition test data lacked information about each team's past performance.", "id": "Data uji kompetisi tidak memuat riwayat performa tiap tim."}, "methodology": {"en": "We reconstructed each team's Elo rating in match order and used the competition's AW-MAE metric to compare predictions.", "id": "Kami menghitung kembali rating Elo tiap tim sesuai urutan pertandingan dan membandingkan prediksi dengan metrik AW-MAE yang digunakan dalam kompetisi."}, "results": {"en": "Our team placed third at Gammafest 2026 and received the Most Applicable award.", "id": "Tim kami meraih juara 3 dan penghargaan Most Applicable di Gammafest 2026."}, "limitations": {"en": "Internal validation and leaderboard scores came from different evaluations, so we cannot compare them directly.", "id": "Skor validasi internal dan leaderboard berasal dari evaluasi yang berbeda sehingga tidak dapat dibandingkan secara langsung."}, "caption": {"en": "Our team at Gammafest 2026", "id": "Tim kami di Gammafest 2026"}, "image": "/images/projects/spotlight-gammafest.jpg"}
 ---
 
 # Football Match Outcome & Score Prediction
@@ -50,10 +50,8 @@ Predicting football match outcomes is a challenging multi-class classification p
 Accurate probabilistic outcome modeling is crucial for sports analytics platforms, performance benchmarking, and dynamic probability rating systems that adapt to evolving team rosters and momentum.
 
 ### 3. Data Collection & Source
-- **Data Source**: Official GammaFest 2026 Competition Dataset (121,000+ historical international matches from 1872 to 2026).
-- **Target Variables**: Match outcome (Home / Draw / Away) and Poisson expected goals.
-- **Feature Space**: Match metadata, chronological team performance, Elo ratings, and rolling win-rate/goal difference windows (5, 10, 20 matches).
-- **Validation Strategy**: Strict time-series split by season to prevent look-ahead bias.
+
+International football match records from the Gammafest 2026 competition.
 
 ### 4. Methodology
 1. **Feature Engineering**: Built dynamic Elo ratings updated sequentially post-match, combined with rolling offensive/defensive form statistics.

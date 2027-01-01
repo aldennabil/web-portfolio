@@ -1,10 +1,10 @@
 ---
 id: "cox-heart"
-title: "Cox PH Model: Heart Failure Survival"
+title: "Heart Failure Survival: Clinical Factors and Mortality Risk"
 category: "Biostatistics"
 period: "2024"
-formulaBadge: "Cox PH · Serum Creatinine (HR > 1)"
-tags: ["R", "survival", "RMarkdown", "Cox Proportional Hazard", "Clinical Data", "Biostatistics"]
+formulaBadge: "Cox proportional hazards"
+tags: ["Cox regression", "Survival analysis", "R", "Biostatistics"]
 
 artifacts:
   paper: ""
@@ -17,7 +17,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Assessing heart-failure survival with Cox regression.", "id": "Mengkaji survival gagal jantung dengan regresi Cox."}, "competencyIds": ["statistics"], "results": {"en": "Inspect censoring and proportional-hazards diagnostics before interpreting estimated associations."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Survival analysis", "id": "Analisis survival"}, "summary": {"en": "A Cox model compared mortality rates among patients with different clinical measurements and follow-up periods.", "id": "Model Cox membandingkan laju kematian pasien dengan hasil pemeriksaan klinis dan lama pemantauan yang berbeda."}, "competencyIds": ["statistics"], "results": {"en": "The adjusted hazard ratio per unit increase in serum creatinine was 1.39, with a 95% confidence interval of 1.20 to 1.60.", "id": "Setiap kenaikan satu unit kreatinin serum berkaitan dengan rasio hazard sebesar 1,39 setelah penyesuaian, dengan selang kepercayaan 95% dari 1,20 hingga 1,60."}, "limitations": {"en": "The estimates describe associations during follow-up. They cannot establish whether changing a measurement would change survival.", "id": "Estimasi ini menggambarkan hubungan selama masa pengamatan. Pengaruh perubahan indikator klinis terhadap waktu bertahan hidup belum dapat disimpulkan."}, "problem": {"en": "Patients had different follow-up periods, and some were still alive at their last visit.", "id": "Lama pemantauan tiap pasien berbeda. Sebagian pasien masih hidup pada pengamatan terakhir."}, "methodology": {"en": "A Cox regression model estimated hazard ratios for clinical variables. Schoenfeld residuals helped check the proportional hazards assumption.\n\nThe model included age, ejection fraction, serum creatinine, serum sodium, sex and smoking status. People still alive at the end of follow-up contributed information up to their last recorded observation.", "id": "Regresi Cox digunakan untuk mengestimasi rasio hazard tiap variabel klinis. Pemeriksaan residual Schoenfeld membantu menguji asumsi hazard proporsional.\n\nModel mencakup usia, fraksi ejeksi, kreatinin serum, natrium serum, jenis kelamin, dan status merokok. Pasien yang masih hidup pada akhir pemantauan tetap menyumbang informasi hingga pengamatan terakhir."}, "interpretation": {"en": "At the same point in follow-up, the model estimated a higher mortality hazard for patients with higher creatinine, holding the other variables constant. A hazard ratio describes relative rates among patients still at risk. It cannot give an individual patient’s probability of death.", "id": "Pada waktu pengamatan yang sama dan nilai variabel lain yang setara, model memperkirakan hazard kematian lebih tinggi pada pasien dengan kreatinin lebih tinggi. Rasio hazard membandingkan laju kejadian pada pasien yang masih berisiko. Angka ini tidak menentukan peluang kematian seorang pasien."}, "image": "/images/project-covers/cox-heart.webp", "figures": [{"file": "figure-1.webp", "en": "Adjusted hazard ratios and confidence intervals", "id": "Rasio hazard setelah penyesuaian dan selang kepercayaan"}]}
 ---
 
 # Cox Proportional Hazard Model — Heart Failure Survival
@@ -40,10 +40,8 @@ Heart failure carries high short-term mortality (~32% event rate in this dataset
 Clinical decision support systems for heart failure require validated, quantitative risk models. Understanding adjusted hazard ratios (HR with 95% CI) translates directly into patient risk communication and treatment prioritization in ICU/CCU settings.
 
 ### 3. Data Collection & Source
-- **Data Source**: Heart failure clinical records (Chicco & Jurman, 2020) — publicly available.
-- **Scale**: 299 patients, 13 clinical features.
-- **Target**: Time-to-death (days), followed up to 285 days; ~32% deaths observed.
-- **Key Features**: Serum creatinine, ejection fraction, serum sodium, age, platelets, CPK.
+
+Clinical measurements, follow-up times, and mortality outcomes for patients with heart failure.
 
 ### 4. Methodology
 1. **Univariate Cox Models**: Screened all 13 covariates individually for statistical significance.

@@ -55,13 +55,20 @@ export function syncProjects() {
     const image = portfolio.image ?? cover ?? fm.image
     if (portfolio.image && !fs.existsSync(path.join(publicRoot, portfolio.image))) errors.push(`Missing editorial image: ${portfolio.image}`)
     const galleryDir = path.join(publicRoot, 'images', 'projects', fm.id)
-    const gallery = fs.existsSync(galleryDir)
+    const curated = portfolio.figures?.map(({ file, en, id }) => {
+      if (!/^[a-z0-9_-]+\.(png|jpe?g|webp|svg)$/i.test(file) ||
+          !fs.existsSync(path.join(galleryDir, file)) || !en?.trim() || !id?.trim()) {
+        errors.push(`Missing or invalid gallery figure: ${fm.id}/${file}`)
+      }
+      return `/images/projects/${fm.id}/${file}`
+    })
+    const gallery = curated ?? (fs.existsSync(galleryDir)
       ? fs
           .readdirSync(galleryDir)
           .filter(name => /\.(png|jpe?g|webp)$/i.test(name))
           .sort((a, b) => a.localeCompare(b))
           .map(name => `/images/projects/${fm.id}/${name}`)
-      : []
+      : [])
     const record: Project = {
       id: fm.id, title: plainText(fm.title), category: fm.category, period: fm.period,
       summary: portfolio.summary.en, summaryId: portfolio.summary.id,

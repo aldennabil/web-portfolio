@@ -1,10 +1,10 @@
 ---
 id: "nox-stacked"
-title: "NOx Emissions Prediction: Stacked Regression"
+title: "Forecasting NOx Concentrations with Sensor Data"
 category: "Predictive ML"
 period: "2026"
-formulaBadge: "Stacked Ensemble · Competition Entry"
-tags: ["Python", "XGBoost", "LightGBM", "Scikit-learn", "Stacking", "Environmental Analytics", "Competition"]
+formulaBadge: "Stacking with ridge regression"
+tags: ["Stacking", "Ridge regression", "Python", "Time series", "Air quality"]
 
 artifacts:
   paper: ""
@@ -17,7 +17,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Combining regression models for NOx prediction.", "id": "Menggabungkan model regresi untuk prediksi NOx."}, "competencyIds": ["ml"], "results": {"en": "Stacked regression combines model predictions. Inspect the report for out-of-fold construction and evaluation."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Forecasting study", "id": "Studi peramalan"}, "summary": {"en": "Combining three models improved average accuracy, but sharp pollution spikes remained difficult to predict.", "id": "Gabungan tiga model menurunkan rata-rata galat, tetapi lonjakan polusi yang tajam masih sulit diprediksi."}, "competencyIds": ["ml"], "results": {"en": "The stacked model recorded an RMSE of 50.73 and MAE of 33.90. The best individual model, a multilayer perceptron, recorded 52.52 and 36.19.", "id": "Model stacking mencatat RMSE 50,73 dan MAE 33,90. Model tunggal terbaik, yaitu multilayer perceptron, menghasilkan RMSE 52,52 dan MAE 36,19."}, "limitations": {"en": "The model tended to underestimate extreme spikes in NOx concentration.", "id": "Prediksi model cenderung terlalu rendah saat konsentrasi NOx melonjak tajam."}, "problem": {"en": "Sensor readings contained gaps and sudden peaks. The challenge was to predict fluctuations without using information from future observations.", "id": "Data sensor memuat nilai yang hilang dan lonjakan mendadak. Model perlu memperkirakan perubahan konsentrasi tanpa menggunakan informasi dari masa depan."}, "methodology": {"en": "Before training, the analysis removed rows without measured NOx and excluded other reference measurements that could leak information into the prediction.\n\nThe model used lagged NOx readings and rolling summaries to capture recent conditions. A ridge model learned how to weight the three sets of predictions. RMSE, MAE and R² were compared on the same evaluation data.", "id": "Sebelum pelatihan, baris tanpa pengukuran NOx dan variabel acuan lain yang berpotensi menyebabkan kebocoran informasi dikeluarkan.\n\nModel menggunakan nilai NOx periode sebelumnya dan ringkasan bergerak untuk menangkap kondisi terkini. Regresi ridge menentukan bobot tiga kelompok prediksi. RMSE, MAE, dan R² dibandingkan pada data evaluasi yang sama."}, "interpretation": {"en": "Combining predictions reduced both average absolute error and the error measure most sensitive to large misses. The residual distribution still shows a long tail. A forecast used to flag high concentrations would need a separate assessment of errors during peaks.", "id": "Penggabungan prediksi menurunkan rata-rata galat absolut dan RMSE yang lebih peka terhadap galat besar. Distribusi residual masih memiliki ekor panjang. Jika ramalan digunakan untuk menandai konsentrasi tinggi, galat saat terjadi lonjakan perlu dievaluasi tersendiri."}, "image": "/images/project-covers/nox-stacked.webp", "figures": [{"file": "figure-1.webp", "en": "Distribution of prediction residuals", "id": "Distribusi residual prediksi"}, {"file": "figure-2.webp", "en": "Feature importance for the NOx model", "id": "Tingkat kepentingan fitur model NOx"}, {"file": "figure-3.webp", "en": "How sensor readings influence the model’s predictions", "id": "Kontribusi pembacaan sensor terhadap prediksi model"}]}
 ---
 
 # NOx Emissions Prediction: Stacked Regression Ensemble
@@ -40,10 +40,8 @@ Accurate NOx emission prediction supports regulatory compliance and environmenta
 NOx is a primary regulated air pollutant. Regulatory agencies require accurate real-time monitoring and forecasting models. Competition-grade ensemble methods are directly applicable to industrial sensor systems and emission compliance tracking.
 
 ### 3. Data Collection & Source
-- **Data Source**: DBS Datamatika 2026 competition dataset (not publicly redistributable).
-- **Target**: NOx emission level (continuous).
-- **Features**: Combustion process variables, operational parameters.
-- **Evaluation Metric**: RMSE on held-out test set.
+
+Air quality sensor observations from the UCI Air Quality dataset.
 
 ### 4. Methodology
 1. **Baseline Models**: Linear Regression, Ridge, Lasso as performance anchors.

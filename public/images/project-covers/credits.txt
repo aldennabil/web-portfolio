@@ -1,0 +1,24 @@
+Illustrations by Katerina Limpitsouni, unDraw. Color accents adapted for the portfolio.
+License: https://undraw.co/license
+
+bayesian-spatial  https://cdn.undraw.co/illustrations/city-life_l74x.svg
+agrimine  https://cdn.undraw.co/illustrations/audio-player_7uwh.svg
+bank-insurance  https://cdn.undraw.co/illustration/savings_d97f.svg
+finsight  https://cdn.undraw.co/illustration/financial-data_lbci.svg
+minyakita  https://cdn.undraw.co/illustration/groceries_4via.svg
+cox-heart  https://cdn.undraw.co/illustrations/medicine_hqqg.svg
+credit-risk-ka  https://cdn.undraw.co/illustration/customer-segments_xz3m.svg
+bnsp-da  https://cdn.undraw.co/illustration/ai-research-assistant_cxx0.svg
+superconductor  https://cdn.undraw.co/illustration/physics_8tvl.svg
+hiv-survival  https://cdn.undraw.co/illustrations/medical-research_pze7.svg
+deka  https://cdn.undraw.co/illustration/customer-survey_ek29.svg
+consulting-anova  https://cdn.undraw.co/illustrations/scientist_5td0.svg
+coffeeshop  https://cdn.undraw.co/illustrations/coffee-with-friends_ocg2.svg
+nox-stacked  https://cdn.undraw.co/illustrations/factory_4d61.svg
+boxcox-gdp  https://cdn.undraw.co/illustrations/map_cuix.svg
+commodity-ts  https://cdn.undraw.co/illustrations/farm-girl_cefo.svg
+susenas  https://cdn.undraw.co/illustration/feedback_ebmx.svg
+stunting-sem  https://cdn.undraw.co/illustrations/children_e6ln.svg
+gsmarena-psd  https://cdn.undraw.co/illustration/phone-camera_9r54.svg
+skincare-nlp  https://cdn.undraw.co/illustration/leave-a-review_uj9v.svg
+olist  https://cdn.undraw.co/illustrations/delivery-truck_mjui.svg

@@ -21,7 +21,7 @@ describe('portfolio navigation and content', () => {
     expect(
       filterProjects(PROJECTS_DATA, { query: 'not-a-real-project' }),
     ).toEqual([])
-    expect(filterProjects(PROJECTS_DATA, {}).length).toBe(21)
+    expect(filterProjects(PROJECTS_DATA, {}).length).toBe(22)
   })
 
   it('preserves unknown parameters and selected project while switching language', () => {

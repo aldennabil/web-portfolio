@@ -184,7 +184,7 @@
 
 .projects-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
@@ -519,6 +519,11 @@
   box-shadow: var(--shadow-card);
 }
 
+.case-summary-item:only-child {
+  grid-column: 1 / -1;
+  max-width: 80ch;
+}
+
 .case-summary-item h2 {
   font-size: 13px;
   font-weight: 700;
@@ -682,10 +687,6 @@
     font-size: 22px;
   }
 
-  .projects-catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .case-header-grid {
     gap: var(--space-6);
     grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
@@ -748,4 +749,21 @@
   .case-copy {
     font-size: 16px;
   }
+}
+
+.figure-caption {
+  display: block;
+  margin: var(--space-2) var(--space-1) var(--space-1);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.case-gallery-item:has(.figure-caption) .project-image img {
+  transform: none;
+  background: white;
+}
+
+.case-gallery-item:hover .figure-caption {
+  color: var(--accent-ink);
 }

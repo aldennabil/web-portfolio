@@ -10,7 +10,7 @@ export const ARCHIVE_CATEGORIES = [
   { id: 'data-science', label: { en: 'Data Science & ML', id: 'Data Science & ML' } },
   { id: 'statistics-risk', label: { en: 'Statistics & Risk', id: 'Statistika & Risiko' } },
   { id: 'bi-systems', label: { en: 'BI & Data Systems', id: 'BI & Sistem Data' } },
-  { id: 'others', label: { en: 'Others', id: 'Lainnya' } },
+  { id: 'others', label: { en: 'Applied Studies', id: 'Studi Terapan' } },
 ]
 
 const GROUP_PROJECTS: Record<string, readonly string[]> = {
@@ -30,7 +30,12 @@ const GROUP_PROJECTS: Record<string, readonly string[]> = {
     'cox-heart',
     'credit-risk-ka',
   ],
-  'bi-systems': ['deka', 'finsight', 'coffeeshop', 'susenas', 'gsmarena-psd'],
+  'bi-systems': ['deka', 'finsight', 'coffeeshop', 'susenas', 'gsmarena-psd', 'olist'],
+}
+
+export function archiveCategory(id: string) {
+  return ARCHIVE_CATEGORIES.find(item => GROUP_PROJECTS[item.id]?.includes(id))
+    ?? ARCHIVE_CATEGORIES.find(item => item.id === 'others')!
 }
 
 export function archiveProjects(projects: Project[], category: string) {

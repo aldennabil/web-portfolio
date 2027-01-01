@@ -1,10 +1,10 @@
 ---
 id: "hiv-survival"
-title: "HIV Clinical Trial Survival Analysis (ACTG175)"
+title: "Time to Clinical Events Across Four ACTG175 Treatment Groups"
 category: "Biostatistics"
 period: "2025"
-formulaBadge: "Cox PH · Log-rank p < 0.001"
-tags: ["Python", "Lifelines", "Kaplan-Meier", "Cox PH", "Clinical Trial", "Survival Analysis"]
+formulaBadge: "Lognormal AFT and restricted mean survival time"
+tags: ["Survival analysis", "AFT", "Python", "Kaplan-Meier", "Cox regression"]
 
 artifacts:
   paper: ""
@@ -18,7 +18,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Comparing survival-model assumptions in a clinical trial dataset.", "id": "Membandingkan asumsi model survival pada dataset uji klinis."}, "competencyIds": ["statistics"], "results": {"en": "Survival analysis connects censoring, model diagnostics and interpretable estimates. Findings apply to the analyzed cohort."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Clinical trial analysis", "id": "Analisis data uji klinis"}, "summary": {"en": "In the ACTG175 trial, the relative risk of a clinical event changed over time. This affected how the four groups could be compared.", "id": "Dalam uji klinis ACTG175, perbandingan hazard antarkelompok berubah seiring waktu. Pola ini memengaruhi cara membandingkan keempat kelompok terapi."}, "competencyIds": ["statistics"], "results": {"en": "Estimated event-free survival declined fastest in the group receiving zidovudine (ZDV) alone. The four treatment curves separated over time.", "id": "Estimasi peluang bertahan tanpa kejadian klinis menurun paling cepat pada kelompok zidovudine (ZDV) tunggal. Jarak antarkurva keempat kelompok berubah sepanjang pengamatan."}, "limitations": {"en": "The estimates apply to the trial participants and the follow-up period used in the analysis.", "id": "Estimasi ini terbatas pada peserta uji klinis dan periode pengamatan yang dianalisis."}, "problem": {"en": "The analysis needed to account for incomplete follow-up and check whether relative hazards remained constant over time.", "id": "Analisis perlu memperhitungkan pengamatan tersensor dan memeriksa apakah rasio hazard tetap konstan sepanjang waktu."}, "methodology": {"en": "Kaplan-Meier curves show how the proportion of participants who remained event-free changed over time. Schoenfeld residuals suggested that a single constant hazard ratio would miss differences across follow-up.\n\nAfter checking the Cox model assumptions, the study used a lognormal accelerated failure time model and compared restricted mean survival times.", "id": "Kurva Kaplan-Meier menunjukkan perubahan proporsi peserta yang belum mengalami kejadian klinis. Residual Schoenfeld mengindikasikan bahwa satu rasio hazard yang konstan tidak cukup untuk menggambarkan perbedaan sepanjang pengamatan.\n\nSetelah memeriksa asumsi model Cox, studi ini menggunakan model accelerated failure time lognormal dan membandingkan rata-rata waktu survival hingga batas waktu tertentu."}, "interpretation": {"en": "An accelerated failure time model expresses differences in terms of time until an event. Restricted mean survival time provides another comparison by measuring the area beneath each survival curve up to a common cutoff. Both approaches help describe a difference that changes over time.", "id": "Model accelerated failure time membandingkan waktu hingga kejadian. Rata-rata waktu survival terbatas dihitung dari luas di bawah tiap kurva hingga batas waktu yang sama. Keduanya membantu menjelaskan perbedaan antarkelompok yang berubah selama pengamatan."}, "image": "/images/project-covers/hiv-survival.webp", "figures": [{"file": "figure-1.webp", "en": "Survival curves for the four trial groups", "id": "Kurva survival empat kelompok terapi"}, {"file": "figure-2.webp", "en": "Schoenfeld residuals by treatment", "id": "Residual Schoenfeld menurut kelompok terapi"}, {"file": "figure-3.webp", "en": "Quantile plots for the survival model", "id": "Plot kuantil model survival"}]}
 ---
 
 # HIV Clinical Trial Survival Analysis (ACTG175)
@@ -41,10 +41,8 @@ ACTG175 (NCT00000625) was a landmark 1996 trial that compared four HIV treatment
 Antiretroviral therapy selection has evolved dramatically since 1996, but the statistical methodology — survival analysis of censored time-to-event data — remains the gold standard for evaluating treatment efficacy in HIV and other chronic conditions. Mastering this on a real landmark dataset directly applies to contemporary clinical trial analysis.
 
 ### 3. Data Collection & Source
-- **Data Source**: ACTG175 dataset (NCT00000625) — public domain clinical trial data.
-- **Scale**: 2,139 participants.
-- **Target**: Time to AIDS-defining event or death (days), censored at study end.
-- **Key Covariates**: Treatment arm, baseline CD4 count, age, prior antiretroviral use.
+
+Clinical events and follow-up times across four treatment groups in ACTG175.
 
 ### 4. Methodology
 1. **Kaplan-Meier Curves**: Estimated survival probability per treatment arm; visualized with confidence bands.

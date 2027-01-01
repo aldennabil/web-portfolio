@@ -4,40 +4,72 @@ import { Project } from '../types'
 export const PROJECTS_DATA: Project[] = [
   {
     "id": "bayesian-spatial",
-    "title": "Hybrid XGBoost–Bayesian Spatial Calibration for PM2.5",
+    "title": "Estimating PM2.5 at Unmonitored Locations in Jakarta",
     "category": "Statistical Research",
-    "period": "2025 – 2026",
-    "summary": "Bayesian spatial calibration for Jakarta air-quality estimates.",
-    "summaryId": "Kalibrasi spasial Bayesian untuk estimasi kualitas udara Jakarta.",
-    "problem": "PM2.5 (particulate matter < 2.5 μm) is a primary health hazard causing cardiovascular and pulmonary disease. Jakarta , one of Southeast Asia's most polluted cities , is monitored by only 5 official ISPU stations across ~660 km², creating an extremely sparse spatial likelihood that makes standard geostatistics (Kriging, static BYM2) unreliable and prior-dominated.",
-    "methodology": "1. XGBoost (Stage 1): Hyperparameter-tuned regressor (max_depth=2, lr=0.05, n_estimators=200) on meteorological features; XGBoost imputation for missing values.\r\n2. Spatial Residual Modeling (Stage 2): R-INLA BYM2 and SPDE applied to XGBoost residuals (e = y − ŷ) to capture station-level spatial structure.\r\n3. Dynamic Bayesian Spatial Calibration (DBSC): Novel rolling-window approach , BYM2 refitted weekly on the past 30 days of residuals; spatial correction term updated dynamically rather than fixed from training-set estimate.\r\n4. 7-Model Comparison: Standalone XGBoost, INLA alone, XGBoost+BYM2 (static), XGBoost+SPDE, INLA-BYM+XGBoost (reversed), Rolling Frequentist (W=30), DBSC Rolling BYM2 (W=30).\r\n5. Prior Sensitivity Analysis: PC Priors with conservative/neutral/aggressive settings to quantify flat likelihood impact.",
-    "results": "Compare tree-based prediction with spatial residual modeling; inspect the original report for validation assumptions.",
+    "period": "2025 - 2026",
+    "summary": "Each test used four stations to predict daily pollution at the fifth. The Bayesian model performed best across sites.",
+    "summaryId": "Setiap pengujian menggunakan empat stasiun untuk memprediksi polusi harian di stasiun kelima. Model Bayesian memberi hasil terbaik antarlokasi.",
+    "problem": "Jakarta had only five public monitoring stations in the study dataset. A random split of daily readings could place the same station in both training and test data. The research question was how well a model could estimate PM2.5 somewhere it had never observed.",
+    "methodology": "The study compared XGBoost, Bayesian INLA-SPDE, and hybrid models.\n\nThe inputs combined daily observations from January 2024 to February 2025 with ERA5-Land weather data. Each validation round trained on four sites and predicted the fifth, so the model had to generalize to an unfamiliar location.",
+    "results": "INLA-SPDE had the lowest error at held-out stations. The published RMSE was 17.24 µg/m³, MAE was 12.25 µg/m³ and R² was 0.47.",
     "tags": [
-      "Python",
-      "R",
+      "Spatial statistics",
       "XGBoost",
-      "R-INLA",
-      "BYM2",
-      "SPDE",
-      "Bayesian Spatial Modelling",
-      "Air Quality",
-      "PM2.5"
+      "INLA-SPDE",
+      "R",
+      "Python"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Published in IJSA, volume 10, issue 2",
+        "id": "Terbit di IJSA, volume 10, nomor 2"
       },
       "summary": {
-        "en": "Bayesian spatial calibration for Jakarta air-quality estimates.",
-        "id": "Kalibrasi spasial Bayesian untuk estimasi kualitas udara Jakarta."
+        "en": "Each test used four stations to predict daily pollution at the fifth. The Bayesian model performed best across sites.",
+        "id": "Setiap pengujian menggunakan empat stasiun untuk memprediksi polusi harian di stasiun kelima. Model Bayesian memberi hasil terbaik antarlokasi."
+      },
+      "problem": {
+        "en": "Jakarta had only five public monitoring stations in the study dataset. A random split of daily readings could place the same station in both training and test data. The research question was how well a model could estimate PM2.5 somewhere it had never observed.",
+        "id": "Data penelitian hanya mencakup lima stasiun pemantauan publik di Jakarta. Jika pengamatan harian dibagi secara acak, stasiun yang sama bisa masuk ke data latih dan data uji. Penelitian ini menguji seberapa akurat model mengestimasi PM2.5 di lokasi yang belum pernah diamati."
+      },
+      "methodology": {
+        "en": "The study compared XGBoost, Bayesian INLA-SPDE, and hybrid models.\n\nThe inputs combined daily observations from January 2024 to February 2025 with ERA5-Land weather data. Each validation round trained on four sites and predicted the fifth, so the model had to generalize to an unfamiliar location.",
+        "id": "Studi ini membandingkan XGBoost, INLA-SPDE Bayesian, dan model gabungan.\n\nData masukan menggabungkan pengamatan harian dari Januari 2024 hingga Februari 2025 dengan data cuaca ERA5-Land. Setiap putaran validasi menggunakan empat stasiun untuk melatih model dan satu stasiun lain sebagai lokasi uji."
       },
       "results": {
-        "en": "Compare tree-based prediction with spatial residual modeling; inspect the original report for validation assumptions."
+        "en": "INLA-SPDE had the lowest error at held-out stations. The published RMSE was 17.24 µg/m³, MAE was 12.25 µg/m³ and R² was 0.47.",
+        "id": "INLA-SPDE menghasilkan galat terendah di stasiun uji. Artikel yang terbit melaporkan RMSE 17,24 µg/m³, MAE 12,25 µg/m³, dan R² 0,47."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "With only five stations, the study could assess performance at just a few locations. Estimates elsewhere in Jakarta remain uncertain.",
+        "id": "Validasi hanya mencakup lima lokasi. Ketepatan estimasi di wilayah Jakarta lainnya masih belum pasti."
       },
+      "caption": {
+        "en": "Metrics from the published article. The local draft reports an earlier evaluation.",
+        "id": "Metrik mengacu pada artikel yang terbit. Draf lokal memuat evaluasi terdahulu."
+      },
+      "interpretation": {
+        "en": "Adding XGBoost to the spatial model did not improve its performance in this test. The gap between RMSE and MAE reflects the extra weight RMSE gives to large errors. These scores measure how well predictions transfer across sites. Forecasting future days would require a separate test over time.",
+        "id": "Penambahan XGBoost tidak memperbaiki kinerja model spasial dalam pengujian ini. RMSE lebih peka terhadap galat besar sehingga nilainya lebih tinggi daripada MAE. Skor ini mengukur kemampuan model memprediksi lokasi lain. Kemampuan meramalkan hari berikutnya perlu diuji secara terpisah."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Five monitoring sites in Jakarta",
+          "id": "Lima stasiun pemantauan di Jakarta"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Daily PM2.5 estimates and uncertainty at two stations",
+          "id": "Estimasi harian PM2.5 dan ketidakpastian di dua stasiun"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Spatial model parameters across validation folds",
+          "id": "Parameter model spasial pada tiap lipatan validasi"
+        }
+      ],
+      "image": "/images/project-covers/bayesian-spatial.webp",
       "competencyIds": [
         "statistics",
         "ml"
@@ -80,49 +112,79 @@ export const PROJECTS_DATA: Project[] = [
       "notebookUrl": "/artifacts/bayesian-spatial/Literature/Old%20Run/XGB%20%2B%20BYM/01_eda.ipynb",
       "datasetUrl": "/artifacts/bayesian-spatial/Literature/Old%20Run/XGB%20%2B%20BYM/data_land_23-25.csv"
     },
-    "image": "/artifacts/bayesian-spatial/Thumbnail%201.png",
+    "image": "/images/project-covers/bayesian-spatial.webp",
     "gallery": [
-      "/images/projects/bayesian-spatial/gallery-1.jpg",
-      "/images/projects/bayesian-spatial/gallery-2.jpg",
-      "/images/projects/bayesian-spatial/gallery-3.jpg",
-      "/images/projects/bayesian-spatial/gallery-4.jpg"
+      "/images/projects/bayesian-spatial/figure-1.webp",
+      "/images/projects/bayesian-spatial/figure-2.webp",
+      "/images/projects/bayesian-spatial/figure-3.webp"
     ],
-    "dataScope": "PM2.5 Data: ISPU DKI Jakarta , 5 official stations (DKI1–DKI5), daily readings (Jan 2023 – Feb 2025).\rMeteorological Data: ERA5-Land reanalysis (ECMWF) , temperature (t2m, d2m, skt), wind (u10/v10, wind speed), surface pressure (sp), solar radiation (ssrd), heat flux (sshf), precipitation (tp).\rTemporal Lag Features: PM2.5_lag1, month, day_of_week, is_weekend.\rTrain/Test Split: Jan 2023 – Sep 2024 (train) → Oct 2024 – Feb 2025 (test)."
+    "paperUrl": "https://doi.org/10.29244/ijsa.v10i2p169-181",
+    "dataScope": "Daily PM2.5 readings from five monitoring stations in Jakarta."
   },
   {
     "id": "agrimine",
-    "title": "Agricultural Sound Classification , AgriMine 2025",
+    "title": "AgriMine: Classifying 44 Environmental Sounds with CNN14",
     "category": "Predictive ML",
     "period": "2025",
-    "summary": "Classifying agricultural audio with spectrogram-based models.",
-    "summaryId": "Mengklasifikasikan audio pertanian dengan model berbasis spektrogram.",
-    "problem": "Automated audio classification of agricultural sounds enables precision agriculture applications: detecting machinery faults, crop stress indicators, or pest activity without continuous human monitoring. The challenge is building robust classifiers with limited labeled agricultural audio data.",
-    "methodology": "1. Feature Extraction: Log-Mel spectrograms at multiple resolutions , captures different temporal-frequency structures simultaneously.\r\n2. CNN-14 Baseline: Pre-trained audio classifier from PANNs (Pre-trained Audio Neural Networks).\r\n3. EfficientNet-B0: Fine-tuned on multi-resolution spectrogram image inputs.\r\n4. Test-Time Augmentation: Averaged predictions across augmented test samples (pitch shift, time stretch).\r\n5. Ensemble: Weighted averaging of CNN-14 and EfficientNet-B0 predictions.",
-    "results": "Inspect the competition notebook for feature representations and model comparisons.",
+    "summary": "Five CNN14 models learned to distinguish sounds as different as birdsong and machinery from five-second recordings.",
+    "summaryId": "Lima model CNN14 belajar membedakan bunyi seperti kicau burung dan suara mesin dari rekaman lima detik.",
+    "problem": "The recordings range from animal calls to household appliances. Some classes have similar sound patterns.",
+    "methodology": "The project used a pretrained CNN14 audio classifier and added examples from ESC-50 and FSD50K to the training data.\n\nEach clip lasts five seconds. To reduce sensitivity to a particular split of the training data, five models were trained on different folds. Their predicted probabilities were averaged before selecting the most likely sound class.",
+    "results": "Mean out-of-fold accuracy was 74.26%. The ensemble scored 94% on the private competition test set.",
     "tags": [
-      "Python",
+      "Audio classification",
+      "CNN14",
       "PyTorch",
       "Librosa",
-      "CNN-14",
-      "EfficientNet",
-      "Audio Classification",
-      "Competition"
+      "Transfer learning"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Competition entry",
+        "id": "Proyek kompetisi"
       },
       "summary": {
-        "en": "Classifying agricultural audio with spectrogram-based models.",
-        "id": "Mengklasifikasikan audio pertanian dengan model berbasis spektrogram."
+        "en": "Five CNN14 models learned to distinguish sounds as different as birdsong and machinery from five-second recordings.",
+        "id": "Lima model CNN14 belajar membedakan bunyi seperti kicau burung dan suara mesin dari rekaman lima detik."
+      },
+      "problem": {
+        "en": "The recordings range from animal calls to household appliances. Some classes have similar sound patterns.",
+        "id": "Rekaman mencakup suara hewan hingga bunyi peralatan rumah tangga. Beberapa jenis bunyi memiliki pola yang mirip."
+      },
+      "methodology": {
+        "en": "The project used a pretrained CNN14 audio classifier and added examples from ESC-50 and FSD50K to the training data.\n\nEach clip lasts five seconds. To reduce sensitivity to a particular split of the training data, five models were trained on different folds. Their predicted probabilities were averaged before selecting the most likely sound class.",
+        "id": "Model klasifikasi audio CNN14 yang sudah dilatih sebelumnya disesuaikan dengan data kompetisi dan rekaman tambahan dari ESC-50 serta FSD50K.\n\nSetiap rekaman berdurasi lima detik. Lima model dilatih pada pembagian data yang berbeda. Probabilitas prediksi kelima model kemudian dirata-ratakan untuk menentukan kelas bunyi yang paling mungkin."
       },
       "results": {
-        "en": "Inspect the competition notebook for feature representations and model comparisons."
+        "en": "Mean out-of-fold accuracy was 74.26%. The ensemble scored 94% on the private competition test set.",
+        "id": "Rata-rata akurasi validasi di luar data latih tiap fold mencapai 74,26%. Akurasi gabungan model pada data uji privat kompetisi mencapai 94%."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "Background noise and differences in recording conditions can make similar sounds harder to distinguish.",
+        "id": "Kebisingan latar dan perbedaan kondisi perekaman dapat menyulitkan model membedakan bunyi yang mirip."
       },
+      "interpretation": {
+        "en": "The validation score describes performance on clips set aside during training. The private score comes from a different set of recordings. Their difference cannot establish how much the external audio helped. That would require comparing models with and without the added clips on the same test set.",
+        "id": "Akurasi validasi berasal dari rekaman yang disisihkan selama pelatihan. Skor privat menggunakan kumpulan rekaman berbeda. Untuk mengukur manfaat data tambahan, model dengan dan tanpa rekaman eksternal perlu dibandingkan pada data uji yang sama."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Training clips by sound class",
+          "id": "Jumlah rekaman latih per kelas bunyi"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Training data and competition results",
+          "id": "Data pelatihan dan hasil kompetisi"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Class weights used to address uneven sample sizes",
+          "id": "Bobot kelas untuk mengatasi perbedaan jumlah sampel"
+        }
+      ],
+      "image": "/images/project-covers/agrimine.webp",
       "competencyIds": [
         "ml"
       ],
@@ -131,47 +193,73 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "image": "/images/project-covers/agrimine.webp",
     "gallery": [
-      "/images/projects/agrimine/gallery-1.jpg",
-      "/images/projects/agrimine/gallery-2.jpg",
-      "/images/projects/agrimine/gallery-3.jpg"
+      "/images/projects/agrimine/figure-1.webp",
+      "/images/projects/agrimine/figure-2.webp",
+      "/images/projects/agrimine/figure-3.webp"
     ],
-    "dataScope": "Data Source: AgriMine 2025 competition dataset (Kaggle) , not publicly redistributable.\rFormat: Variable-length audio recordings.\rFeatures: Log-Mel spectrograms at multiple frequency resolutions (low/mid/high emphasis).\rChallenge: Limited labeled data; cross-domain generalization."
+    "dataScope": "AgriMine 2025 audio clips and additional recordings from ESC-50 and FSD50K."
   },
   {
     "id": "bank-insurance",
-    "title": "Bank Insurance Membership Prediction",
+    "title": "Predicting Term Deposit Subscriptions from Bank Campaigns",
     "category": "Predictive ML",
     "period": "2025",
-    "summary": "Modeling bank insurance membership under class imbalance.",
-    "summaryId": "Memodelkan kepesertaan asuransi bank pada kelas tidak seimbang.",
-    "problem": "Insurance cross-selling through bank channels (bancassurance) is cost-effective but requires targeting the right customers. A model predicting subscription likelihood allows marketing teams to prioritize outreach, reducing cost per acquisition and improving campaign ROI. The severe class imbalance (~12% positive) requires specialized handling to avoid trivial majority-class prediction.",
-    "methodology": "1. Exploratory Analysis: Distribution and association analysis; identified prior campaign success as the strongest predictor.\r\n2. Preprocessing: One-hot encoding for categorical variables; SMOTE for class imbalance.\r\n3. Model Training: Logistic Regression, Decision Tree, Random Forest with cross-validation.\r\n4. Evaluation: AUC-ROC, precision-recall curve (prioritized over accuracy for imbalanced data); threshold tuning.",
-    "results": "Inspect the classification workflow and evaluation trade-offs in the available report.",
+    "summary": "A decision tree achieved 90.2% accuracy yet missed most subscribers. XGBoost detected more than three times as many.",
+    "summaryId": "Akurasi pohon keputusan mencapai 90,2%, tetapi sebagian besar deposan luput dari prediksi. XGBoost mengenali lebih dari tiga kali lipat jumlah deposan.",
+    "problem": "Few customers opened a deposit after the marketing campaign. A model could score well on accuracy while missing most subscribers.",
+    "methodology": "The comparison included logistic regression, a decision tree, random forest and XGBoost. Sensitivity measures the share of subscribers detected. Specificity measures the share of customers who declined and were correctly identified.",
+    "results": "XGBoost had the highest F1 score at 0.56, with 76.7% sensitivity and 88.1% specificity.",
     "tags": [
+      "XGBoost",
+      "Classification",
       "R",
-      "RMarkdown",
-      "caret",
-      "Random Forest",
-      "Logistic Regression",
-      "SMOTE",
-      "Classification"
+      "R Markdown",
+      "Decision trees"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Classification study",
+        "id": "Studi klasifikasi"
       },
       "summary": {
-        "en": "Modeling bank insurance membership under class imbalance.",
-        "id": "Memodelkan kepesertaan asuransi bank pada kelas tidak seimbang."
+        "en": "A decision tree achieved 90.2% accuracy yet missed most subscribers. XGBoost detected more than three times as many.",
+        "id": "Akurasi pohon keputusan mencapai 90,2%, tetapi sebagian besar deposan luput dari prediksi. XGBoost mengenali lebih dari tiga kali lipat jumlah deposan."
+      },
+      "problem": {
+        "en": "Few customers opened a deposit after the marketing campaign. A model could score well on accuracy while missing most subscribers.",
+        "id": "Hanya sebagian kecil nasabah yang membuka deposito setelah kampanye pemasaran. Akurasi model bisa tinggi meski sebagian besar nasabah tersebut luput dari prediksi."
+      },
+      "methodology": {
+        "en": "The comparison included logistic regression, a decision tree, random forest and XGBoost. Sensitivity measures the share of subscribers detected. Specificity measures the share of customers who declined and were correctly identified.",
+        "id": "Model yang dibandingkan meliputi regresi logistik, pohon keputusan, random forest, dan XGBoost. Sensitivitas mengukur proporsi deposan yang berhasil dikenali. Spesifisitas mengukur proporsi nasabah yang menolak penawaran dan diprediksi dengan benar."
       },
       "results": {
-        "en": "Inspect the classification workflow and evaluation trade-offs in the available report."
+        "en": "XGBoost had the highest F1 score at 0.56, with 76.7% sensitivity and 88.1% specificity.",
+        "id": "XGBoost mencatat F1 tertinggi sebesar 0,56, dengan sensitivitas 76,7% dan spesifisitas 88,1%."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The choice of classification threshold depends on the cost of contacting customers and missing potential subscribers.",
+        "id": "Ambang klasifikasi bergantung pada biaya menghubungi nasabah dan potensi kerugian jika calon deposan terlewat."
       },
+      "interpretation": {
+        "en": "The decision tree classified 90.2% of all cases correctly but identified only 20.3% of subscribers. A team choosing whom to call would miss most potential subscribers with that model. F1 gives more weight to the quality of the positive predictions.",
+        "id": "Pohon keputusan memprediksi 90,2% seluruh kasus dengan benar, tetapi hanya mengenali 20,3% deposan. Jika model ini dipakai untuk menentukan siapa yang dihubungi, sebagian besar calon deposan akan terlewat. F1 merangkum ketepatan dan cakupan prediksi untuk kelas positif."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Classification metrics by model",
+          "id": "Perbandingan metrik klasifikasi tiap model"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "XGBoost feature importance",
+          "id": "Tingkat kepentingan fitur pada XGBoost"
+        }
+      ],
+      "image": "/images/project-covers/bank-insurance.webp",
       "competencyIds": [
         "ml"
       ],
@@ -180,71 +268,91 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "image": "/images/project-covers/bank-insurance.webp",
     "gallery": [
-      "/images/projects/bank-insurance/gallery-1.jpg"
+      "/images/projects/bank-insurance/figure-1.webp",
+      "/images/projects/bank-insurance/figure-2.webp"
     ],
-    "dataScope": "Data Source: Bank marketing dataset (Moro et al., 2014) , publicly available.\rScale: ~5,300 training records, ~45,000 testing records.\rTarget: Binary , subscribed to term insurance (yes/no).\rKey Features: Age, job, marital status, education, contact type, prior campaign outcomes.\rImbalance: ~12% positive class."
+    "dataScope": "Bank marketing records with customer characteristics, campaign history, and term deposit subscriptions."
   },
   {
     "id": "finsight",
-    "title": "FinSight: Financial Risk & KPI Intelligence Platform",
+    "title": "FinSight: Customer Segmentation and Transaction Monitoring",
     "category": "Financial Analytics",
-    "period": "Capstone 2026",
-    "summary": "Cleaning, clustering and presenting financial data.",
-    "summaryId": "Membersihkan, mengelompokkan, dan menyajikan data keuangan.",
-    "problem": "Financial records need a consistent analytical structure before patterns can be communicated clearly.",
-    "methodology": "Data preparation and ETL supported clustering and a dashboard for reviewing financial indicators.",
-    "results": "An integrated dashboard connecting prepared data with interpretable analytical views.",
+    "period": "2026",
+    "summary": "Three spending patterns across 500 customer profiles",
+    "summaryId": "Tiga pola pengeluaran dari 500 profil nasabah",
+    "problem": "A total transaction value can hide differences between customers. The team needed a consistent transaction history for each profile before comparing spending patterns.",
+    "methodology": "The team used K-means to group similar customer profiles. A two-dimensional UMAP projection shows how the groups overlap. The Streamlit dashboard puts the segment distribution alongside transaction totals.",
+    "results": "The dashboard summarizes 150,273 transactions across 500 customer profiles and displays three spending segments.",
     "tags": [
-      "Python",
+      "ETL",
+      "K-means",
       "Streamlit",
-      "Risk Analysis",
-      "Financial Intelligence",
-      "KPI Analytics"
+      "Python",
+      "UMAP",
+      "Customer segmentation"
     ],
     "portfolio": {
       "spotlightOrder": 3,
       "status": {
-        "en": "Collaborative capstone",
-        "id": "Capstone kolaboratif"
+        "en": "Team capstone",
+        "id": "Proyek akhir tim"
       },
       "summary": {
-        "en": "Cleaning, clustering and presenting financial data.",
-        "id": "Membersihkan, mengelompokkan, dan menyajikan data keuangan."
+        "en": "Three spending patterns across 500 customer profiles",
+        "id": "Tiga pola pengeluaran dari 500 profil nasabah"
       },
       "contribution": {
-        "en": "I implemented data cleaning, ETL, clustering and dashboard work with a multidisciplinary team.",
-        "id": "Saya mengerjakan pembersihan data, ETL, clustering, dan dashboard bersama tim multidisiplin."
+        "en": "I cleaned the financial data, built the ETL pipeline, and worked on clustering and dashboard development.",
+        "id": "Saya membersihkan data keuangan, membangun pipeline ETL, serta mengerjakan clustering dan pengembangan dashboard."
       },
       "teamContribution": {
-        "en": "Web development, AI engineering and other data-science components were shared across collaborators.",
-        "id": "Pengembangan web, rekayasa AI, dan komponen data science lain dikerjakan bersama para kolaborator."
+        "en": "Other team members worked on the web application, AI components, and additional analyses.",
+        "id": "Anggota tim lainnya mengerjakan aplikasi web, komponen AI, dan analisis tambahan."
       },
       "problem": {
-        "en": "Financial records need a consistent analytical structure before patterns can be communicated clearly.",
-        "id": "Data keuangan memerlukan struktur analitis yang konsisten sebelum polanya dapat dikomunikasikan dengan jelas."
+        "en": "A total transaction value can hide differences between customers. The team needed a consistent transaction history for each profile before comparing spending patterns.",
+        "id": "Total nilai transaksi dapat menyamarkan perbedaan antarnasabah. Tim perlu menyusun riwayat transaksi yang konsisten untuk tiap profil sebelum membandingkan pola pengeluaran."
       },
       "methodology": {
-        "en": "Data preparation and ETL supported clustering and a dashboard for reviewing financial indicators.",
-        "id": "Persiapan data dan ETL mendukung clustering dan dashboard untuk meninjau indikator keuangan."
+        "en": "The team used K-means to group similar customer profiles. A two-dimensional UMAP projection shows how the groups overlap. The Streamlit dashboard puts the segment distribution alongside transaction totals.",
+        "id": "Tim menggunakan K-means untuk mengelompokkan profil nasabah yang serupa. Proyeksi UMAP dua dimensi memperlihatkan seberapa jauh kelompok saling tumpang tindih. Dashboard Streamlit menyandingkan distribusi segmen dengan total transaksi."
       },
       "results": {
-        "en": "An integrated dashboard connecting prepared data with interpretable analytical views.",
-        "id": "Dashboard terintegrasi yang menghubungkan data siap olah dengan tampilan analitis yang dapat ditafsirkan."
+        "en": "The dashboard summarizes 150,273 transactions across 500 customer profiles and displays three spending segments.",
+        "id": "Dashboard merangkum 150.273 transaksi dari 500 profil nasabah dan menampilkan tiga segmen pengeluaran."
       },
       "limitations": {
-        "en": "This is a collaborative capstone. Financial-model authorship and operational adoption are not claimed.",
-        "id": "Ini merupakan capstone kolaboratif. Kepemilikan model finansial dan adopsi operasional tidak diklaim."
+        "en": "We did not evaluate how the dashboard would perform in day-to-day financial operations.",
+        "id": "Kami belum mengevaluasi penggunaan dashboard dalam kegiatan operasional sehari-hari."
       },
-      "caption": {
-        "en": "FinSight application dashboard.",
-        "id": "Dashboard aplikasi FinSight."
+      "interpretation": {
+        "en": "The selected clustering run had a silhouette score of 0.6122. This statistic compares how closely each profile resembles its own group versus the nearest alternative. The plot helps inspect separation, while the dashboard shows the relative size of each group.",
+        "id": "Hasil pengelompokan terpilih memiliki skor silhouette 0,6122. Skor ini membandingkan kedekatan setiap profil dengan kelompoknya sendiri dan kelompok alternatif terdekat. Grafik membantu menilai pemisahan kelompok, sedangkan dashboard menunjukkan proporsi tiap segmen."
       },
-      "image": "/images/projects/spotlight-finsight.jpg",
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "FinSight admin dashboard",
+          "id": "Dashboard administrator FinSight"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Customer groups projected with UMAP",
+          "id": "Proyeksi kelompok nasabah dengan UMAP"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "en": "Distribution of customer and transaction features",
+          "id": "Distribusi fitur nasabah dan transaksi"
+        }
+      ],
+      "image": "/images/project-covers/finsight.webp",
       "competencyIds": [
         "etl",
         "bi",
-        "forecasting"
+        "ml"
       ],
       "claims": []
     },
@@ -266,47 +374,78 @@ export const PROJECTS_DATA: Project[] = [
       "paperUrl": "/artifacts/finsight/Finsight%20-%20Project%20Brief%20.pdf",
       "slidesUrl": "/artifacts/finsight/FinSight-Presentation.pdf"
     },
-    "image": "/images/projects/spotlight-finsight.jpg",
+    "image": "/images/project-covers/finsight.webp",
     "gallery": [
-      "/images/projects/finsight/gallery-1.jpg",
-      "/images/projects/finsight/gallery-2.jpg",
-      "/images/projects/finsight/gallery-3.jpg"
+      "/images/projects/finsight/figure-1.webp",
+      "/images/projects/finsight/figure-2.webp",
+      "/images/projects/finsight/gallery-2.jpg"
     ],
     "demoUrl": "https://finsight-dashboard-monitoring.streamlit.app",
-    "dataScope": "Data Source: Corporate balance sheets, income statements, cash flow statements, and historical market volatility series.\rFinancial Metrics: Current Ratio, Quick Ratio, Debt-to-Equity (D/E), Operating Cash Flow margins, Value at Risk (VaR), and Sharpe Ratios.\rData Engine: Automated Python data ingestion, validation, and time-series aggregation pipeline."
+    "dataScope": "Financial records prepared for the FinSight capstone dashboard."
   },
   {
     "id": "minyakita",
-    "title": "Minyakita Market Impact: Spatial Price Clustering",
+    "title": "Regional Cooking Oil Prices Around the Launch of Minyakita",
     "category": "Decision Science & Risk",
     "period": "2024",
-    "summary": "Mapping regional cooking-oil price patterns.",
-    "summaryId": "Memetakan pola harga minyak goreng regional.",
-    "problem": "The Indonesian government launched Minyakita (subsidized cooking oil) in 2022 to curb cooking oil price inflation following post-pandemic supply chain disruptions and palm oil export restrictions. However, market stabilization effectiveness varied widely across regions due to distribution bottlenecks, retailer compliance gaps, and inter-island logistics costs.",
-    "methodology": "1. Data Collection & Cleaning: Scraped and merged multi-source price data; handled missing values and regional code alignment.\r\n2. Feature Engineering: Computed rolling mean price, price volatility index, and deviation from the government HET.\r\n3. K-Means Clustering: Optimal cluster count selected via Elbow method and Silhouette score; applied on standardized features.\r\n4. Geospatial Visualization: Rendered interactive Folium choropleth maps at both kabupaten/kota and provincial granularity.",
-    "results": "Spatial clustering supports descriptive comparison; it does not by itself establish a policy effect.",
+    "summary": "Across 448 districts and cities, average prices and volatility changed at different rates after the product launch.",
+    "summaryId": "Harga rata-rata dan volatilitas berubah dengan laju berbeda di 448 kabupaten dan kota setelah peluncuran Minyakita.",
+    "problem": "National averages can hide differences in how local prices changed.",
+    "methodology": "For each region, the notebook calculated changes in price and variance, the size of the price spike, time to the peak and subsequent recovery. It standardized these features and compared Gaussian mixture models using BIC.",
+    "results": "The model grouped 448 districts and cities into five clusters. The largest contained 312 regions, with an average price decline of 14.9%.",
     "tags": [
+      "Price analysis",
+      "Clustering",
       "Python",
-      "Geospatial",
-      "K-Means Clustering",
-      "Web Scraping",
-      "Policy Analytics"
+      "Geospatial analysis"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Regional price analysis",
+        "id": "Analisis harga regional"
       },
       "summary": {
-        "en": "Mapping regional cooking-oil price patterns.",
-        "id": "Memetakan pola harga minyak goreng regional."
+        "en": "Across 448 districts and cities, average prices and volatility changed at different rates after the product launch.",
+        "id": "Harga rata-rata dan volatilitas berubah dengan laju berbeda di 448 kabupaten dan kota setelah peluncuran Minyakita."
+      },
+      "problem": {
+        "en": "National averages can hide differences in how local prices changed.",
+        "id": "Rata-rata nasional dapat menyamarkan perbedaan perubahan harga antardaerah."
+      },
+      "methodology": {
+        "en": "For each region, the notebook calculated changes in price and variance, the size of the price spike, time to the peak and subsequent recovery. It standardized these features and compared Gaussian mixture models using BIC.",
+        "id": "Untuk tiap wilayah, notebook menghitung perubahan harga dan varians, besarnya lonjakan, waktu menuju puncak harga, serta pemulihan setelahnya. Fitur tersebut dibakukan sebelum membandingkan model campuran Gaussian menggunakan BIC."
       },
       "results": {
-        "en": "Spatial clustering supports descriptive comparison; it does not by itself establish a policy effect."
+        "en": "The model grouped 448 districts and cities into five clusters. The largest contained 312 regions, with an average price decline of 14.9%.",
+        "id": "Model membagi 448 kabupaten dan kota menjadi lima kelompok. Kelompok terbesar mencakup 312 wilayah dengan penurunan harga rata-rata 14,9%."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "Other market conditions also changed during this period. The comparison cannot isolate the effect of Minyakita.",
+        "id": "Kondisi pasar juga berubah selama periode tersebut. Perbandingan ini belum dapat memisahkan pengaruh Minyakita dari faktor lain."
       },
+      "interpretation": {
+        "en": "Regions with similar average price changes could differ in how quickly prices peaked or settled. One cluster contained a single region with an unusually large change in variance. Its trajectory warrants a separate check before drawing conclusions about the wider market.",
+        "id": "Wilayah dengan perubahan harga rata-rata yang mirip bisa mencapai puncak atau kembali stabil pada waktu berbeda. Satu kelompok hanya berisi satu wilayah dengan perubahan varians yang sangat besar. Pola tersebut perlu diperiksa tersendiri sebelum digunakan untuk menyimpulkan kondisi pasar."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Cooking oil price trends by cluster",
+          "id": "Tren harga minyak goreng tiap kelompok"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Regional price changes and recovery times",
+          "id": "Perubahan harga daerah dan waktu pemulihan"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Regional clustering diagnostics and model selection",
+          "id": "Diagnostik pengelompokan wilayah dan pemilihan model"
+        }
+      ],
+      "image": "/images/project-covers/minyakita.webp",
       "competencyIds": [
         "bi",
         "statistics"
@@ -331,47 +470,67 @@ export const PROJECTS_DATA: Project[] = [
       "notebookUrl": "/artifacts/minyakita/Clustering_Minyak.ipynb",
       "datasetUrl": "/artifacts/minyakita/Hasil%20Cluster.csv"
     },
-    "image": "/artifacts/minyakita/Thumbnail%20Clustering%20Dampak%20Release%20Minyakita%20terhadap%20Harga%20Minyak%20Kemasan%20di%20Indonesia.jpg",
+    "image": "/images/project-covers/minyakita.webp",
     "gallery": [
-      "/images/projects/minyakita/gallery-1.jpg",
-      "/images/projects/minyakita/gallery-2.jpg",
-      "/images/projects/minyakita/gallery-3.jpg"
+      "/images/projects/minyakita/figure-1.webp",
+      "/images/projects/minyakita/figure-2.webp",
+      "/images/projects/minyakita/figure-3.webp"
     ],
-    "dataScope": "Data Source: National Strategic Food Price Information Center (PIHPS) and government commodity portals , regional packaged cooking oil prices across all Indonesian regencies.\rObservation: Pre/post-Minyakita price levels and variance across 500+ regencies/cities.\rFeatures for Clustering: Mean price level, price volatility (std deviation), price gap vs. national HET (Harga Eceran Tertinggi/ceiling price)."
+    "dataScope": "Regional cooking oil prices before and after the launch of Minyakita."
   },
   {
     "id": "cox-heart",
-    "title": "Cox PH Model: Heart Failure Survival",
+    "title": "Heart Failure Survival: Clinical Factors and Mortality Risk",
     "category": "Biostatistics",
     "period": "2024",
-    "summary": "Assessing heart-failure survival with Cox regression.",
-    "summaryId": "Mengkaji survival gagal jantung dengan regresi Cox.",
-    "problem": "Heart failure carries high short-term mortality (~32% event rate in this dataset). Identifying which clinical features , biochemical markers vs. functional measurements , are the independent drivers of death allows clinicians to stratify patients for intensive monitoring and early intervention.",
-    "methodology": "1. Univariate Cox Models: Screened all 13 covariates individually for statistical significance.\r\n2. Multivariate Cox Model: Adjusted model retaining covariates with significant univariate effects.\r\n3. PH Assumption Check: Schoenfeld residuals test (global and per-covariate); log-log survival plots.\r\n4. Clinical Interpretation: HR and 95% CI reported; absolute risk translation for clinical application.",
-    "results": "Inspect censoring and proportional-hazards diagnostics before interpreting estimated associations.",
+    "summary": "A Cox model compared mortality rates among patients with different clinical measurements and follow-up periods.",
+    "summaryId": "Model Cox membandingkan laju kematian pasien dengan hasil pemeriksaan klinis dan lama pemantauan yang berbeda.",
+    "problem": "Patients had different follow-up periods, and some were still alive at their last visit.",
+    "methodology": "A Cox regression model estimated hazard ratios for clinical variables. Schoenfeld residuals helped check the proportional hazards assumption.\n\nThe model included age, ejection fraction, serum creatinine, serum sodium, sex and smoking status. People still alive at the end of follow-up contributed information up to their last recorded observation.",
+    "results": "The adjusted hazard ratio per unit increase in serum creatinine was 1.39, with a 95% confidence interval of 1.20 to 1.60.",
     "tags": [
+      "Cox regression",
+      "Survival analysis",
       "R",
-      "survival",
-      "RMarkdown",
-      "Cox Proportional Hazard",
-      "Clinical Data",
       "Biostatistics"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Survival analysis",
+        "id": "Analisis survival"
       },
       "summary": {
-        "en": "Assessing heart-failure survival with Cox regression.",
-        "id": "Mengkaji survival gagal jantung dengan regresi Cox."
+        "en": "A Cox model compared mortality rates among patients with different clinical measurements and follow-up periods.",
+        "id": "Model Cox membandingkan laju kematian pasien dengan hasil pemeriksaan klinis dan lama pemantauan yang berbeda."
+      },
+      "problem": {
+        "en": "Patients had different follow-up periods, and some were still alive at their last visit.",
+        "id": "Lama pemantauan tiap pasien berbeda. Sebagian pasien masih hidup pada pengamatan terakhir."
+      },
+      "methodology": {
+        "en": "A Cox regression model estimated hazard ratios for clinical variables. Schoenfeld residuals helped check the proportional hazards assumption.\n\nThe model included age, ejection fraction, serum creatinine, serum sodium, sex and smoking status. People still alive at the end of follow-up contributed information up to their last recorded observation.",
+        "id": "Regresi Cox digunakan untuk mengestimasi rasio hazard tiap variabel klinis. Pemeriksaan residual Schoenfeld membantu menguji asumsi hazard proporsional.\n\nModel mencakup usia, fraksi ejeksi, kreatinin serum, natrium serum, jenis kelamin, dan status merokok. Pasien yang masih hidup pada akhir pemantauan tetap menyumbang informasi hingga pengamatan terakhir."
       },
       "results": {
-        "en": "Inspect censoring and proportional-hazards diagnostics before interpreting estimated associations."
+        "en": "The adjusted hazard ratio per unit increase in serum creatinine was 1.39, with a 95% confidence interval of 1.20 to 1.60.",
+        "id": "Setiap kenaikan satu unit kreatinin serum berkaitan dengan rasio hazard sebesar 1,39 setelah penyesuaian, dengan selang kepercayaan 95% dari 1,20 hingga 1,60."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The estimates describe associations during follow-up. They cannot establish whether changing a measurement would change survival.",
+        "id": "Estimasi ini menggambarkan hubungan selama masa pengamatan. Pengaruh perubahan indikator klinis terhadap waktu bertahan hidup belum dapat disimpulkan."
       },
+      "interpretation": {
+        "en": "At the same point in follow-up, the model estimated a higher mortality hazard for patients with higher creatinine, holding the other variables constant. A hazard ratio describes relative rates among patients still at risk. It cannot give an individual patient’s probability of death.",
+        "id": "Pada waktu pengamatan yang sama dan nilai variabel lain yang setara, model memperkirakan hazard kematian lebih tinggi pada pasien dengan kreatinin lebih tinggi. Rasio hazard membandingkan laju kejadian pada pasien yang masih berisiko. Angka ini tidak menentukan peluang kematian seorang pasien."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Adjusted hazard ratios and confidence intervals",
+          "id": "Rasio hazard setelah penyesuaian dan selang kepercayaan"
+        }
+      ],
+      "image": "/images/project-covers/cox-heart.webp",
       "competencyIds": [
         "statistics"
       ],
@@ -386,45 +545,71 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "rReportUrl": "/artifacts/cox-heart/Cox%20PH%20-%20Heart%20Failure%20Data.html"
     },
+    "image": "/images/project-covers/cox-heart.webp",
     "gallery": [
-      "/images/projects/cox-heart/gallery-1.jpg"
+      "/images/projects/cox-heart/figure-1.webp"
     ],
-    "dataScope": "Data Source: Heart failure clinical records (Chicco & Jurman, 2020) , publicly available.\rScale: 299 patients, 13 clinical features.\rTarget: Time-to-death (days), followed up to 285 days; ~32% deaths observed.\rKey Features: Serum creatinine, ejection fraction, serum sodium, age, platelets, CPK."
+    "dataScope": "Clinical measurements, follow-up times, and mortality outcomes for patients with heart failure."
   },
   {
     "id": "credit-risk-ka",
-    "title": "Credit Risk Time-to-Default (Kaplan-Meier)",
-    "category": "Biostatistics",
+    "title": "Bank Customer Retention by Gender and Account Tenure",
+    "category": "Decision Science & Risk",
     "period": "2025",
-    "summary": "Comparing time-to-default patterns with survival analysis.",
-    "summaryId": "Membandingkan pola waktu gagal bayar dengan analisis survival.",
-    "problem": "In credit risk, understanding *when* a borrower defaults , not just *whether* , is critical for provision scheduling and loan pricing. Survival analysis provides a framework for modeling time-to-event data with censoring, directly applicable to loan default timelines and portfolio early-warning systems.",
-    "methodology": "1. Life Table Construction: Actuarial method to estimate survival probability at each observed event time.\r\n2. Kaplan-Meier Estimation: Non-parametric survival curves by credit history group and loan purpose.\r\n3. Log-rank Test: Formal test of curve equality across stratification variables.\r\n4. Median Survival Identification: Time at which 50% survival probability is reached per group.",
-    "results": "Kaplan-Meier and log-rank comparisons describe observed default trajectories in the study data.",
+    "summary": "Kaplan-Meier curves track how the share of active customers changed over time in a sample of 10,000 accounts.",
+    "summaryId": "Kurva Kaplan-Meier menunjukkan perubahan proporsi nasabah aktif dari waktu ke waktu pada sampel 10.000 nasabah.",
+    "problem": "An average based only on former customers leaves out everyone who still uses the bank.",
+    "methodology": "The dataset covers 10,000 customers. At each observed departure, the Kaplan-Meier estimator updates the retention probability using customers still at risk. A log-rank test compared the two curves across the observed period. The analysis treats customers still active at the end of observation as censored.",
+    "results": "The estimated retention curve for male customers fell below the curve for female customers in most observed intervals.",
     "tags": [
-      "R",
-      "survival",
-      "ggplot2",
       "Kaplan-Meier",
-      "Log-rank",
-      "Credit Risk",
-      "Survival Analysis"
+      "Log-rank test",
+      "R",
+      "Survival analysis",
+      "Customer retention"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Survival analysis",
+        "id": "Analisis survival"
       },
       "summary": {
-        "en": "Comparing time-to-default patterns with survival analysis.",
-        "id": "Membandingkan pola waktu gagal bayar dengan analisis survival."
+        "en": "Kaplan-Meier curves track how the share of active customers changed over time in a sample of 10,000 accounts.",
+        "id": "Kurva Kaplan-Meier menunjukkan perubahan proporsi nasabah aktif dari waktu ke waktu pada sampel 10.000 nasabah."
+      },
+      "problem": {
+        "en": "An average based only on former customers leaves out everyone who still uses the bank.",
+        "id": "Rata-rata yang hanya dihitung dari mantan nasabah mengabaikan nasabah yang masih aktif."
+      },
+      "methodology": {
+        "en": "The dataset covers 10,000 customers. At each observed departure, the Kaplan-Meier estimator updates the retention probability using customers still at risk. A log-rank test compared the two curves across the observed period. The analysis treats customers still active at the end of observation as censored.",
+        "id": "Data mencakup 10.000 nasabah. Setiap kali ada nasabah yang berhenti, penduga Kaplan-Meier memperbarui peluang bertahan berdasarkan jumlah nasabah yang masih berisiko. Uji log-rank membandingkan kedua kurva sepanjang masa pengamatan. Nasabah yang masih aktif pada akhir pengamatan tercatat sebagai observasi tersensor."
       },
       "results": {
-        "en": "Kaplan-Meier and log-rank comparisons describe observed default trajectories in the study data."
+        "en": "The estimated retention curve for male customers fell below the curve for female customers in most observed intervals.",
+        "id": "Kurva estimasi peluang bertahan nasabah laki-laki berada di bawah kurva nasabah perempuan pada sebagian besar interval pengamatan."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The comparison describes the sample. It does not explain why customers left or account for other differences between groups.",
+        "id": "Perbandingan ini hanya menggambarkan sampel. Analisis belum memperhitungkan perbedaan lain antarkelompok atau menjelaskan alasan nasabah berhenti."
       },
+      "interpretation": {
+        "en": "The curves describe when differences emerged. The counts below the curves show how many customers remained under observation at each point. Estimates near the end rely on fewer customers and should be read alongside those counts.",
+        "id": "Kurva menunjukkan kapan perbedaan mulai terlihat. Angka di bawah kurva menunjukkan jumlah nasabah yang masih diamati pada tiap waktu. Estimasi pada akhir periode bertumpu pada lebih sedikit nasabah sehingga perlu dibaca bersama jumlah tersebut."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Kaplan-Meier retention curve",
+          "id": "Kurva Kaplan-Meier untuk retensi nasabah"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Retention curves by gender",
+          "id": "Kurva retensi menurut jenis kelamin"
+        }
+      ],
+      "image": "/images/project-covers/credit-risk-ka.webp",
       "competencyIds": [
         "statistics"
       ],
@@ -433,45 +618,81 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "image": "/images/project-covers/credit-risk-ka.webp",
     "gallery": [
-      "/images/projects/credit-risk-ka/gallery-1.jpg"
+      "/images/projects/credit-risk-ka/figure-1.webp",
+      "/images/projects/credit-risk-ka/figure-2.webp"
     ],
-    "dataScope": "Data Source: German Credit Dataset (UCI Machine Learning Repository / Kaggle) , publicly available.\rScale: ~1,000 loan records.\rTarget: Time-to-default (months), censored at loan maturity.\rKey Variables: Credit amount, duration, purpose, age, employment status, credit history."
+    "dataScope": "Bank customer records covering tenure, gender, and whether the customer left the bank."
   },
   {
     "id": "bnsp-da",
-    "title": "BNSP Data Analyst Certification: AI Impact",
+    "title": "Generative AI, Study Habits and Student Performance",
     "category": "BI & Analytics",
     "period": "2026",
-    "summary": "Data-analysis work for a professional competency assessment.",
-    "summaryId": "Analisis data untuk asesmen kompetensi profesional.",
-    "problem": "Universities and education consulting firms need evidence-based data to formulate AI governance policies. Unvalidated assumptions about GenAI's academic impact , either overly optimistic or pessimistic , can lead to ineffective or counterproductive campus policies affecting millions of students.",
-    "methodology": "1. Business Requirements: Defined 6 analytical questions for the education consulting firm's AI governance mandate.\r\n2. ETL & Data Validation: Systematic cleaning pipeline , corrupt row removal, missing value treatment, outlier detection, type standardization , documented in data_cleaning_log.txt.\r\n3. EDA (11 visualizations): GPA distributions by AI intensity, burnout heatmaps, policy-anxiety cross-tabs, correlation heatmaps.\r\n4. Multiple Linear Regression: Identified strongest GPA predictors; reported standardized coefficients and interpretation.\r\n5. BI Dashboard (Streamlit): 5 interactive pages , Overview, Segmentation, Policy Analysis, Subscription Equity, Regression findings , with KPI cards and drill-down filters.",
-    "results": "Explore the assessment context and available visual artifacts. Avoid interpreting observational comparisons as causal effects.",
+    "summary": "The analysis compared starting grades, AI use and independent study time across 50,000 student records.",
+    "summaryId": "Analisis ini membandingkan IPK awal, intensitas penggunaan AI, dan waktu belajar mandiri dari 50.000 catatan mahasiswa.",
+    "problem": "Students started with different grades and spent different amounts of time studying independently. Both factors complicate comparisons across levels of AI use.",
+    "methodology": "Students were grouped by weekly AI use and compared on changes in GPA and knowledge retention.\n\nThe assessment covered 50,000 student records. The dashboard distinguishes starting GPA from final GPA and lets readers examine AI use alongside independent study hours, knowledge retention and reported burnout risk.",
+    "results": "Starting GPA was the strongest predictor of final GPA. Students with moderate AI use showed the largest average GPA gains in the assessment.",
     "tags": [
+      "Exploratory analysis",
       "Python",
       "Streamlit",
-      "EDA",
-      "Regression",
-      "BI Dashboard",
-      "Certification",
-      "BNSP"
+      "Regression"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "BNSP competency assessment",
+        "id": "Asesmen kompetensi BNSP"
       },
       "summary": {
-        "en": "Data-analysis work for a professional competency assessment.",
-        "id": "Analisis data untuk asesmen kompetensi profesional."
+        "en": "The analysis compared starting grades, AI use and independent study time across 50,000 student records.",
+        "id": "Analisis ini membandingkan IPK awal, intensitas penggunaan AI, dan waktu belajar mandiri dari 50.000 catatan mahasiswa."
+      },
+      "problem": {
+        "en": "Students started with different grades and spent different amounts of time studying independently. Both factors complicate comparisons across levels of AI use.",
+        "id": "IPK awal dan waktu belajar mandiri tiap mahasiswa berbeda. Keduanya perlu diperhatikan saat membandingkan prestasi berdasarkan intensitas penggunaan AI."
+      },
+      "methodology": {
+        "en": "Students were grouped by weekly AI use and compared on changes in GPA and knowledge retention.\n\nThe assessment covered 50,000 student records. The dashboard distinguishes starting GPA from final GPA and lets readers examine AI use alongside independent study hours, knowledge retention and reported burnout risk.",
+        "id": "Mahasiswa dikelompokkan menurut durasi penggunaan AI per minggu untuk membandingkan perubahan IPK dan retensi pengetahuan.\n\nAsesmen ini mencakup 50.000 catatan mahasiswa. Dashboard membedakan IPK awal dan akhir serta menyandingkan penggunaan AI dengan jam belajar mandiri, retensi pengetahuan, dan risiko kelelahan akademik."
       },
       "results": {
-        "en": "Explore the assessment context and available visual artifacts. Avoid interpreting observational comparisons as causal effects."
+        "en": "Starting GPA was the strongest predictor of final GPA. Students with moderate AI use showed the largest average GPA gains in the assessment.",
+        "id": "IPK awal merupakan prediktor terkuat untuk IPK akhir. Kelompok dengan penggunaan AI tingkat sedang mencatat rata-rata kenaikan IPK terbesar dalam asesmen ini."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The data show associations. They cannot establish how an individual student's grades would change if they used AI more or less often.",
+        "id": "Hubungan dalam data ini belum menjelaskan bagaimana perubahan frekuensi penggunaan AI akan memengaruhi nilai seorang mahasiswa."
       },
+      "interpretation": {
+        "en": "The assessment defined moderate use as 5 to 15 hours a week. Comparing final grades alone can obscure differences that existed before the observation period. Reading GPA changes alongside starting levels helps account for this difference.",
+        "id": "Asesmen ini mendefinisikan penggunaan sedang sebagai 5 hingga 15 jam per minggu. Perbandingan IPK akhir saja dapat menyamarkan perbedaan yang sudah ada sejak awal. Karena itu, perubahan IPK perlu dibaca bersama IPK awal tiap kelompok."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Reported reliance on AI by burnout risk",
+          "id": "Ketergantungan pada AI menurut risiko kelelahan akademik"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Burnout risk by campus AI policy",
+          "id": "Risiko kelelahan akademik menurut kebijakan AI di kampus"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Correlation matrix for the student dataset",
+          "id": "Matriks korelasi data mahasiswa"
+        },
+        {
+          "file": "figure-4.webp",
+          "en": "AI usage hours, final GPA and knowledge retention",
+          "id": "Durasi penggunaan AI, IPK akhir, dan retensi pengetahuan"
+        }
+      ],
+      "image": "/images/project-covers/bnsp-da.webp",
       "competencyIds": [
         "bi",
         "statistics"
@@ -481,47 +702,74 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "image": "/images/project-covers/bnsp-da.webp",
     "gallery": [
-      "/images/projects/bnsp-da/gallery-1.jpg",
-      "/images/projects/bnsp-da/gallery-2.jpg",
-      "/images/projects/bnsp-da/gallery-3.jpg"
+      "/images/projects/bnsp-da/figure-1.webp",
+      "/images/projects/bnsp-da/figure-2.webp",
+      "/images/projects/bnsp-da/figure-3.webp",
+      "/images/projects/bnsp-da/figure-4.webp"
     ],
-    "dataScope": "Data Source: ai_student_impact_dataset.csv , 50,000 student records from diverse universities.\rCleaned Dataset: ai_student_clean.csv , post-ETL with validated types, resolved anomalies, and imputed missing values.\rKey Variables: Post-semester GPA (target), Weekly GenAI hours (0–40h), AI dependency score, traditional study hours, institutional policy, burnout risk (Low/Medium/High), exam anxiety, skill retention score."
+    "dataScope": "Student records on AI use, study habits, and academic performance."
   },
   {
     "id": "superconductor",
     "title": "Elastic Net Regularization & Optimization",
     "category": "Predictive ML",
     "period": "2025",
-    "summary": "Comparing regularization and optimization for regression.",
-    "summaryId": "Membandingkan regularisasi dan optimasi untuk regresi.",
-    "problem": "Loss Given Default (LGD) , the fraction of an exposure lost when a borrower defaults , is a key capital input under Basel III. Multicollinearity among credit covariates makes standard OLS unreliable; regularized regression addresses this while enabling feature selection (Lasso) or coefficient shrinkage (Ridge) or both (ElasticNet).",
-    "methodology": "1. Baseline OLS: Reference model without regularization.\r\n2. Lasso (L1): Feature selection via coefficient shrinkage to zero.\r\n3. Ridge (L2): All-coefficient shrinkage; preferred when all features contribute.\r\n4. ElasticNet (L1+L2): Combined penalty; handles correlated predictors better than Lasso alone.\r\n5. Hyperparameter Tuning: Grid search over α and λ with 5-fold cross-validation.\r\n6. Model Selection: Compared on RMSE, AIC, and BIC.",
-    "results": "The source folder includes LGD and material-property notebooks. Compare regularization and optimization choices in the individual analyses.",
+    "summary": "Two algorithms used the same 81 material properties to predict the temperature at which a material becomes superconducting.",
+    "summaryId": "Dua algoritma menggunakan 81 sifat material yang sama untuk memprediksi suhu saat bahan mulai bersifat superkonduktif.",
+    "problem": "How does the choice of optimizer affect predictions of critical temperature from material properties?",
+    "methodology": "The study compared stochastic gradient descent (SGD) with proximal gradient descent (PGD) for Elastic Net regression.\n\nThe dataset contains 21,197 observations and 81 material properties. Both optimizers fitted the same penalized regression model. Five-fold cross-validation guided the choice of penalty strength, mix of penalties and learning rate before testing on held-out materials.",
+    "results": "After tuning, SGD predicted critical temperature with a test RMSE of 17.72 and R² of 0.733. PGD recorded 18.54 and 0.708 respectively.",
     "tags": [
+      "Elastic Net",
+      "Optimization",
       "Python",
-      "Scikit-learn",
-      "ElasticNet",
-      "Lasso",
-      "Ridge",
-      "Credit Risk",
-      "Regularization"
+      "Regularization",
+      "Regression"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Optimization study",
+        "id": "Studi optimasi"
       },
       "summary": {
-        "en": "Comparing regularization and optimization for regression.",
-        "id": "Membandingkan regularisasi dan optimasi untuk regresi."
+        "en": "Two algorithms used the same 81 material properties to predict the temperature at which a material becomes superconducting.",
+        "id": "Dua algoritma menggunakan 81 sifat material yang sama untuk memprediksi suhu saat bahan mulai bersifat superkonduktif."
+      },
+      "problem": {
+        "en": "How does the choice of optimizer affect predictions of critical temperature from material properties?",
+        "id": "Bagaimana pilihan algoritma optimasi memengaruhi prediksi suhu kritis berdasarkan sifat material?"
+      },
+      "methodology": {
+        "en": "The study compared stochastic gradient descent (SGD) with proximal gradient descent (PGD) for Elastic Net regression.\n\nThe dataset contains 21,197 observations and 81 material properties. Both optimizers fitted the same penalized regression model. Five-fold cross-validation guided the choice of penalty strength, mix of penalties and learning rate before testing on held-out materials.",
+        "id": "Studi ini membandingkan stochastic gradient descent (SGD) dan proximal gradient descent (PGD) untuk regresi Elastic Net.\n\nData mencakup 21.197 pengamatan dan 81 sifat material. Kedua algoritma mengestimasi model regresi berpenalti yang sama. Validasi silang lima lipatan digunakan untuk memilih kekuatan dan kombinasi penalti serta laju pembelajaran sebelum evaluasi pada data uji."
       },
       "results": {
-        "en": "The source folder includes LGD and material-property notebooks. Compare regularization and optimization choices in the individual analyses."
+        "en": "After tuning, SGD predicted critical temperature with a test RMSE of 17.72 and R² of 0.733. PGD recorded 18.54 and 0.708 respectively.",
+        "id": "Setelah penyetelan, SGD memprediksi suhu kritis dengan RMSE uji 17,72 dan R² 0,733. Untuk PGD, kedua nilai tersebut masing-masing 18,54 dan 0,708."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The comparison applies to the reported training settings. Learning rates and stopping criteria can change how each optimizer converges.",
+        "id": "Hasil ini berlaku untuk pengaturan pelatihan dalam studi. Laju pembelajaran dan kriteria penghentian dapat memengaruhi konvergensi tiap algoritma."
       },
+      "interpretation": {
+        "en": "Both searches selected a penalty strength of 0.001 and an L1 ratio of 0.8. SGD had lower error in cross-validation and on the test set. The two tables separate the scores used to select settings from those used to assess the final models.",
+        "id": "Kedua algoritma menghasilkan pilihan kekuatan penalti 0,001 dan rasio L1 sebesar 0,8. SGD mencatat galat lebih rendah saat validasi silang maupun pengujian. Tabel pertama memuat skor pemilihan parameter, sedangkan tabel kedua menunjukkan kinerja akhir."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Cross-validation results by optimizer",
+          "id": "Hasil validasi silang tiap algoritma optimasi"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Performance on the test set",
+          "id": "Kinerja model pada data uji"
+        }
+      ],
+      "image": "/images/project-covers/superconductor.webp",
       "competencyIds": [
         "ml",
         "statistics"
@@ -537,23 +785,23 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "notebookUrl": "/artifacts/superconductor/LGD_ElasticNet.ipynb"
     },
+    "image": "/images/project-covers/superconductor.webp",
     "gallery": [
-      "/images/projects/superconductor/gallery-1.jpg",
-      "/images/projects/superconductor/gallery-2.jpg",
-      "/images/projects/superconductor/gallery-3.jpg"
+      "/images/projects/superconductor/figure-1.webp",
+      "/images/projects/superconductor/figure-2.webp"
     ],
-    "dataScope": "Data Source: Academic credit risk dataset (processed).\rTarget: LGD (continuous, bounded 0–1).\rFeatures: 23 credit covariates (amounts, durations, borrower demographics).\rChallenge: Multicollinearity among credit covariates; sparse high-value features."
+    "dataScope": "Material properties and critical temperatures from the UCI Superconductivity dataset."
   },
   {
     "id": "gammafest",
     "title": "Football Outcome & Score Prediction",
     "category": "Predictive ML",
-    "period": "Apr – Jun 2026",
-    "summary": "Reconstructing team history for football prediction.",
-    "summaryId": "Merekonstruksi riwayat tim untuk prediksi sepak bola.",
-    "problem": "Historical performance features were missing from the competition test data.",
-    "methodology": "The team reconstructed historical features and compared predictions using the competition-specific AW-MAE loss.",
-    "results": "Third place at Gammafest 2026. My work focused on data readiness, feature engineering and team coordination.",
+    "period": "Apr - Jun 2026",
+    "summary": "Rebuilding match histories to predict football scores",
+    "summaryId": "Menyusun kembali riwayat pertandingan untuk memprediksi skor sepak bola",
+    "problem": "The competition test data lacked information about each team's past performance.",
+    "methodology": "We reconstructed each team's Elo rating in match order and used the competition's AW-MAE metric to compare predictions.",
+    "results": "Our team placed third at Gammafest 2026 and received the Most Applicable award.",
     "tags": [
       "Python",
       "LightGBM",
@@ -568,36 +816,36 @@ export const PROJECTS_DATA: Project[] = [
         "id": "Ketua tim kompetisi"
       },
       "summary": {
-        "en": "Reconstructing team history for football prediction.",
-        "id": "Merekonstruksi riwayat tim untuk prediksi sepak bola."
+        "en": "Rebuilding match histories to predict football scores",
+        "id": "Menyusun kembali riwayat pertandingan untuk memprediksi skor sepak bola"
       },
       "contribution": {
-        "en": "I led the team, cleaned the data, and contributed to feature engineering.",
-        "id": "Saya memimpin tim, membersihkan data, dan berkontribusi pada rekayasa fitur."
+        "en": "I led the team, cleaned match records, and helped build features from past results.",
+        "id": "Saya memimpin tim, membersihkan data pertandingan, dan membantu menyusun fitur dari hasil pertandingan sebelumnya."
       },
       "teamContribution": {
-        "en": "Teammates led model selection, optimization and tuning. The team approach combined chronological Elo features with Poisson and LightGBM models.",
-        "id": "Rekan tim menangani pemilihan model, optimasi, dan tuning. Pendekatan tim menggabungkan fitur Elo kronologis dengan model Poisson dan LightGBM."
+        "en": "My teammates selected and tuned the Poisson and LightGBM models.",
+        "id": "Rekan tim saya memilih dan menyetel model Poisson dan LightGBM."
       },
       "problem": {
-        "en": "Historical performance features were missing from the competition test data.",
-        "id": "Fitur performa historis tidak tersedia pada data uji kompetisi."
+        "en": "The competition test data lacked information about each team's past performance.",
+        "id": "Data uji kompetisi tidak memuat riwayat performa tiap tim."
       },
       "methodology": {
-        "en": "The team reconstructed historical features and compared predictions using the competition-specific AW-MAE loss.",
-        "id": "Tim merekonstruksi fitur historis dan membandingkan prediksi menggunakan loss AW-MAE khusus kompetisi."
+        "en": "We reconstructed each team's Elo rating in match order and used the competition's AW-MAE metric to compare predictions.",
+        "id": "Kami menghitung kembali rating Elo tiap tim sesuai urutan pertandingan dan membandingkan prediksi dengan metrik AW-MAE yang digunakan dalam kompetisi."
       },
       "results": {
-        "en": "Third place at Gammafest 2026. My work focused on data readiness, feature engineering and team coordination.",
-        "id": "Juara tiga Gammafest 2026. Kontribusi saya berfokus pada kesiapan data, rekayasa fitur, dan koordinasi tim."
+        "en": "Our team placed third at Gammafest 2026 and received the Most Applicable award.",
+        "id": "Tim kami meraih juara 3 dan penghargaan Most Applicable di Gammafest 2026."
       },
       "limitations": {
-        "en": "Internal validation and leaderboard scores describe different evaluations. The improvement figure is withheld while the matching run is reconciled.",
-        "id": "Validasi internal dan skor leaderboard berasal dari evaluasi berbeda. Angka peningkatan belum ditampilkan sampai sumber eksperimennya dipastikan."
+        "en": "Internal validation and leaderboard scores came from different evaluations, so we cannot compare them directly.",
+        "id": "Skor validasi internal dan leaderboard berasal dari evaluasi yang berbeda sehingga tidak dapat dibandingkan secara langsung."
       },
       "caption": {
-        "en": "Gammafest competition and team documentation.",
-        "id": "Dokumentasi tim dan kompetisi Gammafest."
+        "en": "Our team at Gammafest 2026",
+        "id": "Tim kami di Gammafest 2026"
       },
       "image": "/images/projects/spotlight-gammafest.jpg",
       "competencyIds": [
@@ -640,43 +888,74 @@ export const PROJECTS_DATA: Project[] = [
       "/images/projects/gammafest/gallery-3.jpg",
       "/images/projects/gammafest/gallery-4.jpg"
     ],
-    "award": "3RD WINNER  GAMMAFEST 2026",
+    "award": "3rd Place at Gammafest 2026",
     "githubUrl": "https://github.com/aldennabil/football-outcome-prediction-gammafest",
-    "dataScope": "Data Source: Official GammaFest 2026 Competition Dataset (121,000+ historical international matches from 1872 to 2026).\rTarget Variables: Match outcome (Home / Draw / Away) and Poisson expected goals.\rFeature Space: Match metadata, chronological team performance, Elo ratings, and rolling win-rate/goal difference windows (5, 10, 20 matches).\rValidation Strategy: Strict time-series split by season to prevent look-ahead bias."
+    "dataScope": "International football match records from the Gammafest 2026 competition."
   },
   {
     "id": "hiv-survival",
-    "title": "HIV Clinical Trial Survival Analysis (ACTG175)",
+    "title": "Time to Clinical Events Across Four ACTG175 Treatment Groups",
     "category": "Biostatistics",
     "period": "2025",
-    "summary": "Comparing survival-model assumptions in a clinical trial dataset.",
-    "summaryId": "Membandingkan asumsi model survival pada dataset uji klinis.",
-    "problem": "ACTG175 (NCT00000625) was a landmark 1996 trial that compared four HIV treatment regimens. The scientific question: do survival curves differ significantly across treatment arms, and which covariates (CD4 count, age, prior ART exposure) drive time-to-event outcomes? This analysis replicates and extends the original results using the publicly available dataset.",
-    "methodology": "1. Kaplan-Meier Curves: Estimated survival probability per treatment arm; visualized with confidence bands.\r\n2. Log-rank Test: Formal test of survival curve equality across all four arms.\r\n3. Cox PH Model: Adjusted hazard ratios per covariate, controlling for confounding.\r\n4. PH Assumption Validation: Schoenfeld residuals test and time-scaled residual plots.",
-    "results": "Survival analysis connects censoring, model diagnostics and interpretable estimates. Findings apply to the analyzed cohort.",
+    "summary": "In the ACTG175 trial, the relative risk of a clinical event changed over time. This affected how the four groups could be compared.",
+    "summaryId": "Dalam uji klinis ACTG175, perbandingan hazard antarkelompok berubah seiring waktu. Pola ini memengaruhi cara membandingkan keempat kelompok terapi.",
+    "problem": "The analysis needed to account for incomplete follow-up and check whether relative hazards remained constant over time.",
+    "methodology": "Kaplan-Meier curves show how the proportion of participants who remained event-free changed over time. Schoenfeld residuals suggested that a single constant hazard ratio would miss differences across follow-up.\n\nAfter checking the Cox model assumptions, the study used a lognormal accelerated failure time model and compared restricted mean survival times.",
+    "results": "Estimated event-free survival declined fastest in the group receiving zidovudine (ZDV) alone. The four treatment curves separated over time.",
     "tags": [
+      "Survival analysis",
+      "AFT",
       "Python",
-      "Lifelines",
       "Kaplan-Meier",
-      "Cox PH",
-      "Clinical Trial",
-      "Survival Analysis"
+      "Cox regression"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Clinical trial analysis",
+        "id": "Analisis data uji klinis"
       },
       "summary": {
-        "en": "Comparing survival-model assumptions in a clinical trial dataset.",
-        "id": "Membandingkan asumsi model survival pada dataset uji klinis."
+        "en": "In the ACTG175 trial, the relative risk of a clinical event changed over time. This affected how the four groups could be compared.",
+        "id": "Dalam uji klinis ACTG175, perbandingan hazard antarkelompok berubah seiring waktu. Pola ini memengaruhi cara membandingkan keempat kelompok terapi."
+      },
+      "problem": {
+        "en": "The analysis needed to account for incomplete follow-up and check whether relative hazards remained constant over time.",
+        "id": "Analisis perlu memperhitungkan pengamatan tersensor dan memeriksa apakah rasio hazard tetap konstan sepanjang waktu."
+      },
+      "methodology": {
+        "en": "Kaplan-Meier curves show how the proportion of participants who remained event-free changed over time. Schoenfeld residuals suggested that a single constant hazard ratio would miss differences across follow-up.\n\nAfter checking the Cox model assumptions, the study used a lognormal accelerated failure time model and compared restricted mean survival times.",
+        "id": "Kurva Kaplan-Meier menunjukkan perubahan proporsi peserta yang belum mengalami kejadian klinis. Residual Schoenfeld mengindikasikan bahwa satu rasio hazard yang konstan tidak cukup untuk menggambarkan perbedaan sepanjang pengamatan.\n\nSetelah memeriksa asumsi model Cox, studi ini menggunakan model accelerated failure time lognormal dan membandingkan rata-rata waktu survival hingga batas waktu tertentu."
       },
       "results": {
-        "en": "Survival analysis connects censoring, model diagnostics and interpretable estimates. Findings apply to the analyzed cohort."
+        "en": "Estimated event-free survival declined fastest in the group receiving zidovudine (ZDV) alone. The four treatment curves separated over time.",
+        "id": "Estimasi peluang bertahan tanpa kejadian klinis menurun paling cepat pada kelompok zidovudine (ZDV) tunggal. Jarak antarkurva keempat kelompok berubah sepanjang pengamatan."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The estimates apply to the trial participants and the follow-up period used in the analysis.",
+        "id": "Estimasi ini terbatas pada peserta uji klinis dan periode pengamatan yang dianalisis."
       },
+      "interpretation": {
+        "en": "An accelerated failure time model expresses differences in terms of time until an event. Restricted mean survival time provides another comparison by measuring the area beneath each survival curve up to a common cutoff. Both approaches help describe a difference that changes over time.",
+        "id": "Model accelerated failure time membandingkan waktu hingga kejadian. Rata-rata waktu survival terbatas dihitung dari luas di bawah tiap kurva hingga batas waktu yang sama. Keduanya membantu menjelaskan perbedaan antarkelompok yang berubah selama pengamatan."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Survival curves for the four trial groups",
+          "id": "Kurva survival empat kelompok terapi"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Schoenfeld residuals by treatment",
+          "id": "Residual Schoenfeld menurut kelompok terapi"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Quantile plots for the survival model",
+          "id": "Plot kuantil model survival"
+        }
+      ],
+      "image": "/images/project-covers/hiv-survival.webp",
       "competencyIds": [
         "statistics"
       ],
@@ -691,70 +970,87 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "notebookUrl": "/artifacts/hiv-survival/Code%20Final.ipynb"
     },
+    "image": "/images/project-covers/hiv-survival.webp",
     "gallery": [
-      "/images/projects/hiv-survival/gallery-1.jpg",
-      "/images/projects/hiv-survival/gallery-2.jpg",
-      "/images/projects/hiv-survival/gallery-3.jpg",
-      "/images/projects/hiv-survival/gallery-4.jpg"
+      "/images/projects/hiv-survival/figure-1.webp",
+      "/images/projects/hiv-survival/figure-2.webp",
+      "/images/projects/hiv-survival/figure-3.webp"
     ],
-    "dataScope": "Data Source: ACTG175 dataset (NCT00000625) , public domain clinical trial data.\rScale: 2,139 participants.\rTarget: Time to AIDS-defining event or death (days), censored at study end.\rKey Covariates: Treatment arm, baseline CD4 count, age, prior antiretroviral use."
+    "dataScope": "Clinical events and follow-up times across four treatment groups in ACTG175."
   },
   {
     "id": "deka",
-    "title": "Centralized Normative Database & Benchmarking Platform",
+    "title": "DEKA: Historical Benchmarks for Consumer Surveys",
     "category": "BI & Analytics",
-    "period": "June 2026",
-    "summary": "From scattered surveys to one benchmarking workflow.",
-    "summaryId": "Dari survei terpisah menjadi satu alur benchmarking.",
-    "problem": "Separate survey workbooks made cross-project comparison difficult.",
-    "methodology": "The team consolidated survey records into a SQLite-backed application with a Streamlit interface and normative comparisons.",
-    "results": "A single interface for finding historical norms and comparing survey results.",
+    "period": "Jun 2026",
+    "summary": "Researchers can look up product benchmarks from 17 previous surveys without opening each spreadsheet separately.",
+    "summaryId": "Peneliti dapat mencari acuan produk dari 17 survei terdahulu tanpa membuka setiap berkas secara terpisah.",
+    "problem": "Each survey had its own spreadsheet. To compare results, researchers had to look up past surveys one file at a time.",
+    "methodology": "An ETL pipeline aligned records from separate workbooks before loading them into SQLite. The Streamlit interface lets researchers look up previous surveys and select a comparison relevant to the product being evaluated.",
+    "results": "The team brought 17 historical surveys into one searchable dashboard. Researchers can retrieve benchmark values and compare them with a new survey score.",
     "tags": [
-      "Python",
+      "SQLite",
+      "ETL",
       "Streamlit",
-      "SQL ETL",
-      "Statistical Norms",
-      "SQLite"
+      "Python",
+      "Survey benchmarks"
     ],
     "portfolio": {
       "spotlightOrder": 2,
       "status": {
-        "en": "Collaborative analytics project",
-        "id": "Proyek analitik kolaboratif"
+        "en": "Team project",
+        "id": "Proyek tim"
       },
       "summary": {
-        "en": "From scattered surveys to one benchmarking workflow.",
-        "id": "Dari survei terpisah menjadi satu alur benchmarking."
+        "en": "Researchers can look up product benchmarks from 17 previous surveys without opening each spreadsheet separately.",
+        "id": "Peneliti dapat mencari acuan produk dari 17 survei terdahulu tanpa membuka setiap berkas secara terpisah."
       },
       "contribution": {
-        "en": "I led stakeholder discussions and work allocation, and implemented the dashboard and ETL workflow.",
-        "id": "Saya memimpin diskusi pemangku kepentingan dan pembagian tugas, serta mengimplementasikan dashboard dan alur ETL."
+        "en": "I discussed requirements with stakeholders, assigned tasks, and built the ETL pipeline and dashboard.",
+        "id": "Saya membahas kebutuhan pengguna, membagi tugas tim, serta mengembangkan pipeline ETL dan dashboard."
       },
       "teamContribution": {
-        "en": "A teammate handled exploration, analytical visualizations, data cleaning and database insertion.",
-        "id": "Rekan tim menangani eksplorasi, visualisasi analitis, pembersihan data, dan pemasukan ke database."
+        "en": "My teammate explored and cleaned the survey data, created visualizations, and loaded the records into SQLite.",
+        "id": "Rekan tim saya mengeksplorasi dan membersihkan data survei, membuat visualisasi, lalu memasukkan data ke SQLite."
       },
       "problem": {
-        "en": "Separate survey workbooks made cross-project comparison difficult.",
-        "id": "Workbook survei yang terpisah menyulitkan perbandingan antarproyek."
+        "en": "Each survey had its own spreadsheet. To compare results, researchers had to look up past surveys one file at a time.",
+        "id": "Setiap survei tersimpan dalam berkas terpisah. Untuk membandingkan hasilnya, peneliti harus membuka satu per satu berkas survei terdahulu."
       },
       "methodology": {
-        "en": "The team consolidated survey records into a SQLite-backed application with a Streamlit interface and normative comparisons.",
-        "id": "Tim menyatukan data survei dalam aplikasi berbasis SQLite, antarmuka Streamlit, dan perbandingan normatif."
+        "en": "An ETL pipeline aligned records from separate workbooks before loading them into SQLite. The Streamlit interface lets researchers look up previous surveys and select a comparison relevant to the product being evaluated.",
+        "id": "Pipeline ETL menyelaraskan catatan dari sejumlah berkas sebelum memuatnya ke SQLite. Antarmuka Streamlit membantu peneliti mencari survei terdahulu dan memilih pembanding yang relevan dengan produk yang dinilai."
       },
       "results": {
-        "en": "A single interface for finding historical norms and comparing survey results.",
-        "id": "Satu antarmuka untuk mencari norma historis dan membandingkan hasil survei."
+        "en": "The team brought 17 historical surveys into one searchable dashboard. Researchers can retrieve benchmark values and compare them with a new survey score.",
+        "id": "Tim menyatukan 17 survei terdahulu dalam satu dashboard. Peneliti dapat mencari nilai acuan lalu membandingkannya dengan skor survei baru."
       },
       "limitations": {
-        "en": "The manual workflow was estimated at approximately four hours; no measured before/after timing is available. Cross-scale comparisons depend on comparable survey constructs.",
-        "id": "Alur manual diperkirakan sekitar empat jam; belum ada pengukuran waktu sebelum dan sesudah. Perbandingan lintas skala bergantung pada kesetaraan konstruk survei."
+        "en": "The manual process took an estimated four hours. We did not measure time savings. Comparing scores across scales is meaningful only when the questions measure the same concept.",
+        "id": "Proses manual diperkirakan memerlukan empat jam. Kami belum mengukur penghematan waktunya. Skor dari skala berbeda hanya dapat dibandingkan jika pertanyaannya mengukur konsep yang sama."
       },
-      "caption": {
-        "en": "Project presentation: the benchmarking workflow and expected benefits.",
-        "id": "Presentasi proyek: alur benchmarking dan manfaat yang diharapkan."
+      "interpretation": {
+        "en": "An average score alone gives little context. The comparison shows how a product ranks against earlier results, provided that the question, scale and reference group are suitable. The dashboard makes those past results easier to retrieve, but the researcher still chooses the appropriate benchmark.",
+        "id": "Skor rata-rata perlu dibaca dalam konteks hasil produk sebelumnya. Peneliti perlu memastikan pertanyaan, skala, dan kelompok pembanding sesuai. Dashboard memudahkan pencarian data terdahulu, sementara peneliti tetap menentukan acuan yang tepat."
       },
-      "image": "/images/projects/spotlight-deka.jpg",
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "DEKA dashboard and survey database",
+          "id": "Dashboard DEKA dan ringkasan basis data survei"
+        },
+        {
+          "file": "gallery-1.jpg",
+          "en": "Survey data cleaning pipeline",
+          "id": "Alur pembersihan data survei"
+        },
+        {
+          "file": "gallery-2.jpg",
+          "en": "Benchmark calculation workflow",
+          "id": "Alur perhitungan nilai acuan"
+        }
+      ],
+      "image": "/images/project-covers/deka.webp",
       "competencyIds": [
         "etl",
         "bi"
@@ -764,48 +1060,80 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
-    "image": "/images/projects/spotlight-deka.jpg",
+    "image": "/images/project-covers/deka.webp",
     "gallery": [
+      "/images/projects/deka/figure-1.webp",
       "/images/projects/deka/gallery-1.jpg",
-      "/images/projects/deka/gallery-2.jpg",
-      "/images/projects/deka/gallery-3.jpg"
+      "/images/projects/deka/gallery-2.jpg"
     ],
     "githubUrl": "https://github.com/aldennabil/market-research-analytics-platform",
     "demoUrl": "https://survey-norm.streamlit.app/",
-    "dataScope": "Data Source: 17 historical sensory & concept survey projects (8,800+ raw respondent records across FMCG categories).\rScale Types: 3-point, 5-point JAR (Just-About-Right), 7-point, and 9-point Hedonic sensory scales.\rStructure: Automated schema mapping linking demographics, monadic product codes, attribute ratings, and purchase intent."
+    "dataScope": "Historical sensory and concept surveys stored in separate spreadsheets."
   },
   {
     "id": "consulting-anova",
-    "title": "Statistical Consulting: RCBD ANOVA Research",
+    "title": "Comparing Protein Levels Across Four Sausage Formulations",
     "category": "Statistical Research",
-    "period": "Jan – Mar 2026",
-    "summary": "Experimental-design diagnostics and ANOVA for research.",
-    "summaryId": "Diagnostik rancangan percobaan dan ANOVA untuk penelitian.",
-    "problem": "A postgraduate researcher in the Faculty of Animal Science (Fapet IPB) required rigorous statistical modeling for microbial proximate composition lab assay data collected over 3 months. The dataset involved multiple treatment factors under a blocked experimental design, demanding assumption validation and appropriate post-hoc testing to avoid Type I error inflation.",
-    "methodology": "1. Assumption Verification: Shapiro-Wilk test (normality of residuals), Bartlett's test (homogeneity of variance), Tukey's non-additivity test (block × treatment non-interaction).\r\n2. Two-Factor RCBD ANOVA: Main effects, interaction terms, and block effects partitioned in the ANOVA table.\r\n3. Post-hoc Testing: Tukey HSD (Honest Significant Difference) for all pairwise treatment comparisons with family-wise error rate control.\r\n4. ADEPT Framework Reporting: Structured deliverable following standardized statistical consulting communication.",
-    "results": "Inspect experimental assumptions, ANOVA and post-hoc comparisons in the research report.",
+    "period": "Jan - Mar 2026",
+    "summary": "A laboratory experiment tested whether differences in protein content persisted after accounting for experimental blocks.",
+    "summaryId": "Percobaan laboratorium menguji apakah kadar protein antarformulasi tetap berbeda setelah memperhitungkan variasi antarkelompok percobaan.",
+    "problem": "A researcher needed to determine which formulations differed in composition while accounting for variation between experimental blocks.",
+    "methodology": "The randomized complete block design separated variation between blocks from variation between formulations. Residual plots helped assess model assumptions. Tukey intervals then showed which pairs differed after accounting for multiple comparisons.",
+    "results": "Formulations P2 and P4 had significantly higher mean protein levels than P1 and P3. The Tukey comparisons did not distinguish P2 from P4.",
     "tags": [
-      "R",
-      "RCBD ANOVA",
+      "ANOVA",
       "Tukey HSD",
-      "Statistical Consulting",
-      "ADEPT Framework"
+      "R",
+      "Experimental design",
+      "Statistical consulting"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Statistical consulting",
+        "id": "Konsultasi statistika"
       },
       "summary": {
-        "en": "Experimental-design diagnostics and ANOVA for research.",
-        "id": "Diagnostik rancangan percobaan dan ANOVA untuk penelitian."
+        "en": "A laboratory experiment tested whether differences in protein content persisted after accounting for experimental blocks.",
+        "id": "Percobaan laboratorium menguji apakah kadar protein antarformulasi tetap berbeda setelah memperhitungkan variasi antarkelompok percobaan."
+      },
+      "problem": {
+        "en": "A researcher needed to determine which formulations differed in composition while accounting for variation between experimental blocks.",
+        "id": "Peneliti perlu mengidentifikasi perbedaan komposisi antarformulasi dengan memperhitungkan keragaman antarkelompok percobaan."
+      },
+      "methodology": {
+        "en": "The randomized complete block design separated variation between blocks from variation between formulations. Residual plots helped assess model assumptions. Tukey intervals then showed which pairs differed after accounting for multiple comparisons.",
+        "id": "Rancangan acak kelompok lengkap memisahkan keragaman antarkelompok percobaan dari keragaman antarformulasi. Grafik residual membantu memeriksa asumsi model. Selang Tukey menunjukkan pasangan yang berbeda setelah memperhitungkan banyaknya perbandingan."
       },
       "results": {
-        "en": "Inspect experimental assumptions, ANOVA and post-hoc comparisons in the research report."
+        "en": "Formulations P2 and P4 had significantly higher mean protein levels than P1 and P3. The Tukey comparisons did not distinguish P2 from P4.",
+        "id": "Rata-rata kadar protein P2 dan P4 lebih tinggi secara signifikan daripada P1 dan P3. Uji Tukey tidak menemukan perbedaan signifikan antara P2 dan P4."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "These comparisons apply to the formulations and experimental conditions in the study.",
+        "id": "Hasil perbandingan hanya berlaku untuk formulasi dan kondisi percobaan yang diteliti."
       },
+      "interpretation": {
+        "en": "In the interval plot, a comparison that crosses zero is consistent with equal means. The evidence supports two groups of formulations. Protein alone does not settle which recipe is preferable on other measures, such as texture or storage stability.",
+        "id": "Pada grafik selang, pasangan dengan selang yang mencakup nol masih mungkin memiliki rata-rata yang sama. Hasil uji mendukung pengelompokan formulasi berdasarkan kadar protein. Pemilihan resep juga memerlukan penilaian aspek lain seperti tekstur atau stabilitas penyimpanan."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Tukey intervals for pairwise differences",
+          "id": "Selang Tukey untuk perbedaan rata-rata antarperlakuan"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Normal quantile plot for model residuals",
+          "id": "Plot kuantil normal residual model"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Residuals in observation order",
+          "id": "Residual menurut urutan pengamatan"
+        }
+      ],
+      "image": "/images/project-covers/consulting-anova.webp",
       "competencyIds": [
         "statistics"
       ],
@@ -835,30 +1163,30 @@ export const PROJECTS_DATA: Project[] = [
       "posterUrl": "/artifacts/consulting-anova/Poster.pdf",
       "datasetUrl": "/artifacts/consulting-anova/Simplo.xlsx"
     },
-    "image": "/artifacts/consulting-anova/plot_proksimat_simplo_1.png",
+    "image": "/images/project-covers/consulting-anova.webp",
     "gallery": [
-      "/images/projects/consulting-anova/gallery-1.jpg",
-      "/images/projects/consulting-anova/gallery-2.jpg",
-      "/images/projects/consulting-anova/gallery-3.jpg"
+      "/images/projects/consulting-anova/figure-1.webp",
+      "/images/projects/consulting-anova/figure-2.webp",
+      "/images/projects/consulting-anova/figure-3.webp"
     ],
-    "dataScope": "Data Source: Lab assay data from 3-month microbial proximate composition experiment (Fapet IPB).\rDesign: Two-Factor Randomized Complete Block Design (RCBD).\rDataset: Simplo.xlsx , replicate measurements across treatment combinations and blocks."
+    "dataScope": "Laboratory measurements of sausage composition under different experimental treatments."
   },
   {
     "id": "coffeeshop",
-    "title": "Bogor Coffee Wars: MDS & Sentiment NLP",
+    "title": "Bogor Coffee Shops: Workspaces, Ambience and Taste",
     "category": "Market Intelligence",
     "period": "2025",
-    "summary": "Mapping how Bogor coffee shops compete.",
-    "summaryId": "Memetakan persaingan kedai kopi Bogor.",
-    "problem": "Review text contains practical signals about work-friendly and lifestyle-oriented venues.",
-    "methodology": "Text processing, sentiment analysis and multidimensional scaling were used to compare venue profiles.",
-    "results": "A perceptual map makes differences between venue profiles easier to inspect and discuss.",
+    "summary": "Google Maps reviews reveal which cafés customers describe in similar terms, even when the venues are far apart.",
+    "summaryId": "Peta persepsi dari ulasan Google Maps menunjukkan kedai yang dinilai serupa oleh pelanggan meski letaknya berjauhan.",
+    "problem": "Reviews describe individual visits. I wanted to see which cafés customers described in similar terms.",
+    "methodology": "The notebook scores words associated with taste, ambience and facilities for working.\n\nThe analysis assigned each café an attribute profile based on review sentiment. It calculated Euclidean distances between standardized profiles, then projected those differences onto a two-dimensional map using MDS.",
+    "results": "Reviewers singled out Titik Kumpul for work facilities and Kopi Wangsa for taste. The map shows how their profiles compare with other cafés in Bogor.",
     "tags": [
-      "Python",
+      "Review analysis",
       "MDS",
-      "NLP",
-      "Google Maps Scraping",
-      "Market Intelligence"
+      "Python",
+      "Sentiment analysis",
+      "Google Maps"
     ],
     "portfolio": {
       "spotlightOrder": 4,
@@ -867,36 +1195,43 @@ export const PROJECTS_DATA: Project[] = [
         "id": "Proyek pribadi"
       },
       "summary": {
-        "en": "Mapping how Bogor coffee shops compete.",
-        "id": "Memetakan persaingan kedai kopi Bogor."
+        "en": "Google Maps reviews reveal which cafés customers describe in similar terms, even when the venues are far apart.",
+        "id": "Peta persepsi dari ulasan Google Maps menunjukkan kedai yang dinilai serupa oleh pelanggan meski letaknya berjauhan."
       },
       "contribution": {
-        "en": "I developed this personal analysis of customer reviews and coffee-shop positioning.",
-        "id": "Saya mengembangkan analisis pribadi tentang ulasan pelanggan dan posisi kedai kopi."
+        "en": "I analyzed customer reviews from Google Maps and mapped similarities between coffee shops in Bogor.",
+        "id": "Saya menganalisis ulasan pelanggan di Google Maps dan memetakan kemiripan antarkedai kopi di Bogor."
       },
       "problem": {
-        "en": "Review text contains practical signals about work-friendly and lifestyle-oriented venues.",
-        "id": "Teks ulasan memuat informasi praktis tentang kedai untuk bekerja dan bersosialisasi."
+        "en": "Reviews describe individual visits. I wanted to see which cafés customers described in similar terms.",
+        "id": "Setiap ulasan menceritakan pengalaman satu pengunjung. Saya ingin mengetahui kedai mana saja yang dinilai serupa oleh pelanggan."
       },
       "methodology": {
-        "en": "Text processing, sentiment analysis and multidimensional scaling were used to compare venue profiles.",
-        "id": "Pemrosesan teks, analisis sentimen, dan multidimensional scaling digunakan untuk membandingkan profil kedai."
+        "en": "The notebook scores words associated with taste, ambience and facilities for working.\n\nThe analysis assigned each café an attribute profile based on review sentiment. It calculated Euclidean distances between standardized profiles, then projected those differences onto a two-dimensional map using MDS.",
+        "id": "Notebook memberi skor pada kata yang berkaitan dengan rasa, suasana, dan fasilitas untuk bekerja.\n\nAnalisis ini menyusun profil atribut setiap kedai berdasarkan sentimen ulasan. Jarak Euclidean dihitung untuk setiap pasangan profil yang telah dibakukan, lalu dipetakan ke dua dimensi menggunakan MDS."
       },
       "results": {
-        "en": "A perceptual map makes differences between venue profiles easier to inspect and discuss.",
-        "id": "Peta persepsi memudahkan peninjauan dan pembahasan perbedaan profil kedai."
+        "en": "Reviewers singled out Titik Kumpul for work facilities and Kopi Wangsa for taste. The map shows how their profiles compare with other cafés in Bogor.",
+        "id": "Ulasan pelanggan menonjolkan fasilitas bekerja di Titik Kumpul dan cita rasa di Kopi Wangsa. Peta memperlihatkan posisi kedua kedai tersebut dibandingkan dengan kedai lain di Bogor."
       },
       "limitations": {
-        "en": "Online reviews are a self-selected sample. Map proximity summarizes the chosen attributes and is not proof of a commercial opportunity.",
-        "id": "Ulasan daring merupakan sampel yang terseleksi sendiri. Kedekatan pada peta merangkum atribut terpilih, bukan bukti peluang komersial."
+        "en": "Online reviewers may not represent all customers. Distances on the map reflect only the attributes I analyzed.",
+        "id": "Penulis ulasan daring belum tentu mewakili seluruh pelanggan. Jarak pada peta hanya mencerminkan atribut yang saya analisis."
       },
-      "caption": {
-        "en": "Coffee-shop perceptual map from the original analysis.",
-        "id": "Peta persepsi kedai kopi dari analisis asli."
+      "interpretation": {
+        "en": "Two nearby points represent cafés with similar review profiles, even if the venues are far apart in the city. The distance summarizes several attributes, so individual comments remain useful for identifying which facilities or menu items shaped a rating.",
+        "id": "Dua titik yang berdekatan mewakili kedai dengan profil ulasan serupa meski lokasi fisiknya berjauhan. Jarak pada peta merangkum beberapa atribut. Komentar pelanggan membantu menjelaskan fasilitas atau menu yang mendasari penilaian tersebut."
       },
-      "image": "/images/projects/spotlight-coffeeshop.jpg",
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Perceptual map of Bogor cafés",
+          "id": "Peta persepsi kedai kopi di Bogor"
+        }
+      ],
+      "image": "/images/project-covers/coffeeshop.webp",
       "competencyIds": [
-        "forecasting",
+        "statistics",
         "bi"
       ],
       "claims": []
@@ -927,48 +1262,76 @@ export const PROJECTS_DATA: Project[] = [
       "notebookUrl": "/artifacts/coffeeshop/Bogor%20Coffee%20Wars%20Mengungkap%20Peta%20Persaingan%20Segmen%20Work%20From%20Cafe%20vs%20Lifestyle%20Menggunakan%20Analisis%20Data%20Ulasan%20Google%20Maps.ipynb",
       "datasetUrl": "/artifacts/coffeeshop/MDS%20Final.xlsx"
     },
-    "image": "/images/projects/spotlight-coffeeshop.jpg",
+    "image": "/images/project-covers/coffeeshop.webp",
     "gallery": [
-      "/images/projects/coffeeshop/gallery-1.jpg",
-      "/images/projects/coffeeshop/gallery-2.jpg",
-      "/images/projects/coffeeshop/gallery-3.jpg"
+      "/images/projects/coffeeshop/figure-1.webp"
     ],
-    "dataScope": "Data Source: Unstructured customer text reviews and 1–5 star ratings scraped from Google Maps API/scrapers for popular coffee shops across Bogor Kota.\rAttributes Analyzed: Wi-Fi speed & stability, socket/electrical outlet availability, ambient acoustics, seating ergonomics, coffee flavor notes, food variety, and pricing tiers.\rPre-processing: Indonesian stopword removal, slang normalization, tokenization, and lexicon-based polarity scoring."
+    "dataScope": "Customer reviews of coffee shops in Bogor from Google Maps."
   },
   {
     "id": "nox-stacked",
-    "title": "NOx Emissions Prediction: Stacked Regression",
+    "title": "Forecasting NOx Concentrations with Sensor Data",
     "category": "Predictive ML",
     "period": "2026",
-    "summary": "Combining regression models for NOx prediction.",
-    "summaryId": "Menggabungkan model regresi untuk prediksi NOx.",
-    "problem": "Accurate NOx emission prediction supports regulatory compliance and environmental monitoring. Single-model baselines plateau in performance due to the complementary nature of errors across different algorithm families , tree-based vs. linear , creating an opportunity for stacking to extract residual signal.",
-    "methodology": "1. Baseline Models: Linear Regression, Ridge, Lasso as performance anchors.\r\n2. Base Learners: Random Forest, XGBoost, LightGBM, SVR.\r\n3. Stacking: Out-of-fold predictions from base learners → Ridge meta-learner (prevents data leakage).\r\n4. Cross-Validation: 5-fold stratified CV for stable performance estimates.\r\n5. Comparison: Systematic RMSE and MAE benchmarking across all base and stacked models.",
-    "results": "Stacked regression combines model predictions. Inspect the report for out-of-fold construction and evaluation.",
+    "summary": "Combining three models improved average accuracy, but sharp pollution spikes remained difficult to predict.",
+    "summaryId": "Gabungan tiga model menurunkan rata-rata galat, tetapi lonjakan polusi yang tajam masih sulit diprediksi.",
+    "problem": "Sensor readings contained gaps and sudden peaks. The challenge was to predict fluctuations without using information from future observations.",
+    "methodology": "Before training, the analysis removed rows without measured NOx and excluded other reference measurements that could leak information into the prediction.\n\nThe model used lagged NOx readings and rolling summaries to capture recent conditions. A ridge model learned how to weight the three sets of predictions. RMSE, MAE and R² were compared on the same evaluation data.",
+    "results": "The stacked model recorded an RMSE of 50.73 and MAE of 33.90. The best individual model, a multilayer perceptron, recorded 52.52 and 36.19.",
     "tags": [
-      "Python",
-      "XGBoost",
-      "LightGBM",
-      "Scikit-learn",
       "Stacking",
-      "Environmental Analytics",
-      "Competition"
+      "Ridge regression",
+      "Python",
+      "Time series",
+      "Air quality"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Forecasting study",
+        "id": "Studi peramalan"
       },
       "summary": {
-        "en": "Combining regression models for NOx prediction.",
-        "id": "Menggabungkan model regresi untuk prediksi NOx."
+        "en": "Combining three models improved average accuracy, but sharp pollution spikes remained difficult to predict.",
+        "id": "Gabungan tiga model menurunkan rata-rata galat, tetapi lonjakan polusi yang tajam masih sulit diprediksi."
+      },
+      "problem": {
+        "en": "Sensor readings contained gaps and sudden peaks. The challenge was to predict fluctuations without using information from future observations.",
+        "id": "Data sensor memuat nilai yang hilang dan lonjakan mendadak. Model perlu memperkirakan perubahan konsentrasi tanpa menggunakan informasi dari masa depan."
+      },
+      "methodology": {
+        "en": "Before training, the analysis removed rows without measured NOx and excluded other reference measurements that could leak information into the prediction.\n\nThe model used lagged NOx readings and rolling summaries to capture recent conditions. A ridge model learned how to weight the three sets of predictions. RMSE, MAE and R² were compared on the same evaluation data.",
+        "id": "Sebelum pelatihan, baris tanpa pengukuran NOx dan variabel acuan lain yang berpotensi menyebabkan kebocoran informasi dikeluarkan.\n\nModel menggunakan nilai NOx periode sebelumnya dan ringkasan bergerak untuk menangkap kondisi terkini. Regresi ridge menentukan bobot tiga kelompok prediksi. RMSE, MAE, dan R² dibandingkan pada data evaluasi yang sama."
       },
       "results": {
-        "en": "Stacked regression combines model predictions. Inspect the report for out-of-fold construction and evaluation."
+        "en": "The stacked model recorded an RMSE of 50.73 and MAE of 33.90. The best individual model, a multilayer perceptron, recorded 52.52 and 36.19.",
+        "id": "Model stacking mencatat RMSE 50,73 dan MAE 33,90. Model tunggal terbaik, yaitu multilayer perceptron, menghasilkan RMSE 52,52 dan MAE 36,19."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The model tended to underestimate extreme spikes in NOx concentration.",
+        "id": "Prediksi model cenderung terlalu rendah saat konsentrasi NOx melonjak tajam."
       },
+      "interpretation": {
+        "en": "Combining predictions reduced both average absolute error and the error measure most sensitive to large misses. The residual distribution still shows a long tail. A forecast used to flag high concentrations would need a separate assessment of errors during peaks.",
+        "id": "Penggabungan prediksi menurunkan rata-rata galat absolut dan RMSE yang lebih peka terhadap galat besar. Distribusi residual masih memiliki ekor panjang. Jika ramalan digunakan untuk menandai konsentrasi tinggi, galat saat terjadi lonjakan perlu dievaluasi tersendiri."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Distribution of prediction residuals",
+          "id": "Distribusi residual prediksi"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Feature importance for the NOx model",
+          "id": "Tingkat kepentingan fitur model NOx"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "How sensor readings influence the model’s predictions",
+          "id": "Kontribusi pembacaan sensor terhadap prediksi model"
+        }
+      ],
+      "image": "/images/project-covers/nox-stacked.webp",
       "competencyIds": [
         "ml"
       ],
@@ -977,45 +1340,158 @@ export const PROJECTS_DATA: Project[] = [
     "artifacts": {
       "extraUrls": []
     },
+    "image": "/images/project-covers/nox-stacked.webp",
     "gallery": [
-      "/images/projects/nox-stacked/gallery-1.jpg",
-      "/images/projects/nox-stacked/gallery-2.jpg",
-      "/images/projects/nox-stacked/gallery-3.jpg"
+      "/images/projects/nox-stacked/figure-1.webp",
+      "/images/projects/nox-stacked/figure-2.webp",
+      "/images/projects/nox-stacked/figure-3.webp"
     ],
-    "dataScope": "Data Source: DBS Datamatika 2026 competition dataset (not publicly redistributable).\rTarget: NOx emission level (continuous).\rFeatures: Combustion process variables, operational parameters.\rEvaluation Metric: RMSE on held-out test set."
+    "dataScope": "Air quality sensor observations from the UCI Air Quality dataset."
+  },
+  {
+    "id": "olist",
+    "title": "Olist: Delivery Delays and Customer Ratings in Brazil",
+    "category": "BI & Analytics",
+    "period": "2016 - 2018",
+    "summary": "Across 95,824 rated orders, customers gave lower scores to deliveries that missed the estimated date.",
+    "summaryId": "Dari 95.824 pesanan yang mendapat ulasan, pelanggan memberi nilai lebih rendah pada pesanan yang tiba melewati tanggal estimasi.",
+    "problem": "A delivery can miss its estimated date by just a few hours or by several days. How do ratings differ between orders that meet the promised date and those that arrive later?",
+    "methodology": "Of 99,441 orders, 96,478 were marked delivered and 96,470 had both relevant dates. An order counted as late if its actual delivery date fell after the estimated calendar date. Reviews were averaged within each order before joining them to deliveries, giving every rated order equal weight.",
+    "results": "On-time orders averaged 4.29 out of 5 across 89,443 rated orders. The 6,381 rated orders that arrived late averaged 2.27.",
+    "tags": [
+      "E-commerce",
+      "Python",
+      "pandas",
+      "Customer reviews",
+      "Data visualization"
+    ],
+    "portfolio": {
+      "status": {
+        "en": "Order data",
+        "id": "Data pesanan"
+      },
+      "summary": {
+        "en": "Across 95,824 rated orders, customers gave lower scores to deliveries that missed the estimated date.",
+        "id": "Dari 95.824 pesanan yang mendapat ulasan, pelanggan memberi nilai lebih rendah pada pesanan yang tiba melewati tanggal estimasi."
+      },
+      "problem": {
+        "en": "A delivery can miss its estimated date by just a few hours or by several days. How do ratings differ between orders that meet the promised date and those that arrive later?",
+        "id": "Pesanan dapat melewati estimasi pengiriman beberapa jam atau beberapa hari. Bagaimana perbedaan penilaian pelanggan antara pesanan yang tiba sesuai estimasi dan yang terlambat?"
+      },
+      "methodology": {
+        "en": "Of 99,441 orders, 96,478 were marked delivered and 96,470 had both relevant dates. An order counted as late if its actual delivery date fell after the estimated calendar date. Reviews were averaged within each order before joining them to deliveries, giving every rated order equal weight.",
+        "id": "Dari 99.441 pesanan, 96.478 berstatus terkirim dan 96.470 memiliki kedua tanggal yang diperlukan. Pesanan dianggap terlambat jika tanggal penerimaan melewati tanggal estimasi. Nilai ulasan dirata-ratakan per pesanan sebelum digabungkan dengan data pengiriman agar tiap pesanan berbobot sama."
+      },
+      "results": {
+        "en": "On-time orders averaged 4.29 out of 5 across 89,443 rated orders. The 6,381 rated orders that arrived late averaged 2.27.",
+        "id": "Sebanyak 89.443 pesanan tepat waktu mendapat nilai rata-rata 4,29 dari 5. Rata-rata nilai untuk 6.381 pesanan yang terlambat mencapai 2,27."
+      },
+      "limitations": {
+        "en": "The rating comparison excludes orders without a review. Product quality, seller performance and the length of the delay may also influence ratings. This comparison alone cannot establish the effect of a delay.",
+        "id": "Perbandingan nilai tidak mencakup pesanan tanpa ulasan. Kualitas produk, kinerja penjual, dan lama keterlambatan juga dapat memengaruhi penilaian. Selisih rata-rata ini belum cukup untuk mengukur pengaruh keterlambatan secara terpisah."
+      },
+      "interpretation": {
+        "en": "Across all deliveries with complete dates, 6,534 arrived late (6.77%). The quarterly chart groups orders by purchase date and includes only full quarters from 2017 through June 2018. The late share peaked at 12.88% in the first quarter of 2018 within that window.",
+        "id": "Dari seluruh pesanan terkirim dengan tanggal lengkap, 6.534 terlambat (6,77%). Grafik triwulanan mengelompokkan pesanan berdasarkan tanggal pembelian dan hanya mencakup triwulan penuh dari awal 2017 hingga Juni 2018. Dalam periode itu, proporsi keterlambatan tertinggi mencapai 12,88% pada triwulan pertama 2018."
+      },
+      "figures": [
+        {
+          "file": "figure-1.svg",
+          "en": "Review scores by delivery status",
+          "id": "Skor ulasan menurut ketepatan waktu pengiriman"
+        },
+        {
+          "file": "figure-2.svg",
+          "en": "Late delivery rates by quarter",
+          "id": "Persentase pengiriman terlambat menurut triwulan pembelian"
+        }
+      ],
+      "image": "/images/project-covers/olist.webp",
+      "competencyIds": [
+        "statistics",
+        "bi",
+        "etl"
+      ],
+      "claims": []
+    },
+    "artifacts": {
+      "extraUrls": [
+        {
+          "label": "Analysis script",
+          "url": "/artifacts/olist/olist.py"
+        }
+      ]
+    },
+    "image": "/images/project-covers/olist.webp",
+    "gallery": [
+      "/images/projects/olist/figure-1.svg",
+      "/images/projects/olist/figure-2.svg"
+    ],
+    "dataScope": "Brazilian E-Commerce Public Dataset by Olist. Orders and reviews are joined by order ID. All public figures use aggregates."
   },
   {
     "id": "boxcox-gdp",
-    "title": "Java Economic Growth Modeling: Box-Cox",
+    "title": "Modeling Regional GDP in Java with Box-Cox Regression",
     "category": "Econometrics",
     "period": "May 2025",
-    "summary": "Examining response transformations in regional economic regression.",
-    "summaryId": "Mengkaji transformasi respons dalam regresi ekonomi regional.",
-    "problem": "GDP per capita (PDRB) across Java's 119 regencies/cities is highly right-skewed and multicollinear with socio-economic predictors from SUSENAS. Standard OLS regression on raw GDP violates normality and homoscedasticity assumptions, producing biased coefficients and unreliable confidence intervals for policy interpretation.",
-    "methodology": "1. Diagnostics: Normality (Shapiro-Wilk), heteroscedasticity (Breusch-Pagan), and multicollinearity (VIF) tests on raw data.\r\n2. Box-Cox Transformation: Estimated optimal power parameter $\\hat{\\lambda}$ via maximum log-likelihood; applied $y^{(\\lambda)} = (y^\\lambda - 1)/\\lambda$.\r\n3. Stepwise Selection: Backward/forward AIC-guided variable selection to identify the most parsimonious significant predictors.\r\n4. Model Validation: Residual normality, constant variance, and independence checks post-transformation.",
-    "results": "Box-Cox transformation and variable selection illustrate model diagnostics. Error-reduction claims require comparable evaluation scales.",
+    "summary": "Large differences in regional output left the first model with skewed residuals. A Box-Cox transformation improved the fit.",
+    "summaryId": "Perbedaan besar PDRB antarwilayah membuat residual model awal menceng. Transformasi Box-Cox memperbaiki kecocokan model.",
+    "problem": "Residuals from the initial model departed from normality, making the regression assumptions worth revisiting.",
+    "methodology": "The analysis transformed the response using Box-Cox, selected predictors with stepwise regression, and checked the residuals again.\n\nThe study used district and city indicators from BPS for 2023. The initial fit provided a reference for examining the distribution of residuals. The transformed model was assessed on its own response scale.",
+    "results": "Five predictors remained after stepwise selection. The final regression had an adjusted R² of 0.8073 on the transformed scale.",
     "tags": [
-      "R",
       "Box-Cox",
-      "Stepwise Regression",
-      "SUSENAS",
+      "Stepwise regression",
+      "R",
       "Econometrics"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Regression study",
+        "id": "Studi regresi"
       },
       "summary": {
-        "en": "Examining response transformations in regional economic regression.",
-        "id": "Mengkaji transformasi respons dalam regresi ekonomi regional."
+        "en": "Large differences in regional output left the first model with skewed residuals. A Box-Cox transformation improved the fit.",
+        "id": "Perbedaan besar PDRB antarwilayah membuat residual model awal menceng. Transformasi Box-Cox memperbaiki kecocokan model."
+      },
+      "problem": {
+        "en": "Residuals from the initial model departed from normality, making the regression assumptions worth revisiting.",
+        "id": "Residual model awal menyimpang dari distribusi normal sehingga asumsi regresi perlu diperiksa kembali."
+      },
+      "methodology": {
+        "en": "The analysis transformed the response using Box-Cox, selected predictors with stepwise regression, and checked the residuals again.\n\nThe study used district and city indicators from BPS for 2023. The initial fit provided a reference for examining the distribution of residuals. The transformed model was assessed on its own response scale.",
+        "id": "Analisis ini menerapkan transformasi Box-Cox pada variabel respons, memilih prediktor dengan regresi stepwise, lalu memeriksa kembali residual model.\n\nStudi ini menggunakan indikator kabupaten dan kota dari BPS tahun 2023. Model awal menjadi acuan pemeriksaan distribusi residual. Model setelah transformasi dievaluasi pada skala responsnya sendiri."
       },
       "results": {
-        "en": "Box-Cox transformation and variable selection illustrate model diagnostics. Error-reduction claims require comparable evaluation scales."
+        "en": "Five predictors remained after stepwise selection. The final regression had an adjusted R² of 0.8073 on the transformed scale.",
+        "id": "Lima prediktor tersisa setelah seleksi stepwise. Model akhir menghasilkan R² terkoreksi sebesar 0,8073 pada skala hasil transformasi."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The two models report errors on different scales. A direct comparison of their MAE values would be misleading.",
+        "id": "Galat kedua model berada pada skala berbeda. Nilai MAE baru dapat dibandingkan setelah prediksi dikembalikan ke skala yang sama."
       },
+      "interpretation": {
+        "en": "The initial distribution had a long right tail. Transforming GDP reduced the influence of extreme values on the response scale and improved the residual pattern. Adjusted R² describes fit on that scale. It does not measure the error in rupiah that a regional planner would observe.",
+        "id": "Distribusi awal memiliki ekor kanan panjang. Transformasi PDRB memperkecil jarak antarnilai yang sangat besar dan memperbaiki pola residual. R² terkoreksi menggambarkan kecocokan pada skala tersebut. Besarnya galat dalam rupiah masih perlu dihitung pada skala asli."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Distribution of regional GDP",
+          "id": "Distribusi PDRB kabupaten dan kota"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Correlations among regional indicators",
+          "id": "Korelasi antarindikator regional"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Comparing the spread of regional indicators",
+          "id": "Perbandingan sebaran indikator regional"
+        }
+      ],
+      "image": "/images/project-covers/boxcox-gdp.webp",
       "competencyIds": [
         "statistics"
       ],
@@ -1035,47 +1511,83 @@ export const PROJECTS_DATA: Project[] = [
       "paperUrl": "/artifacts/boxcox-gdp/Penerapan%20Transformasi%20Box-Cox%20dan%20Regresi%20Stepwise%20dalam%20Pemodelan%20Pertumbuhan%20Ekonomi%20di%20Pulau%20.pdf",
       "datasetUrl": "/artifacts/boxcox-gdp/SUSENAS%202023.xlsx"
     },
+    "image": "/images/project-covers/boxcox-gdp.webp",
     "gallery": [
-      "/images/projects/boxcox-gdp/gallery-1.jpg",
-      "/images/projects/boxcox-gdp/gallery-2.jpg",
-      "/images/projects/boxcox-gdp/gallery-3.jpg"
+      "/images/projects/boxcox-gdp/figure-1.webp",
+      "/images/projects/boxcox-gdp/figure-2.webp",
+      "/images/projects/boxcox-gdp/figure-3.webp"
     ],
-    "dataScope": "Data Source: SUSENAS 2023 (Survei Sosial Ekonomi Nasional) , BPS Statistics Indonesia.\rUnit of Analysis: 119 regencies/cities (*Kabupaten/Kota*) across Java Island.\rDependent Variable: GDP per capita (PDRB per kapita).\rPredictors: Household food expenditure share, educational attainment, access to clean water, sanitation coverage, employment rates, and poverty depth index."
+    "dataScope": "Regional economic and social indicators from BPS for districts and cities in Java in 2023."
   },
   {
     "id": "commodity-ts",
-    "title": "Commodity Price Early-Warning Forecasting",
+    "title": "West Java Rice Price Forecasts: ETS and LSTM",
     "category": "Predictive ML",
     "period": "Dec 2025",
-    "summary": "Comparing statistical and neural approaches to commodity forecasting.",
-    "summaryId": "Membandingkan pendekatan statistik dan neural untuk peramalan komoditas.",
-    "problem": "West Java rice prices exhibit strong upward trends with irregular seasonal spikes driven by monsoon harvest cycles and Ramadhan demand surges. Policymakers need statistically validated medium-term price projections to schedule buffer stock releases before retail crises materialize.",
-    "methodology": "1. ETS (Holt-Winters): State-space Exponential Smoothing with MLE parameter estimation.\r\n2. ARIMA: ACF/PACF-guided order selection with auto-ARIMA diagnostics.\r\n3. Facebook Prophet: Additive seasonality with Indonesian holiday effects and change-point detection.\r\n4. LSTM: Multi-layer stacked LSTM with sequence windowing, dropout regularization, and Optuna Bayesian hyperparameter search.\r\n5. Evaluation: MAPE, RMSE, and MAE on held-out 27-period test window.",
-    "results": "Compare ETS and LSTM in a limited-data forecasting setting. Inspect forecast horizon, preprocessing and evaluation in the report.",
+    "summary": "For medium-grade rice at mills, exponential smoothing tracked test prices more closely than an LSTM.",
+    "summaryId": "Pada data uji harga beras medium di tingkat penggilingan, ramalan pemulusan eksponensial lebih mendekati harga aktual daripada LSTM.",
+    "problem": "With a limited monthly series, would an LSTM capture seasonal price changes more accurately than exponential smoothing?",
+    "methodology": "ETS models the level, trend and seasonality of the price series. The LSTM learns sequences from earlier prices.\n\nThe monthly series spans 2013 to 2024. Earlier observations formed the training set, and later months formed the test set. Both models were evaluated on the same prices using percentage error, absolute error and RMSE.",
+    "results": "ETS achieved a test MAPE of 3.26%, compared with 4.54% for the LSTM. Test RMSE was also lower for ETS, at 589.92 versus 762.37.",
     "tags": [
-      "Python",
-      "R",
+      "Time series",
       "ETS",
-      "ARIMA",
       "LSTM",
-      "Prophet",
-      "Time Series"
+      "Python",
+      "R"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Time series forecasting",
+        "id": "Peramalan deret waktu"
       },
       "summary": {
-        "en": "Comparing statistical and neural approaches to commodity forecasting.",
-        "id": "Membandingkan pendekatan statistik dan neural untuk peramalan komoditas."
+        "en": "For medium-grade rice at mills, exponential smoothing tracked test prices more closely than an LSTM.",
+        "id": "Pada data uji harga beras medium di tingkat penggilingan, ramalan pemulusan eksponensial lebih mendekati harga aktual daripada LSTM."
+      },
+      "problem": {
+        "en": "With a limited monthly series, would an LSTM capture seasonal price changes more accurately than exponential smoothing?",
+        "id": "Dengan data bulanan yang terbatas, apakah LSTM lebih akurat daripada pemulusan eksponensial dalam memprediksi perubahan harga musiman?"
+      },
+      "methodology": {
+        "en": "ETS models the level, trend and seasonality of the price series. The LSTM learns sequences from earlier prices.\n\nThe monthly series spans 2013 to 2024. Earlier observations formed the training set, and later months formed the test set. Both models were evaluated on the same prices using percentage error, absolute error and RMSE.",
+        "id": "ETS memodelkan level, tren, dan pola musiman harga. LSTM mempelajari urutan perubahan harga dari pengamatan sebelumnya.\n\nDeret bulanan mencakup 2013 hingga 2024. Pengamatan awal digunakan untuk melatih model, sedangkan bulan-bulan terakhir menjadi data uji. Kedua model dievaluasi pada harga yang sama menggunakan galat persentase, galat absolut, dan RMSE."
       },
       "results": {
-        "en": "Compare ETS and LSTM in a limited-data forecasting setting. Inspect forecast horizon, preprocessing and evaluation in the report."
+        "en": "ETS achieved a test MAPE of 3.26%, compared with 4.54% for the LSTM. Test RMSE was also lower for ETS, at 589.92 versus 762.37.",
+        "id": "MAPE data uji mencapai 3,26% untuk ETS dan 4,54% untuk LSTM. RMSE uji ETS juga lebih rendah, yaitu 589,92 dibandingkan dengan 762,37."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The ranking reflects one commodity, one region, and a limited time series. It may change with a longer forecast horizon.",
+        "id": "Hasil ini terbatas pada satu komoditas dan satu wilayah dengan deret waktu yang pendek. Urutan kinerja model dapat berubah untuk horizon peramalan yang lebih panjang."
       },
+      "interpretation": {
+        "en": "Both metrics favor ETS for this series. The monthly data provide relatively few examples of unusual price jumps. Comparing the forecast lines with actual prices shows where a model followed the broader trend but missed the timing of a change.",
+        "id": "Kedua ukuran galat mendukung ETS untuk deret ini. Data bulanan memuat relatif sedikit contoh lonjakan harga yang tidak biasa. Grafik harga aktual dan ramalan memperlihatkan kapan model mengikuti tren umum tetapi meleset dalam memperkirakan waktu perubahan harga."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Monthly rice prices at mills in West Java",
+          "id": "Harga bulanan beras di tingkat penggilingan di Jawa Barat"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "LSTM forecasts and observed prices in the test period",
+          "id": "Harga aktual dan ramalan LSTM pada periode uji"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Trend, seasonal pattern and residuals in rice prices",
+          "id": "Tren, pola musiman, dan residual harga beras"
+        },
+        {
+          "file": "figure-4.webp",
+          "en": "ETS forecasts compared with observed mill prices",
+          "id": "Ramalan ETS dan harga aktual di penggilingan"
+        }
+      ],
+      "image": "/images/project-covers/commodity-ts.webp",
       "competencyIds": [
         "forecasting",
         "ml"
@@ -1105,47 +1617,74 @@ export const PROJECTS_DATA: Project[] = [
       "rReportUrl": "/artifacts/commodity-ts/RM.html",
       "notebookUrl": "/artifacts/commodity-ts/LSTM%20Final%20Model.ipynb"
     },
-    "image": "/artifacts/commodity-ts/plot_LSTM_Final_Model_1.png",
+    "image": "/images/project-covers/commodity-ts.webp",
     "gallery": [
-      "/images/projects/commodity-ts/gallery-1.jpg",
-      "/images/projects/commodity-ts/gallery-2.jpg",
-      "/images/projects/commodity-ts/gallery-3.jpg"
+      "/images/projects/commodity-ts/figure-1.webp",
+      "/images/projects/commodity-ts/figure-2.webp",
+      "/images/projects/commodity-ts/figure-3.webp",
+      "/images/projects/commodity-ts/figure-4.webp"
     ],
-    "dataScope": "Data Source: West Java rice price time series (BPS/PIHPS), monthly granularity.\rObservations: 134 months (2013–2024); train set n=107, test set n=27.\rPre-processing: Missing value imputation via na.approx, ADF/KPSS stationarity tests, Box-Cox variance stabilization, differencing."
+    "dataScope": "Monthly prices for medium-grade rice at mills in West Java."
   },
   {
     "id": "susenas",
-    "title": "West Java Food Spending & Nutrition Dashboard",
+    "title": "Predicting Dissatisfaction with Public Service Wait Times",
     "category": "BI & Analytics",
     "period": "May 2025",
-    "summary": "Structuring household food-spending data for visual analysis.",
-    "summaryId": "Menata data belanja pangan rumah tangga untuk analisis visual.",
-    "problem": "West Java's SUSENAS 2023 survey data contains rich household-level spending, consumption, and socio-economic variables across 125,000+ respondents. However, raw SUSENAS output requires extensive recoding, variable harmonization, and schema design before it can support policy-relevant analytics on food insecurity or nutritional vulnerability.",
-    "methodology": "1. ETL Pipeline: Standardized raw SUSENAS variable codes, merged sub-modules (consumption, expenditure, demographics), and applied domain-specific recoding.\r\n2. Star Schema Design: Created Fact (household expenditure) and Dimension (region, time, household type) tables for structured KPI aggregation.\r\n3. Exploratory Analysis: Distribution of food vs. non-food expenditure share, cross-tabulations by income decile and district.\r\n4. Dashboard Design: Interactive KPI visualizations with filters by region, household type, and expenditure category.",
-    "results": "An analytical dashboard supports comparison of household spending and nutrition indicators.",
+    "summary": "Among 2,337 residents surveyed, clear information about completion times helped predict satisfaction across service types.",
+    "summaryId": "Dalam survei terhadap 2.337 warga, kejelasan waktu penyelesaian membantu memprediksi kepuasan pada berbagai jenis layanan.",
+    "problem": "The survey asked residents how important each aspect of a service was and how satisfied they were with it. The challenge was to identify the largest gaps.",
+    "methodology": "The team compared service segments, used SMOTE to balance classes for a random forest model, and examined feature contributions with SHAP.\n\nThe 2024 survey covered 2,337 respondents in 11 districts. Respondents rated 31 aspects of service. Separate models for each segment allowed the analysis to compare the drivers of dissatisfaction across service types.",
+    "results": "Clear information about completion times consistently helped predict dissatisfaction. The strongest additional signals varied by service type.",
     "tags": [
-      "Python",
-      "R",
-      "SUSENAS",
-      "ETL",
-      "Survey Analytics",
-      "Data Visualization"
+      "Survey analysis",
+      "Random forest",
+      "SHAP",
+      "SMOTE",
+      "Data visualization"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Survey analysis",
+        "id": "Analisis survei"
       },
       "summary": {
-        "en": "Structuring household food-spending data for visual analysis.",
-        "id": "Menata data belanja pangan rumah tangga untuk analisis visual."
+        "en": "Among 2,337 residents surveyed, clear information about completion times helped predict satisfaction across service types.",
+        "id": "Dalam survei terhadap 2.337 warga, kejelasan waktu penyelesaian membantu memprediksi kepuasan pada berbagai jenis layanan."
+      },
+      "problem": {
+        "en": "The survey asked residents how important each aspect of a service was and how satisfied they were with it. The challenge was to identify the largest gaps.",
+        "id": "Survei meminta warga menilai tingkat kepentingan dan kepuasan untuk setiap aspek layanan. Analisis ini menelusuri aspek dengan kesenjangan terbesar."
+      },
+      "methodology": {
+        "en": "The team compared service segments, used SMOTE to balance classes for a random forest model, and examined feature contributions with SHAP.\n\nThe 2024 survey covered 2,337 respondents in 11 districts. Respondents rated 31 aspects of service. Separate models for each segment allowed the analysis to compare the drivers of dissatisfaction across service types.",
+        "id": "Tim membandingkan kelompok layanan, menggunakan SMOTE untuk menyeimbangkan kelas pada model random forest, lalu menelaah kontribusi tiap variabel dengan SHAP.\n\nSurvei tahun 2024 mencakup 2.337 responden di 11 kecamatan. Warga menilai 31 aspek pelayanan. Model terpisah untuk tiap kelompok layanan membantu membandingkan faktor yang berkaitan dengan ketidakpuasan warga."
       },
       "results": {
-        "en": "An analytical dashboard supports comparison of household spending and nutrition indicators."
+        "en": "Clear information about completion times consistently helped predict dissatisfaction. The strongest additional signals varied by service type.",
+        "id": "Kejelasan informasi waktu penyelesaian secara konsisten membantu memprediksi ketidakpuasan. Faktor penting lainnya berbeda menurut jenis layanan."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The survey reflects the experiences of respondents in the city studied. Priorities may differ in other cities.",
+        "id": "Survei mencerminkan pengalaman responden di kota yang diteliti. Prioritas layanan di kota lain bisa berbeda."
       },
+      "interpretation": {
+        "en": "In administration and licensing, the model achieved 91.66% recall for the minority class. For infrastructure and the environment, recall was 55.55%. This difference matters because high overall accuracy can hide cases where the model misses dissatisfied residents.",
+        "id": "Pada layanan administrasi dan perizinan, recall kelas minoritas mencapai 91,66%. Pada layanan infrastruktur dan lingkungan, angkanya 55,55%. Perbedaan ini penting karena akurasi keseluruhan yang tinggi bisa menyamarkan banyaknya warga tidak puas yang luput dari prediksi."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Public service survey and segment priorities",
+          "id": "Hasil survei dan prioritas kelompok layanan"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Random forest metrics and SHAP results",
+          "id": "Metrik random forest dan hasil analisis SHAP"
+        }
+      ],
+      "image": "/images/project-covers/susenas.webp",
       "competencyIds": [
         "bi",
         "etl"
@@ -1166,45 +1705,81 @@ export const PROJECTS_DATA: Project[] = [
       "posterUrl": "/artifacts/susenas/Poster.pdf",
       "datasetUrl": "/artifacts/susenas/Data%20UAS%20Fixed.csv"
     },
-    "image": "/artifacts/susenas/Team.jpeg",
+    "image": "/images/project-covers/susenas.webp",
     "gallery": [
-      "/images/projects/susenas/gallery-1.jpg",
-      "/images/projects/susenas/gallery-2.jpg"
+      "/images/projects/susenas/figure-1.webp",
+      "/images/projects/susenas/figure-2.webp"
     ],
-    "dataScope": "Data Source: SUSENAS 2023 (Survei Sosial Ekonomi Nasional) , BPS Statistics Indonesia, West Java module.\rScale: 125,000+ household respondent records.\rKey Variables: Total household expenditure, food expenditure breakdown by commodity group, calories/protein intake proxies, household composition, and socio-economic classification."
+    "dataScope": "Survey responses on the importance and quality of public services in 2024."
   },
   {
     "id": "stunting-sem",
-    "title": "Spatial Econometric Modeling of Stunting",
+    "title": "Spatial Clustering of Childhood Stunting in Central Java",
     "category": "Econometrics",
     "period": "Dec 2025",
-    "summary": "Exploring regional stunting patterns with spatial regression.",
-    "summaryId": "Mengkaji pola stunting regional dengan regresi spasial.",
-    "problem": "Childhood stunting exhibits strong geographical clustering across neighboring administrative regions. Standard Ordinary Least Squares (OLS) regression assumes independent errors; however, contiguous districts share healthcare access, environmental water basins, and economic ties. Ignoring spatial autocorrelation inflates statistical significance and produces misleading policy guidance.",
-    "methodology": "1. Spatial Autocorrelation Testing: Computed Global Moran's $I = 0.342$ ($p < 0.001$), confirming spatial clustering.\r\n2. Local Moran & LISA Mapping: Identified High-High priority clusters in southern and western regencies.\r\n3. Lagrange Multiplier Diagnostics: LM-Error was statistically significant ($p < 0.01$) over LM-Lag, confirming the error-spatial dependency process.\r\n4. Spatial Error Model (SEM):\r\n   $$y = X\\beta + u, \\quad u = \\lambda W u + \\varepsilon, \\quad \\varepsilon \\sim \\mathcal{N}(0, \\sigma^2 I)$$",
-    "results": "Spatial dependence informs model choice. Associations should not be interpreted as causal effects.",
+    "summary": "Districts with similar prevalence tended to cluster. A spatial error model captured patterns left in the original residuals.",
+    "summaryId": "Wilayah dengan prevalensi serupa cenderung mengelompok. Model galat spasial menangkap pola yang tersisa dalam residual regresi awal.",
+    "problem": "Neighboring districts can have similar stunting rates. A regression model may leave some of this geographic pattern unexplained.",
+    "methodology": "The study mapped prevalence, tested for spatial autocorrelation, and compared ordinary least squares with a spatial error model.\n\nThe analysis treated districts as neighbors if their boundaries shared an edge or a corner. Moran’s I tested for spatial dependence in prevalence and in the regression residuals. Local indicators identified where similar values clustered.",
+    "results": "The spatial error model had a lower AIC than ordinary least squares, 196.52 versus 199.98. Stunting prevalence showed positive spatial autocorrelation.",
     "tags": [
+      "Spatial regression",
+      "LISA",
       "R",
-      "Spatial SEM",
-      "LISA Maps",
-      "Econometrics",
-      "Spatial Autocorrelation"
+      "Spatial error model"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Spatial regression",
+        "id": "Regresi spasial"
       },
       "summary": {
-        "en": "Exploring regional stunting patterns with spatial regression.",
-        "id": "Mengkaji pola stunting regional dengan regresi spasial."
+        "en": "Districts with similar prevalence tended to cluster. A spatial error model captured patterns left in the original residuals.",
+        "id": "Wilayah dengan prevalensi serupa cenderung mengelompok. Model galat spasial menangkap pola yang tersisa dalam residual regresi awal."
+      },
+      "problem": {
+        "en": "Neighboring districts can have similar stunting rates. A regression model may leave some of this geographic pattern unexplained.",
+        "id": "Wilayah yang berdekatan dapat memiliki prevalensi stunting yang serupa. Sebagian pola spasial ini mungkin masih terlihat pada residual regresi."
+      },
+      "methodology": {
+        "en": "The study mapped prevalence, tested for spatial autocorrelation, and compared ordinary least squares with a spatial error model.\n\nThe analysis treated districts as neighbors if their boundaries shared an edge or a corner. Moran’s I tested for spatial dependence in prevalence and in the regression residuals. Local indicators identified where similar values clustered.",
+        "id": "Studi ini memetakan prevalensi, menguji autokorelasi spasial, lalu membandingkan regresi kuadrat terkecil biasa dengan model galat spasial.\n\nDua wilayah dianggap bertetangga jika berbagi sisi atau titik sudut. Indeks Moran digunakan untuk menguji ketergantungan spasial pada prevalensi dan residual regresi. Indikator lokal menunjukkan lokasi pengelompokan wilayah dengan nilai serupa."
       },
       "results": {
-        "en": "Spatial dependence informs model choice. Associations should not be interpreted as causal effects."
+        "en": "The spatial error model had a lower AIC than ordinary least squares, 196.52 versus 199.98. Stunting prevalence showed positive spatial autocorrelation.",
+        "id": "AIC model galat spasial sebesar 196,52, lebih rendah daripada AIC regresi kuadrat terkecil biasa sebesar 199,98. Prevalensi stunting menunjukkan autokorelasi spasial positif."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "District averages cannot explain individual outcomes. The results also depend on how the model defines neighboring areas.",
+        "id": "Rata-rata wilayah tidak menjelaskan kondisi tiap anak. Hasil estimasi juga bergantung pada cara model menentukan wilayah yang bertetangga."
       },
+      "interpretation": {
+        "en": "A prevalence map shows the level in each district. The local cluster map asks a different question about whether nearby districts also have similarly high or low rates. The model comparison indicates that accounting for shared geographic variation improved fit.",
+        "id": "Peta prevalensi menunjukkan besarnya angka stunting di tiap wilayah. Peta klaster lokal memperlihatkan apakah wilayah sekitarnya juga memiliki angka yang sama-sama tinggi atau rendah. Hasil perbandingan menunjukkan bahwa model lebih sesuai dengan data setelah memperhitungkan keterkaitan geografis."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Stunting prevalence by district",
+          "id": "Prevalensi stunting per kabupaten dan kota"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Local clusters of similar prevalence",
+          "id": "Klaster lokal wilayah dengan prevalensi serupa"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Spatial connections between neighboring districts",
+          "id": "Hubungan spasial antarwilayah yang bertetangga"
+        },
+        {
+          "file": "figure-4.webp",
+          "en": "Moran scatterplot of spatial error model residuals",
+          "id": "Diagram pencar Moran untuk residual model galat spasial"
+        }
+      ],
+      "image": "/images/project-covers/stunting-sem.webp",
       "competencyIds": [
         "statistics"
       ],
@@ -1229,47 +1804,84 @@ export const PROJECTS_DATA: Project[] = [
       "rReportUrl": "/artifacts/stunting-sem/Prevalensi-Stunting-Menggunakan-Spatial-Error-Model--SEM-.html",
       "datasetUrl": "/artifacts/stunting-sem/prevalensi-stunting.xlsx"
     },
-    "image": "/artifacts/stunting-sem/stunting_plot_1.png",
+    "image": "/images/project-covers/stunting-sem.webp",
     "gallery": [
-      "/images/projects/stunting-sem/gallery-1.jpg",
-      "/images/projects/stunting-sem/gallery-2.jpg",
-      "/images/projects/stunting-sem/gallery-3.jpg"
+      "/images/projects/stunting-sem/figure-1.webp",
+      "/images/projects/stunting-sem/figure-2.webp",
+      "/images/projects/stunting-sem/figure-3.webp",
+      "/images/projects/stunting-sem/figure-4.webp"
     ],
-    "dataScope": "Data Source: Central Java Provincial Health Profile (*Profil Kesehatan Jawa Tengah*) & BPS SUSENAS Survey.\rUnit of Analysis: 35 Regencies/Cities (*Kabupaten/Kota*).\rTarget Variable ($y$): Stunting prevalence percentage among children under five (%).\rPredictors ($X$): Access to improved sanitation (%), maternal high school education rate, healthcare facility ratio, and per capita food expenditure.\rSpatial Matrix ($W$): 1st-order Queen Contiguity spatial weights."
+    "dataScope": "Stunting prevalence and regional indicators for districts and cities in Central Java in 2023."
   },
   {
     "id": "gsmarena-psd",
-    "title": "Smartphone Market Scraping & Price Modeling",
+    "title": "Smartphone Prices: Comparing Specifications and Ratings",
     "category": "BI & Analytics",
     "period": "Sep 2025",
-    "summary": "Collecting smartphone specifications for price analysis.",
-    "summaryId": "Mengumpulkan spesifikasi smartphone untuk analisis harga.",
-    "problem": "Smartphone pricing in the Indonesian market is determined by a complex interplay of hardware specifications, brand premium, and market positioning. Understanding which technical features most drive retail price enables data-driven purchasing recommendations and competitive brand positioning analysis.",
-    "methodology": "1. Web Scraping: Custom Python scrapers with HTML parsing (BeautifulSoup/requests) for both GSMArena spec tables and Shopee product listings.\r\n2. Data Cleaning: Regex-based extraction of numeric specs from mixed-format strings (e.g., \"8/128 GB\", \"6.7 inch\"), storage unit normalization (GB/TB), and price standardization.\r\n3. Regression Analysis (R): Stepwise multiple linear regression; VIF diagnostics for multicollinearity; residual diagnostic plots; model interpretation.\r\n4. Visualization: Distribution plots, price-spec scatter plots, and correlation heatmaps.",
-    "results": "Web scraping and regression connect collected specifications with exploratory price analysis.",
+    "summary": "Models with more predictors explained more price variation, while Lasso offered the best balance of fit and complexity by AIC.",
+    "summaryId": "Model dengan lebih banyak prediktor menjelaskan lebih banyak variasi harga. Berdasarkan AIC, Lasso paling baik menyeimbangkan kecocokan dan kompleksitas model.",
+    "problem": "Comparing phones across listings required matching model names and expressing specifications in the same units.",
+    "methodology": "The analysis combined web data on specifications and prices, then compared multiple linear regression, variable selection, and Lasso in R.\n\nThe workflow standardized numeric fields and checked the regression diagnostics. The comparison examined how much price variation each model explained and how strongly AIC penalized additional parameters.",
+    "results": "Lasso recorded the lowest AIC at 34,214.3. The full and selected linear models explained more variation in listed prices.",
     "tags": [
-      "Python",
+      "Web scraping",
+      "Lasso",
       "R",
-      "Web Scraping",
-      "Data Cleaning",
-      "Regression",
-      "Market Analysis"
+      "Python",
+      "Regression"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Price modeling",
+        "id": "Pemodelan harga"
       },
       "summary": {
-        "en": "Collecting smartphone specifications for price analysis.",
-        "id": "Mengumpulkan spesifikasi smartphone untuk analisis harga."
+        "en": "Models with more predictors explained more price variation, while Lasso offered the best balance of fit and complexity by AIC.",
+        "id": "Model dengan lebih banyak prediktor menjelaskan lebih banyak variasi harga. Berdasarkan AIC, Lasso paling baik menyeimbangkan kecocokan dan kompleksitas model."
+      },
+      "problem": {
+        "en": "Comparing phones across listings required matching model names and expressing specifications in the same units.",
+        "id": "Perbandingan harga antarponsel memerlukan pencocokan nama model dan penyeragaman satuan spesifikasi."
+      },
+      "methodology": {
+        "en": "The analysis combined web data on specifications and prices, then compared multiple linear regression, variable selection, and Lasso in R.\n\nThe workflow standardized numeric fields and checked the regression diagnostics. The comparison examined how much price variation each model explained and how strongly AIC penalized additional parameters.",
+        "id": "Data spesifikasi dan harga dari situs web digabungkan untuk membandingkan regresi linear berganda, regresi dengan seleksi variabel, dan Lasso di R.\n\nPengolahan data mencakup penyeragaman kolom numerik dan pemeriksaan diagnostik regresi. Model dibandingkan berdasarkan proporsi variasi harga yang dapat dijelaskan serta nilai AIC yang memperhitungkan jumlah parameter."
       },
       "results": {
-        "en": "Web scraping and regression connect collected specifications with exploratory price analysis."
+        "en": "Lasso recorded the lowest AIC at 34,214.3. The full and selected linear models explained more variation in listed prices.",
+        "id": "Lasso menghasilkan AIC terendah sebesar 34.214,3. Model regresi linear lengkap dan model hasil seleksi variabel menjelaskan lebih banyak variasi harga yang ditawarkan."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "The listings reflect prices at the time of collection. Actual transaction prices may differ.",
+        "id": "Harga yang tercantum saat pengumpulan data bisa berbeda dari harga transaksi."
       },
+      "interpretation": {
+        "en": "A model can explain more variation by including additional predictors. AIC weighs the fit against the cost of that complexity. The two criteria therefore point to different choices. To select a model for pricing new phones, the next comparison would use unseen listings.",
+        "id": "Penambahan prediktor dapat meningkatkan proporsi variasi harga yang dijelaskan. AIC juga memperhitungkan kompleksitas model sehingga kedua kriteria dapat mengarah pada pilihan berbeda. Untuk memprediksi harga ponsel baru, kinerja model masih perlu diuji pada produk di luar data pelatihan."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Price distribution by customer rating",
+          "id": "Sebaran harga menurut penilaian pelanggan"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Median listed price by brand",
+          "id": "Median harga yang ditawarkan per merek"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Outliers and influential smartphone listings",
+          "id": "Pencilan dan pengamatan berpengaruh pada data ponsel"
+        },
+        {
+          "file": "figure-4.webp",
+          "en": "Regression residuals and leverage diagnostics",
+          "id": "Diagnostik residual dan leverage regresi"
+        }
+      ],
+      "image": "/images/project-covers/gsmarena-psd.webp",
       "competencyIds": [
         "etl",
         "statistics"
@@ -1304,48 +1916,84 @@ export const PROJECTS_DATA: Project[] = [
       "notebookUrl": "/artifacts/gsmarena-psd/Scraper.ipynb",
       "datasetUrl": "/artifacts/gsmarena-psd/cleaned.csv"
     },
-    "image": "/artifacts/gsmarena-psd/Poster%20UTS.png",
+    "image": "/images/project-covers/gsmarena-psd.webp",
     "gallery": [
-      "/images/projects/gsmarena-psd/gallery-1.jpg",
-      "/images/projects/gsmarena-psd/gallery-2.jpg",
-      "/images/projects/gsmarena-psd/gallery-3.jpg"
+      "/images/projects/gsmarena-psd/figure-1.webp",
+      "/images/projects/gsmarena-psd/figure-2.webp",
+      "/images/projects/gsmarena-psd/figure-3.webp",
+      "/images/projects/gsmarena-psd/figure-4.webp"
     ],
-    "dataScope": "GSMArena Scraper: Python (Scraper.ipynb) , scraped 500+ Samsung smartphones: processor nm node, RAM, internal storage, display size, battery capacity, primary camera MP.\rShopee Scraper: Python (Shopee Scraper.ipynb) , scraped corresponding market retail prices from Shopee Indonesia.\rMerged Dataset: cleaned.csv , GSMArena specs joined with Shopee retail prices on device model name."
+    "dataScope": "Smartphone listings, device specifications, ratings, and prices collected online."
   },
   {
     "id": "skincare-nlp",
-    "title": "Skincare Review Sentiment Analysis (Bahasa)",
+    "title": "Sentiment and Word Use in Indonesian Skincare Reviews",
     "category": "BI & Analytics",
     "period": "2025",
-    "summary": "Summarizing Indonesian skincare reviews through text analysis.",
-    "summaryId": "Merangkum ulasan skincare Indonesia melalui analisis teks.",
-    "problem": "Indonesian e-commerce platforms (Tokopedia, Shopee) host millions of product reviews containing valuable signals for product quality and customer satisfaction. English-centric tools like TextBlob perform poorly on Bahasa Indonesia without adaptation; formal Indonesian NLP resources are sparse, and informal register (slang, abbreviations) dominates consumer reviews.",
-    "methodology": "1. Text Preprocessing: Lowercasing, punctuation removal, Indonesian stopword filtering.\r\n2. Sentiment Scoring: TextBlob polarity applied to translated/adapted text; threshold calibration for Indonesian informal language.\r\n3. Noise Robustness Testing: Pipeline tested on noise-injected version (typos, informal slang) to evaluate real-world robustness.\r\n4. Evaluation: Accuracy and confusion matrix; comparison against ground-truth labels.",
-    "results": "Sentiment and aspect summaries provide descriptive signals about customer feedback.",
+    "summary": "The analysis pairs sentiment scores from English translations with word counts from the original Indonesian reviews.",
+    "summaryId": "Skor sentimen dari terjemahan bahasa Inggris disandingkan dengan frekuensi kata dalam ulasan asli berbahasa Indonesia.",
+    "problem": "Informal spelling and slang make it difficult to identify how reviewers feel about a product.",
+    "methodology": "The notebook cleaned the Indonesian reviews and retained the original text alongside each English translation. TextBlob assigned a polarity score to each translation. After grouping reviews by predicted sentiment, the analysis counted Indonesian words separately for each group.",
+    "results": "“Kulit” appeared nine times in reviews classified as positive. “Pls” was the most frequent token in the negative group, with four occurrences.",
     "tags": [
-      "Python",
-      "TextBlob",
-      "NLTK",
       "NLP",
-      "Sentiment Analysis",
-      "Bahasa Indonesia",
-      "Consumer Analytics"
+      "TextBlob",
+      "Python",
+      "Sentiment analysis",
+      "Indonesian"
     ],
     "portfolio": {
       "status": {
-        "en": "Analysis project",
-        "id": "Proyek analisis"
+        "en": "Text analysis",
+        "id": "Analisis teks"
       },
       "summary": {
-        "en": "Summarizing Indonesian skincare reviews through text analysis.",
-        "id": "Merangkum ulasan skincare Indonesia melalui analisis teks."
+        "en": "The analysis pairs sentiment scores from English translations with word counts from the original Indonesian reviews.",
+        "id": "Skor sentimen dari terjemahan bahasa Inggris disandingkan dengan frekuensi kata dalam ulasan asli berbahasa Indonesia."
+      },
+      "problem": {
+        "en": "Informal spelling and slang make it difficult to identify how reviewers feel about a product.",
+        "id": "Ejaan yang beragam dan bahasa gaul menyulitkan penafsiran pendapat pengguna tentang produk."
+      },
+      "methodology": {
+        "en": "The notebook cleaned the Indonesian reviews and retained the original text alongside each English translation. TextBlob assigned a polarity score to each translation. After grouping reviews by predicted sentiment, the analysis counted Indonesian words separately for each group.",
+        "id": "Teks ulasan bahasa Indonesia dibersihkan dan disimpan bersama terjemahan bahasa Inggrisnya. TextBlob menghitung skor polaritas tiap terjemahan. Setelah ulasan dikelompokkan menurut prediksi sentimen, frekuensi kata dalam bahasa Indonesia dihitung untuk masing-masing kelompok."
       },
       "results": {
-        "en": "Sentiment and aspect summaries provide descriptive signals about customer feedback."
+        "en": "“Kulit” appeared nine times in reviews classified as positive. “Pls” was the most frequent token in the negative group, with four occurrences.",
+        "id": "Kata “kulit” muncul sembilan kali dalam ulasan yang diklasifikasikan positif. Singkatan “pls” paling sering muncul dalam kelompok negatif, sebanyak empat kali."
       },
       "limitations": {
-        "en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."
+        "en": "Translation can change the meaning of slang or irony. The labels reflect model predictions and may differ from a reader's interpretation.",
+        "id": "Terjemahan dapat mengubah makna bahasa gaul atau sindiran. Label sentimen dari model bisa berbeda dari penafsiran pembaca."
       },
+      "interpretation": {
+        "en": "A frequent word can identify what people discuss without revealing why they like or dislike a product. For example, the same term for skin can appear in both praise and complaints. The charts provide starting points for reading the underlying reviews in context.",
+        "id": "Kata yang sering muncul memberi petunjuk tentang topik pembicaraan. Kata “kulit”, misalnya, bisa muncul dalam pujian maupun keluhan. Grafik frekuensi membantu memilih ulasan yang perlu dibaca kembali untuk memahami alasan pelanggan memberi penilaian tertentu."
+      },
+      "figures": [
+        {
+          "file": "figure-1.webp",
+          "en": "Frequent terms in positive reviews",
+          "id": "Kata yang sering muncul dalam ulasan positif"
+        },
+        {
+          "file": "figure-2.webp",
+          "en": "Frequent terms in negative reviews",
+          "id": "Kata yang sering muncul dalam ulasan negatif"
+        },
+        {
+          "file": "figure-3.webp",
+          "en": "Frequent terms in neutral reviews",
+          "id": "Kata yang sering muncul dalam ulasan netral"
+        },
+        {
+          "file": "figure-4.webp",
+          "en": "Word cloud for positive reviews",
+          "id": "Awan kata untuk ulasan positif"
+        }
+      ],
+      "image": "/images/project-covers/skincare-nlp.webp",
       "competencyIds": [
         "ml",
         "bi"
@@ -1361,11 +2009,13 @@ export const PROJECTS_DATA: Project[] = [
       ],
       "notebookUrl": "/artifacts/skincare-nlp/textblob_sentiment_review_skincare.ipynb"
     },
+    "image": "/images/project-covers/skincare-nlp.webp",
     "gallery": [
-      "/images/projects/skincare-nlp/gallery-1.jpg",
-      "/images/projects/skincare-nlp/gallery-2.jpg",
-      "/images/projects/skincare-nlp/gallery-3.jpg"
+      "/images/projects/skincare-nlp/figure-1.webp",
+      "/images/projects/skincare-nlp/figure-2.webp",
+      "/images/projects/skincare-nlp/figure-3.webp",
+      "/images/projects/skincare-nlp/figure-4.webp"
     ],
-    "dataScope": "Data Source: Curated Indonesian skincare product reviews (e-commerce).\rScale: Small curated dataset + noise-injected variant for robustness testing.\rLanguage: Bahasa Indonesia (informal register).\rLabels: Positive / Neutral / Negative."
+    "dataScope": "Indonesian skincare reviews and their translations for sentiment scoring."
   }
 ]

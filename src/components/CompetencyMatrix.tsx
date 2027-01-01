@@ -88,7 +88,7 @@ export function CompetencyMatrix({
                 className="venn-circle"
               />
               <text x="230" y="72" className="venn-label">
-                {lang === 'id' ? 'Sains' : 'Statistical'}
+                {lang === 'id' ? '' : 'Statistical'}
               </text>
               <text x="230" y="90" className="venn-label">
                 {lang === 'id' ? 'Statistika' : 'Science'}
@@ -159,10 +159,10 @@ export function CompetencyMatrix({
                 className="venn-center-pill"
               />
               <text x="230" y="191" className="venn-center-text">
-                Predictive &amp; Decision
+                Applied
               </text>
               <text x="230" y="209" className="venn-center-text">
-                Intelligence
+                Data Science
               </text>
             </g>
           </svg>

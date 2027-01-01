@@ -44,11 +44,12 @@ export function ExperienceSection({
             <span className="heading-dot">.</span>
           </h2>
         </div>
-        {lang === 'id' && <p className="translation-note">{t.fallback}</p>}
         <div
           className={`experience-grid${isSingle ? ' experience-grid--single' : ''}`}
         >
-          {EXPERIENCE_DATA.map(item => {
+          {EXPERIENCE_DATA.map(entry => {
+            const translation = lang === 'id' ? entry.indonesian : undefined
+            const item = translation ? { ...entry, ...translation } : entry
             const Icon = experienceIcon(item.id)
             const period = item.period.replace(/[\u2013\u2014]/g, '-')
             const role = item.role.replace(/[\u2013\u2014]/g, ',')
@@ -62,7 +63,7 @@ export function ExperienceSection({
               <article
                 className={`experience-item${slides.length > 0 ? ' experience-item--with-media' : ''}`}
                 key={item.id}
-                lang="en"
+                lang={translation ? 'id' : 'en'}
               >
                 <div className="experience-rail-col" aria-hidden="true">
                   <div className="experience-icon-box">

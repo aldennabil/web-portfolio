@@ -1,10 +1,10 @@
 ---
 id: "gsmarena-psd"
-title: "Smartphone Market Scraping & Price Modeling"
+title: "Smartphone Prices: Comparing Specifications and Ratings"
 category: "BI & Analytics"
 period: "Sep 2025"
-formulaBadge: "Web Scraping + R Regression (n=500+ SKUs)"
-tags: ["Python", "R", "Web Scraping", "Data Cleaning", "Regression", "Market Analysis"]
+formulaBadge: "Linear regression and Lasso"
+tags: ["Web scraping", "Lasso", "R", "Python", "Regression"]
 
 artifacts:
   paper: ""
@@ -24,7 +24,7 @@ gallery:
   - "/artifacts/gsmarena-psd/plot_Code_10.png"
   - "/artifacts/gsmarena-psd/plot_Code_11.png"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Collecting smartphone specifications for price analysis.", "id": "Mengumpulkan spesifikasi smartphone untuk analisis harga."}, "competencyIds": ["etl", "statistics"], "results": {"en": "Web scraping and regression connect collected specifications with exploratory price analysis."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Price modeling", "id": "Pemodelan harga"}, "summary": {"en": "Models with more predictors explained more price variation, while Lasso offered the best balance of fit and complexity by AIC.", "id": "Model dengan lebih banyak prediktor menjelaskan lebih banyak variasi harga. Berdasarkan AIC, Lasso paling baik menyeimbangkan kecocokan dan kompleksitas model."}, "competencyIds": ["etl", "statistics"], "results": {"en": "Lasso recorded the lowest AIC at 34,214.3. The full and selected linear models explained more variation in listed prices.", "id": "Lasso menghasilkan AIC terendah sebesar 34.214,3. Model regresi linear lengkap dan model hasil seleksi variabel menjelaskan lebih banyak variasi harga yang ditawarkan."}, "limitations": {"en": "The listings reflect prices at the time of collection. Actual transaction prices may differ.", "id": "Harga yang tercantum saat pengumpulan data bisa berbeda dari harga transaksi."}, "problem": {"en": "Comparing phones across listings required matching model names and expressing specifications in the same units.", "id": "Perbandingan harga antarponsel memerlukan pencocokan nama model dan penyeragaman satuan spesifikasi."}, "methodology": {"en": "The analysis combined web data on specifications and prices, then compared multiple linear regression, variable selection, and Lasso in R.\n\nThe workflow standardized numeric fields and checked the regression diagnostics. The comparison examined how much price variation each model explained and how strongly AIC penalized additional parameters.", "id": "Data spesifikasi dan harga dari situs web digabungkan untuk membandingkan regresi linear berganda, regresi dengan seleksi variabel, dan Lasso di R.\n\nPengolahan data mencakup penyeragaman kolom numerik dan pemeriksaan diagnostik regresi. Model dibandingkan berdasarkan proporsi variasi harga yang dapat dijelaskan serta nilai AIC yang memperhitungkan jumlah parameter."}, "interpretation": {"en": "A model can explain more variation by including additional predictors. AIC weighs the fit against the cost of that complexity. The two criteria therefore point to different choices. To select a model for pricing new phones, the next comparison would use unseen listings.", "id": "Penambahan prediktor dapat meningkatkan proporsi variasi harga yang dijelaskan. AIC juga memperhitungkan kompleksitas model sehingga kedua kriteria dapat mengarah pada pilihan berbeda. Untuk memprediksi harga ponsel baru, kinerja model masih perlu diuji pada produk di luar data pelatihan."}, "image": "/images/project-covers/gsmarena-psd.webp", "figures": [{"file": "figure-1.webp", "en": "Price distribution by customer rating", "id": "Sebaran harga menurut penilaian pelanggan"}, {"file": "figure-2.webp", "en": "Median listed price by brand", "id": "Median harga yang ditawarkan per merek"}, {"file": "figure-3.webp", "en": "Outliers and influential smartphone listings", "id": "Pencilan dan pengamatan berpengaruh pada data ponsel"}, {"file": "figure-4.webp", "en": "Regression residuals and leverage diagnostics", "id": "Diagnostik residual dan leverage regresi"}]}
 ---
 
 # Smartphone Market Scraping & Price Modeling
@@ -47,9 +47,8 @@ Smartphone pricing in the Indonesian market is determined by a complex interplay
 Indonesian consumers spend significant income on smartphones without systematic price-spec benchmarking tools. Retailers and brands also lack quantitative evidence of which hardware improvements command the greatest price premiums.
 
 ### 3. Data Collection & Source
-- **GSMArena Scraper**: Python (`Scraper.ipynb`) — scraped 500+ Samsung smartphones: processor nm node, RAM, internal storage, display size, battery capacity, primary camera MP.
-- **Shopee Scraper**: Python (`Shopee Scraper.ipynb`) — scraped corresponding market retail prices from Shopee Indonesia.
-- **Merged Dataset**: `cleaned.csv` — GSMArena specs joined with Shopee retail prices on device model name.
+
+Smartphone listings, device specifications, ratings, and prices collected online.
 
 ### 4. Methodology
 1. **Web Scraping**: Custom Python scrapers with HTML parsing (BeautifulSoup/requests) for both GSMArena spec tables and Shopee product listings.

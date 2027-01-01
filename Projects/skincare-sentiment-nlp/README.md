@@ -1,10 +1,10 @@
 ---
 id: "skincare-nlp"
-title: "Skincare Review Sentiment Analysis (Bahasa)"
+title: "Sentiment and Word Use in Indonesian Skincare Reviews"
 category: "BI & Analytics"
 period: "2025"
-formulaBadge: "TextBlob + Noise Robustness Testing"
-tags: ["Python", "TextBlob", "NLTK", "NLP", "Sentiment Analysis", "Bahasa Indonesia", "Consumer Analytics"]
+formulaBadge: "TextBlob sentiment scores"
+tags: ["NLP", "TextBlob", "Python", "Sentiment analysis", "Indonesian"]
 
 artifacts:
   paper: ""
@@ -18,7 +18,7 @@ artifacts:
 
 gallery: []
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Summarizing Indonesian skincare reviews through text analysis.", "id": "Merangkum ulasan skincare Indonesia melalui analisis teks."}, "competencyIds": ["ml", "bi"], "results": {"en": "Sentiment and aspect summaries provide descriptive signals about customer feedback."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Text analysis", "id": "Analisis teks"}, "summary": {"en": "The analysis pairs sentiment scores from English translations with word counts from the original Indonesian reviews.", "id": "Skor sentimen dari terjemahan bahasa Inggris disandingkan dengan frekuensi kata dalam ulasan asli berbahasa Indonesia."}, "competencyIds": ["ml", "bi"], "results": {"en": "“Kulit” appeared nine times in reviews classified as positive. “Pls” was the most frequent token in the negative group, with four occurrences.", "id": "Kata “kulit” muncul sembilan kali dalam ulasan yang diklasifikasikan positif. Singkatan “pls” paling sering muncul dalam kelompok negatif, sebanyak empat kali."}, "limitations": {"en": "Translation can change the meaning of slang or irony. The labels reflect model predictions and may differ from a reader's interpretation.", "id": "Terjemahan dapat mengubah makna bahasa gaul atau sindiran. Label sentimen dari model bisa berbeda dari penafsiran pembaca."}, "problem": {"en": "Informal spelling and slang make it difficult to identify how reviewers feel about a product.", "id": "Ejaan yang beragam dan bahasa gaul menyulitkan penafsiran pendapat pengguna tentang produk."}, "methodology": {"en": "The notebook cleaned the Indonesian reviews and retained the original text alongside each English translation. TextBlob assigned a polarity score to each translation. After grouping reviews by predicted sentiment, the analysis counted Indonesian words separately for each group.", "id": "Teks ulasan bahasa Indonesia dibersihkan dan disimpan bersama terjemahan bahasa Inggrisnya. TextBlob menghitung skor polaritas tiap terjemahan. Setelah ulasan dikelompokkan menurut prediksi sentimen, frekuensi kata dalam bahasa Indonesia dihitung untuk masing-masing kelompok."}, "interpretation": {"en": "A frequent word can identify what people discuss without revealing why they like or dislike a product. For example, the same term for skin can appear in both praise and complaints. The charts provide starting points for reading the underlying reviews in context.", "id": "Kata yang sering muncul memberi petunjuk tentang topik pembicaraan. Kata “kulit”, misalnya, bisa muncul dalam pujian maupun keluhan. Grafik frekuensi membantu memilih ulasan yang perlu dibaca kembali untuk memahami alasan pelanggan memberi penilaian tertentu."}, "image": "/images/project-covers/skincare-nlp.webp", "figures": [{"file": "figure-1.webp", "en": "Frequent terms in positive reviews", "id": "Kata yang sering muncul dalam ulasan positif"}, {"file": "figure-2.webp", "en": "Frequent terms in negative reviews", "id": "Kata yang sering muncul dalam ulasan negatif"}, {"file": "figure-3.webp", "en": "Frequent terms in neutral reviews", "id": "Kata yang sering muncul dalam ulasan netral"}, {"file": "figure-4.webp", "en": "Word cloud for positive reviews", "id": "Awan kata untuk ulasan positif"}]}
 ---
 
 # Skincare Product Sentiment Analysis (Indonesian Reviews)
@@ -41,10 +41,8 @@ Indonesian e-commerce platforms (Tokopedia, Shopee) host millions of product rev
 Businesses lose actionable insight when review analytics systems are either absent or performing below usable accuracy. A validated baseline pipeline — even lexicon-based — quantifies the performance gap, justifying investment in more sophisticated transformer models (IndoBERT).
 
 ### 3. Data Collection & Source
-- **Data Source**: Curated Indonesian skincare product reviews (e-commerce).
-- **Scale**: Small curated dataset + noise-injected variant for robustness testing.
-- **Language**: Bahasa Indonesia (informal register).
-- **Labels**: Positive / Neutral / Negative.
+
+Indonesian skincare reviews and their translations for sentiment scoring.
 
 ### 4. Methodology
 1. **Text Preprocessing**: Lowercasing, punctuation removal, Indonesian stopword filtering.

@@ -1,10 +1,10 @@
 ---
 id: "stunting-sem"
-title: "Spatial Econometric Modeling of Stunting"
+title: "Spatial Clustering of Childhood Stunting in Central Java"
 category: "Econometrics"
 period: "Dec 2025"
-formulaBadge: "y = Xβ + λWε + u (Spatial Error Model)"
-tags: ["R", "Spatial SEM", "LISA Maps", "Econometrics", "Spatial Autocorrelation"]
+formulaBadge: "Spatial error model"
+tags: ["Spatial regression", "LISA", "R", "Spatial error model"]
 
 artifacts:
   paper: "Paper Regspas UAS Kelompok 2.pdf"
@@ -22,7 +22,7 @@ gallery:
   - "/artifacts/stunting-sem/stunting_plot_5.png"
   - "/artifacts/stunting-sem/stunting_plot_7.png"
 
-portfolio: {"status": {"en": "Analysis project", "id": "Proyek analisis"}, "summary": {"en": "Exploring regional stunting patterns with spatial regression.", "id": "Mengkaji pola stunting regional dengan regresi spasial."}, "competencyIds": ["statistics"], "results": {"en": "Spatial dependence informs model choice. Associations should not be interpreted as causal effects."}, "limitations": {"en": "Read the original artifact for full assumptions and evaluation. Individual contribution has not yet been documented for this case study."}}
+portfolio: {"status": {"en": "Spatial regression", "id": "Regresi spasial"}, "summary": {"en": "Districts with similar prevalence tended to cluster. A spatial error model captured patterns left in the original residuals.", "id": "Wilayah dengan prevalensi serupa cenderung mengelompok. Model galat spasial menangkap pola yang tersisa dalam residual regresi awal."}, "competencyIds": ["statistics"], "results": {"en": "The spatial error model had a lower AIC than ordinary least squares, 196.52 versus 199.98. Stunting prevalence showed positive spatial autocorrelation.", "id": "AIC model galat spasial sebesar 196,52, lebih rendah daripada AIC regresi kuadrat terkecil biasa sebesar 199,98. Prevalensi stunting menunjukkan autokorelasi spasial positif."}, "limitations": {"en": "District averages cannot explain individual outcomes. The results also depend on how the model defines neighboring areas.", "id": "Rata-rata wilayah tidak menjelaskan kondisi tiap anak. Hasil estimasi juga bergantung pada cara model menentukan wilayah yang bertetangga."}, "problem": {"en": "Neighboring districts can have similar stunting rates. A regression model may leave some of this geographic pattern unexplained.", "id": "Wilayah yang berdekatan dapat memiliki prevalensi stunting yang serupa. Sebagian pola spasial ini mungkin masih terlihat pada residual regresi."}, "methodology": {"en": "The study mapped prevalence, tested for spatial autocorrelation, and compared ordinary least squares with a spatial error model.\n\nThe analysis treated districts as neighbors if their boundaries shared an edge or a corner. Moran’s I tested for spatial dependence in prevalence and in the regression residuals. Local indicators identified where similar values clustered.", "id": "Studi ini memetakan prevalensi, menguji autokorelasi spasial, lalu membandingkan regresi kuadrat terkecil biasa dengan model galat spasial.\n\nDua wilayah dianggap bertetangga jika berbagi sisi atau titik sudut. Indeks Moran digunakan untuk menguji ketergantungan spasial pada prevalensi dan residual regresi. Indikator lokal menunjukkan lokasi pengelompokan wilayah dengan nilai serupa."}, "interpretation": {"en": "A prevalence map shows the level in each district. The local cluster map asks a different question about whether nearby districts also have similarly high or low rates. The model comparison indicates that accounting for shared geographic variation improved fit.", "id": "Peta prevalensi menunjukkan besarnya angka stunting di tiap wilayah. Peta klaster lokal memperlihatkan apakah wilayah sekitarnya juga memiliki angka yang sama-sama tinggi atau rendah. Hasil perbandingan menunjukkan bahwa model lebih sesuai dengan data setelah memperhitungkan keterkaitan geografis."}, "image": "/images/project-covers/stunting-sem.webp", "figures": [{"file": "figure-1.webp", "en": "Stunting prevalence by district", "id": "Prevalensi stunting per kabupaten dan kota"}, {"file": "figure-2.webp", "en": "Local clusters of similar prevalence", "id": "Klaster lokal wilayah dengan prevalensi serupa"}, {"file": "figure-3.webp", "en": "Spatial connections between neighboring districts", "id": "Hubungan spasial antarwilayah yang bertetangga"}, {"file": "figure-4.webp", "en": "Moran scatterplot of spatial error model residuals", "id": "Diagram pencar Moran untuk residual model galat spasial"}]}
 ---
 
 # Spatial Econometric Modeling of Stunting Prevalences
@@ -45,11 +45,8 @@ Childhood stunting exhibits strong geographical clustering across neighboring ad
 Regional public health agencies have limited intervention budgets. Designing isolated district-by-district health initiatives without accounting for inter-regional spillover effects leads to inefficient resource allocation.
 
 ### 3. Data Collection & Source
-- **Data Source**: Central Java Provincial Health Profile (*Profil Kesehatan Jawa Tengah*) & BPS SUSENAS Survey.
-- **Unit of Analysis**: 35 Regencies/Cities (*Kabupaten/Kota*).
-- **Target Variable ($y$)**: Stunting prevalence percentage among children under five (%).
-- **Predictors ($X$)**: Access to improved sanitation (%), maternal high school education rate, healthcare facility ratio, and per capita food expenditure.
-- **Spatial Matrix ($W$)**: 1st-order Queen Contiguity spatial weights.
+
+Stunting prevalence and regional indicators for districts and cities in Central Java in 2023.
 
 ### 4. Methodology
 1. **Spatial Autocorrelation Testing**: Computed Global Moran's $I = 0.342$ ($p < 0.001$), confirming spatial clustering.

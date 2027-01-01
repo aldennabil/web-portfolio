@@ -1,10 +1,10 @@
 ---
 id: "finsight"
-title: "FinSight: Financial Risk & KPI Intelligence Platform"
+title: "FinSight: Customer Segmentation and Transaction Monitoring"
 category: "Financial Analytics"
-period: "Capstone 2026"
-formulaBadge: "Sharpe Ratio & Liquidity Risk Classifier"
-tags: ["Python", "Streamlit", "Risk Analysis", "Financial Intelligence", "KPI Analytics"]
+period: "2026"
+formulaBadge: "ETL and clustering"
+tags: ["ETL", "K-means", "Streamlit", "Python", "UMAP", "Customer segmentation"]
 demoUrl: "https://finsight-dashboard-monitoring.streamlit.app"
 
 artifacts:
@@ -23,7 +23,7 @@ gallery:
   - "/artifacts/finsight/Dashboard docum finsight-dashboard-monitoring.streamlit.app.png"
   - "/artifacts/finsight/Thumbnail DBS Finsight.png"
 
-portfolio: {"spotlightOrder": 3, "status": {"en": "Collaborative capstone", "id": "Capstone kolaboratif"}, "summary": {"en": "Cleaning, clustering and presenting financial data.", "id": "Membersihkan, mengelompokkan, dan menyajikan data keuangan."}, "competencyIds": ["etl", "bi", "forecasting"], "contribution": {"en": "I implemented data cleaning, ETL, clustering and dashboard work with a multidisciplinary team.", "id": "Saya mengerjakan pembersihan data, ETL, clustering, dan dashboard bersama tim multidisiplin."}, "teamContribution": {"en": "Web development, AI engineering and other data-science components were shared across collaborators.", "id": "Pengembangan web, rekayasa AI, dan komponen data science lain dikerjakan bersama para kolaborator."}, "problem": {"en": "Financial records need a consistent analytical structure before patterns can be communicated clearly.", "id": "Data keuangan memerlukan struktur analitis yang konsisten sebelum polanya dapat dikomunikasikan dengan jelas."}, "methodology": {"en": "Data preparation and ETL supported clustering and a dashboard for reviewing financial indicators.", "id": "Persiapan data dan ETL mendukung clustering dan dashboard untuk meninjau indikator keuangan."}, "results": {"en": "An integrated dashboard connecting prepared data with interpretable analytical views.", "id": "Dashboard terintegrasi yang menghubungkan data siap olah dengan tampilan analitis yang dapat ditafsirkan."}, "limitations": {"en": "This is a collaborative capstone. Financial-model authorship and operational adoption are not claimed.", "id": "Ini merupakan capstone kolaboratif. Kepemilikan model finansial dan adopsi operasional tidak diklaim."}, "caption": {"en": "FinSight application dashboard.", "id": "Dashboard aplikasi FinSight."}, "image": "/images/projects/spotlight-finsight.jpg"}
+portfolio: {"spotlightOrder": 3, "status": {"en": "Team capstone", "id": "Proyek akhir tim"}, "summary": {"en": "Three spending patterns across 500 customer profiles", "id": "Tiga pola pengeluaran dari 500 profil nasabah"}, "competencyIds": ["etl", "bi", "ml"], "contribution": {"en": "I cleaned the financial data, built the ETL pipeline, and worked on clustering and dashboard development.", "id": "Saya membersihkan data keuangan, membangun pipeline ETL, serta mengerjakan clustering dan pengembangan dashboard."}, "teamContribution": {"en": "Other team members worked on the web application, AI components, and additional analyses.", "id": "Anggota tim lainnya mengerjakan aplikasi web, komponen AI, dan analisis tambahan."}, "problem": {"en": "A total transaction value can hide differences between customers. The team needed a consistent transaction history for each profile before comparing spending patterns.", "id": "Total nilai transaksi dapat menyamarkan perbedaan antarnasabah. Tim perlu menyusun riwayat transaksi yang konsisten untuk tiap profil sebelum membandingkan pola pengeluaran."}, "methodology": {"en": "The team used K-means to group similar customer profiles. A two-dimensional UMAP projection shows how the groups overlap. The Streamlit dashboard puts the segment distribution alongside transaction totals.", "id": "Tim menggunakan K-means untuk mengelompokkan profil nasabah yang serupa. Proyeksi UMAP dua dimensi memperlihatkan seberapa jauh kelompok saling tumpang tindih. Dashboard Streamlit menyandingkan distribusi segmen dengan total transaksi."}, "results": {"en": "The dashboard summarizes 150,273 transactions across 500 customer profiles and displays three spending segments.", "id": "Dashboard merangkum 150.273 transaksi dari 500 profil nasabah dan menampilkan tiga segmen pengeluaran."}, "limitations": {"en": "We did not evaluate how the dashboard would perform in day-to-day financial operations.", "id": "Kami belum mengevaluasi penggunaan dashboard dalam kegiatan operasional sehari-hari."}, "image": "/images/project-covers/finsight.webp", "interpretation": {"en": "The selected clustering run had a silhouette score of 0.6122. This statistic compares how closely each profile resembles its own group versus the nearest alternative. The plot helps inspect separation, while the dashboard shows the relative size of each group.", "id": "Hasil pengelompokan terpilih memiliki skor silhouette 0,6122. Skor ini membandingkan kedekatan setiap profil dengan kelompoknya sendiri dan kelompok alternatif terdekat. Grafik membantu menilai pemisahan kelompok, sedangkan dashboard menunjukkan proporsi tiap segmen."}, "figures": [{"file": "figure-1.webp", "en": "FinSight admin dashboard", "id": "Dashboard administrator FinSight"}, {"file": "figure-2.webp", "en": "Customer groups projected with UMAP", "id": "Proyeksi kelompok nasabah dengan UMAP"}, {"file": "gallery-2.jpg", "en": "Distribution of customer and transaction features", "id": "Distribusi fitur nasabah dan transaksi"}]}
 ---
 
 # FinSight: Financial Risk & KPI Intelligence Platform
@@ -46,9 +46,8 @@ Small-to-medium enterprises (SMEs) and financial analysts frequently rely on sta
 Rapid macroeconomic interest rate shifts and supply chain volatility demand proactive risk monitoring. Businesses without automated financial intelligence risk delayed decision-making during liquidity crunches.
 
 ### 3. Data Collection & Source
-- **Data Source**: Corporate balance sheets, income statements, cash flow statements, and historical market volatility series.
-- **Financial Metrics**: Current Ratio, Quick Ratio, Debt-to-Equity (D/E), Operating Cash Flow margins, Value at Risk (VaR), and Sharpe Ratios.
-- **Data Engine**: Automated Python data ingestion, validation, and time-series aggregation pipeline.
+
+Financial records prepared for the FinSight capstone dashboard.
 
 ### 4. Methodology
 1. **Financial Health Scoring**: Developed rule-based and ratio-based algorithmic scoring to classify liquidity risk into actionable tiers (Low, Moderate, High Risk).

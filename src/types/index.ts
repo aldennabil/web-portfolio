@@ -86,6 +86,8 @@ export interface ProjectEditorial {
   results?: LocalizedText;
   limitations?: LocalizedText;
   caption?: LocalizedText;
+  interpretation?: LocalizedText;
+  figures?: Array<LocalizedText & { file: string }>;
   image?: string;
   competencyIds: string[];
   claims?: PublicClaim[];
@@ -108,6 +110,15 @@ export interface Certification {
 export interface MediaSlide {
   src: string;
   alt: string;
+  altId?: string;
+}
+
+interface IndonesianEntry {
+  role: string;
+  organization?: string;
+  period?: string;
+  summary: string;
+  highlights: string[];
 }
 
 export interface Experience {
@@ -117,6 +128,7 @@ export interface Experience {
   period: string;
   summary: string;
   highlights: string[];
+  indonesian?: IndonesianEntry;
   badgeText: string;
   badgeGradient: string;
   logo?: string;
@@ -135,6 +147,7 @@ export interface Activity {
   category: 'teaching' | 'organization' | 'committee';
   summary: string;
   highlights: string[];
+  indonesian?: IndonesianEntry;
   image?: string;
   imageAlt?: string;
   images?: MediaSlide[];
