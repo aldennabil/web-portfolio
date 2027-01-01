@@ -1,5 +1,5 @@
 import { Component, lazy, ReactNode, Suspense, useEffect } from 'react'
-import { PROJECTS_DATA } from './data/projects'
+import { PROJECT_CARDS } from './data/project-cards'
 import { BLOG_POSTS } from './data/blog'
 import { Locale } from './types'
 import { messages } from './i18n/messages'
@@ -10,7 +10,7 @@ import { ProjectsPage } from './components/ProjectsPage'
 import { ActivitiesPage } from './components/ActivitiesPage'
 import { BlogPage } from './components/BlogPage'
 
-const CaseStudyView = lazy(() => import('./components/CaseStudyView'))
+const CaseStudyView = lazy(() => import('./components/ProjectDetails'))
 
 class CaseBoundary extends Component<
   { children: ReactNode; lang: Locale },
@@ -45,7 +45,7 @@ export function App() {
   const location = usePortfolioLocation()
   const { lang, page, projectId, postSlug, navigate, languageHref } = location
   const t = messages(lang)
-  const project = PROJECTS_DATA.find(p => p.id === projectId)
+  const project = PROJECT_CARDS.find(p => p.id === projectId)
   const post = BLOG_POSTS.find(p => p.slug === postSlug)
 
   useEffect(() => {
@@ -103,9 +103,7 @@ export function App() {
         languageHref={languageHref}
       />
       <main id="main-content" tabIndex={-1}>
-        <div hidden={!showingHome}>
-          <PortfolioHome lang={lang} navigate={navigate} />
-        </div>
+        {showingHome && <PortfolioHome lang={lang} navigate={navigate} />}
         {projectId !== null ? (
           <CaseBoundary key={projectId} lang={lang}>
             <Suspense
@@ -119,7 +117,7 @@ export function App() {
                 </div>
               }
             >
-              <CaseStudyView project={project} lang={lang} navigate={navigate} />
+              <CaseStudyView projectId={projectId} lang={lang} navigate={navigate} />
             </Suspense>
           </CaseBoundary>
         ) : page === 'blog' || postSlug !== null ? (

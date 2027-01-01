@@ -83,10 +83,17 @@ try {
   await evaluate(`document.querySelector('#projects').scrollIntoView()`); await sleep(150); await screenshot('featured.png')
 
   // Test responsive widths with zero horizontal overflow
-  for (const width of [375, 768, 1440]) {
-    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width === 375 })
+  for (const width of [320, 375, 720, 721, 768, 820, 821, 1024, 1440]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width <= 820 })
     await evaluate(`window.scrollTo(0, 0)`); await sleep(100)
     assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), `horizontal overflow at ${width}`)
+    if (width <= 820) {
+      await evaluate(`document.querySelector('.nav-toggle').click()`)
+      await until(() => evaluate(`document.querySelector('nav').offsetHeight>0`), 'mobile menu opens')
+      assert.ok(await evaluate(`[...document.querySelectorAll('nav a, .language-switch a')].every(a => a.offsetHeight>=44 && a.getBoundingClientRect().right<=innerWidth)`))
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape' })
+      await until(() => evaluate(`document.activeElement.matches('.nav-toggle') && !document.querySelector('nav').offsetHeight`), 'escape restores focus')
+    }
     if (width === 375) {
       await screenshot('mobile.png')
       await evaluate(`document.querySelector('.language-switch a[lang=id]').click()`); await until(() => evaluate(`document.documentElement.lang==='id'`), 'mobile language')
@@ -147,7 +154,23 @@ try {
   assert.ok(await evaluate(`Boolean(document.querySelector('.activity-media')) && Boolean(document.querySelector('.activity-description'))`), 'activity media slot and description present')
   assert.equal(await evaluate(`document.querySelector('[data-activity-id="fesma"] .activity-media')`), null, 'fesma has no photo slot')
   assert.ok(await evaluate(`document.querySelectorAll('[data-activity-id="gsb"] .media-carousel-slide').length >= 3`), 'GSB carousel has >= 3 slides')
-  await until(() => evaluate(`(() => { const imgs = [...document.querySelectorAll('.activity-media img')]; return imgs.length >= 15 && imgs.every(img => img.complete && img.naturalWidth > 0) })()`), 'all activity carousel photos loaded')
+  assert.ok(await evaluate(`document.querySelectorAll('.activity-media img').length < 15`), 'inactive photos deferred')
+  assert.ok(await evaluate(`!document.querySelector('#experience')`), 'home unmounted')
+  for (const id of await evaluate(`[...document.querySelectorAll('[data-activity-id]')].filter(el=>el.querySelector('.media-carousel')).map(el=>el.dataset.activityId)`)) {
+    const selector = '[data-activity-id="' + id + '"]'
+    await evaluate(`document.querySelector('${selector} .media-carousel').scrollIntoView({block:'center'})`)
+    const count = await evaluate(`document.querySelectorAll('${selector} .media-carousel-slide').length`)
+    for (let i = 0; i < count; i++) {
+      await evaluate(`document.querySelectorAll('${selector} .media-carousel-dots button')[${i}]?.click()`)
+      await until(() => evaluate(`(() => {
+        const track = document.querySelector('${selector} .media-carousel-track')
+        const img = track.children[${i}].querySelector('img')
+        return img?.naturalWidth > 0 && Math.abs(track.scrollLeft-track.clientWidth*${i}) < 2
+      })()`), id + ' photo ' + i)
+    }
+  }
+  await evaluate(`document.querySelector('[data-activity-id="gsb"] .media-carousel-dots button').click()`)
+  await until(() => evaluate(`document.querySelector('[data-activity-id="gsb"] .media-carousel-track').scrollLeft===0`), 'return to first slide')
   await evaluate(`document.querySelector('[data-activity-id="gsb"] .media-carousel-next').click()`)
   await until(() => evaluate(`document.querySelector('[data-activity-id="gsb"] .media-carousel-counter')?.textContent.trim() === '2 / 4'`), 'GSB carousel advances to slide 2')
   assert.ok(await evaluate(`(() => { const items = [...document.querySelectorAll('.activity-item')].map(el => el.getBoundingClientRect()); return items[1].top >= items[0].bottom - 4 && Math.abs(items[1].left - items[0].left) < 4 })()`), 'activities stack in single column')
@@ -159,6 +182,26 @@ try {
   await sleep(200)
   assert.ok(await evaluate(`Boolean(document.querySelector('.blog-empty-card'))`))
   await screenshot('blog-page.png')
+
+  // Check cold navigation without any hidden home media.
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+  await send('Page.navigate', { url: base + '/?page=projects&lang=id' })
+  await until(() => evaluate(`document.querySelector('.category-select')?.offsetHeight >= 44`), 'compact category picker')
+  await ready()
+  assert.ok(await evaluate(`!performance.getEntriesByType('resource').some(r => /portrait.jpg|brin-|ProjectDetails-/.test(r.name))`), 'no hidden photos or detail chunk')
+  await evaluate(`(() => {
+    const picker = document.querySelector('.category-select')
+    picker.value = 'bi-systems'
+    picker.dispatchEvent(new Event('change', { bubbles: true }))
+  })()`)
+  await until(() => evaluate(`document.querySelectorAll('.archive-card').length === 6`), 'mobile filter')
+  await evaluate(`document.querySelectorAll('.archive-image-link')[3].scrollIntoView()`)
+  const catalogY = await evaluate('scrollY')
+  await evaluate(`document.querySelectorAll('.archive-image-link')[3].click()`)
+  await until(() => evaluate(`Boolean(document.querySelector('.case-back'))`), 'mobile case')
+  await evaluate(`document.querySelector('.case-back').click()`)
+  await until(() => evaluate(`document.querySelector('.category-select')?.value === 'bi-systems' && Math.abs(scrollY - ${catalogY}) < 3`), 'filter and scroll restored')
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
 
   // Test invalid project and Indonesian case study
   await send('Page.navigate', { url: `${base}/?project=missing&lang=id` })

@@ -68,6 +68,12 @@ export interface Project {
   portfolio?: ProjectEditorial;
 }
 
+export type ProjectCard = Pick<Project,
+  'id' | 'title' | 'period' | 'category' | 'image' | 'tags' | 'summary' | 'summaryId'
+> & { hasFigures?: boolean; portfolio?: Pick<ProjectEditorial,
+  'summary' | 'status' | 'contribution' | 'competencyIds' | 'spotlightOrder'
+> }
+
 export type Locale = 'en' | 'id';
 export interface LocalizedText { en: string; id?: string }
 export interface PublicClaim {
@@ -109,6 +115,7 @@ export interface Certification {
 
 export interface MediaSlide {
   src: string;
+  srcSet?: string;
   alt: string;
   altId?: string;
 }

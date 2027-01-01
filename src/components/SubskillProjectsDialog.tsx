@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Locale } from '../types'
 import { Subskill } from '../data/skills'
-import { PROJECTS_DATA } from '../data/projects'
+import { PROJECT_CARDS } from '../data/project-cards'
 import {
   localized,
   projectHref,
@@ -22,7 +22,7 @@ export function SubskillProjectsDialog({
   onClose: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const projects = projectsForSubskill(PROJECTS_DATA, skill)
+  const projects = projectsForSubskill(PROJECT_CARDS, skill)
 
   useEffect(() => {
     const element = dialog.current!

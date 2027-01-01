@@ -70,7 +70,7 @@ export function Hero({ lang, navigate }: { lang: Locale; navigate: Navigate }) {
                 width="480"
                 height="520"
                 alt="Alden Nabil Wibowo Effendy"
-                fetchPriority="high"
+                {...{ fetchpriority: 'high' }}
               />
             </div>
             <div className="identity-record">

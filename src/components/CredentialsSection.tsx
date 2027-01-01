@@ -33,7 +33,7 @@ export function CredentialsSection({ lang }: { lang: Locale }) {
               rel="noreferrer"
               aria-label={`${item.title} (${item.year})`}
             >
-              <ProjectImage src={item.image} alt={item.title} />
+              <ProjectImage src={`/images/certifications/thumbs/${item.id}.webp`} alt={item.title} />
               <div className="credential-content">
                 <h4>{item.title}</h4>
                 <span className="meta">

@@ -1,4 +1,4 @@
-import { Locale, LocalizedText, Project } from '../types'
+import { Locale, LocalizedText, ProjectCard } from '../types'
 
 export function localized(value: LocalizedText, locale: Locale) {
   const translated = locale === 'id' && Boolean(value.id?.trim())
@@ -9,7 +9,7 @@ export function localized(value: LocalizedText, locale: Locale) {
   }
 }
 
-export function projectSummary(project: Project, locale: Locale) {
+export function projectSummary(project: ProjectCard, locale: Locale) {
   return localized(
     project.portfolio?.summary ?? { en: project.summary, id: project.summaryId },
     locale,

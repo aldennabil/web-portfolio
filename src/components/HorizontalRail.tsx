@@ -47,7 +47,6 @@ export function HorizontalRail({
   }, [])
 
   useEffect(() => {
-    update()
     const observer = new ResizeObserver(update)
     if (track.current) observer.observe(track.current)
     return () => observer.disconnect()

@@ -2,6 +2,10 @@ import { MouseEvent, PointerEvent, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Locale, MediaSlide } from '../types'
 
+function scrollBehavior() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
 export function MediaCarousel({
   slides,
   label,
@@ -16,6 +20,7 @@ export function MediaCarousel({
   const trackRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<{ startX: number; startScroll: number; moved: boolean } | null>(null)
   const [index, setIndex] = useState(0)
+  const [interacted, setInteracted] = useState(false)
   const [dragging, setDragging] = useState(false)
 
   if (slides.length === 0) return null
@@ -24,12 +29,13 @@ export function MediaCarousel({
 
   const goTo = (nextIndex: number) => {
     const wrapped = (nextIndex + slides.length) % slides.length
+    setInteracted(true)
     setIndex(wrapped)
     const track = trackRef.current
     if (track) {
       track.scrollTo({
         left: wrapped * track.clientWidth,
-        behavior: 'smooth',
+        behavior: scrollBehavior(),
       })
     }
   }
@@ -39,7 +45,10 @@ export function MediaCarousel({
     if (!track || track.clientWidth === 0) return
     const current = Math.round(track.scrollLeft / track.clientWidth)
     const clamped = Math.max(0, Math.min(slides.length - 1, current))
-    if (clamped !== index) setIndex(clamped)
+    if (clamped !== index) {
+      setInteracted(true)
+      setIndex(clamped)
+    }
   }
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -81,7 +90,7 @@ export function MediaCarousel({
       setIndex(target)
       track.scrollTo({
         left: target * track.clientWidth,
-        behavior: 'smooth',
+        behavior: scrollBehavior(),
       })
     }
     setDragging(false)
@@ -117,17 +126,30 @@ export function MediaCarousel({
         onPointerCancel={onPointerEnd}
         onPointerLeave={onPointerEnd}
       >
-        {slides.map(slide => (
+        {slides.map((slide, i) => (
           <div className="media-carousel-slide" key={slide.src}>
             <a
               href={slide.src}
+              tabIndex={i === index ? 0 : -1}
               target="_blank"
               rel="noreferrer"
               draggable={false}
               onClick={onSlideClick}
               aria-label={lang === 'id' ? slide.altId ?? slide.alt : slide.alt}
             >
-              <img src={slide.src} alt={lang === 'id' ? slide.altId ?? slide.alt : slide.alt} draggable={false} />
+              {(i === index || (interacted && Math.abs(i - index) === 1)) && (
+                <img
+                  src={slide.src}
+                  srcSet={slide.srcSet}
+                  sizes={slide.src.includes('/activities/')
+                    ? '(max-width: 820px) min(360px, 80vw), 280px'
+                    : '(max-width: 720px) 85vw, (max-width: 960px) 380px, 320px'}
+                  loading={interacted ? 'eager' : 'lazy'}
+                  decoding="async"
+                  alt={lang === 'id' ? slide.altId ?? slide.alt : slide.alt}
+                  draggable={false}
+                />
+              )}
             </a>
           </div>
         ))}

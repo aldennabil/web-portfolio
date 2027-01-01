@@ -1,5 +1,5 @@
 import { Locale } from '../types'
-import { PROJECTS_DATA } from '../data/projects'
+import { PROJECT_CARDS } from '../data/project-cards'
 import { messages } from '../i18n/messages'
 import { Navigate } from '../hooks/usePortfolioLocation'
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll'
@@ -17,7 +17,7 @@ export function ProjectsSection({
   const t = messages(lang)
   const { ref, revealProps } = useRevealOnScroll<HTMLElement>()
   const featured = FEATURED_IDS.map(id =>
-    PROJECTS_DATA.find(project => project.id === id),
+    PROJECT_CARDS.find(project => project.id === id),
   ).filter((project): project is NonNullable<typeof project> => Boolean(project))
   const allProjectsHref = `?page=projects&lang=${lang}`
 
@@ -42,7 +42,7 @@ export function ProjectsSection({
             onClick={event => navigate(allProjectsHref, event)}
           >
             <span>
-              {t.viewAllProjects} ({PROJECTS_DATA.length})
+              {t.viewAllProjects} ({PROJECT_CARDS.length})
             </span>
             <span aria-hidden="true">↗</span>
           </a>

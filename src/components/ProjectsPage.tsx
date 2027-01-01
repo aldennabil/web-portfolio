@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Locale } from '../types'
-import { PROJECTS_DATA } from '../data/projects'
+import { PROJECT_CARDS } from '../data/project-cards'
 import { messages } from '../i18n/messages'
 import { ARCHIVE_CATEGORIES, archiveCategory, archiveProjects } from '../lib/project-filters'
 import {
@@ -19,8 +19,15 @@ export function ProjectsPage({
   navigate: Navigate
 }) {
   const t = messages(lang)
-  const [category, setCategory] = useState('all')
-  const projects = archiveProjects(PROJECTS_DATA, category)
+  const [category, setCategory] = useState(() => {
+    const saved = typeof window !== 'undefined' && window.history.state?.category
+    return ARCHIVE_CATEGORIES.find(item => item.id === saved)?.id ?? 'all'
+  })
+  const filter = (id: string) => {
+    window.history.replaceState({ ...window.history.state, category: id }, '')
+    setCategory(id)
+  }
+  const projects = archiveProjects(PROJECT_CARDS, category)
 
   return (
     <section
@@ -36,10 +43,22 @@ export function ProjectsPage({
             </h1>
           </div>
           <span className="count meta" role="status">
-            {projects.length} / {PROJECTS_DATA.length} {t.results}
+            {projects.length} / {PROJECT_CARDS.length} {t.results}
           </span>
         </div>
 
+        <select
+          className="category-select"
+          value={category}
+          aria-label={t.category}
+          onChange={event => filter(event.target.value)}
+        >
+          {ARCHIVE_CATEGORIES.map(item => (
+            <option key={item.id} value={item.id}>
+              {localized(item.label, lang).text} ({archiveProjects(PROJECT_CARDS, item.id).length})
+            </option>
+          ))}
+        </select>
         <div className="archive-categories" role="group" aria-label={t.category}>
           {ARCHIVE_CATEGORIES.map(item => (
             <button
@@ -48,11 +67,11 @@ export function ProjectsPage({
               data-category={item.id}
               className="category-card"
               aria-pressed={category === item.id}
-              onClick={() => setCategory(item.id)}
+              onClick={() => filter(item.id)}
             >
               <span>{localized(item.label, lang).text}</span>
               <span className="category-count">
-                {archiveProjects(PROJECTS_DATA, item.id)
+                {archiveProjects(PROJECT_CARDS, item.id)
                   .length.toString()
                   .padStart(2, '0')}
               </span>
@@ -75,7 +94,7 @@ export function ProjectsPage({
                 </a>
                 <div className="archive-card-content">
                   <span className="meta">
-                    {project.portfolio?.figures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
+                    {project.hasFigures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
                     {project.period}
                   </span>
                   <h2>

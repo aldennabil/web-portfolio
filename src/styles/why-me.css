@@ -2,7 +2,6 @@
 /* Tools & Expertise: 20 technical tools (logo + text, no ratings), interactive Unique Intersection Venn diagram, and subskill dialog. */
 .why-me-section {
   padding-block: var(--space-12) var(--space-12);
-  scroll-margin-top: 104px;
 }
 
 .why-me-section .skill-toolkit {
@@ -54,6 +53,7 @@
 }
 
 .tool-chip-name {
+  overflow-wrap: anywhere;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-display);
@@ -470,11 +470,10 @@
 @media (max-width: 720px) {
   .why-me-section {
     padding-block: var(--space-10) var(--space-10);
-    scroll-margin-top: 148px;
   }
 
   .tools-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
   }
 
   .intersection-visual-card,

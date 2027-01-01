@@ -51,21 +51,25 @@ export const ACTIVITIES_DATA: Activity[] = [
     images: [
       {
         src: '/images/activities/gsb-1.jpg',
+        srcSet: '/images/activities/gsb-1-480.webp 480w, /images/activities/gsb-1-960.webp 960w',
         alt: 'Gamma Sigma Beta External and Creative Economics team',
         altId: 'Tim Departemen Eksternal dan Ekonomi Kreatif Gamma Sigma Beta',
       },
       {
         src: '/images/activities/gsb-2.jpg',
+        srcSet: '/images/activities/gsb-2-480.webp 480w, /images/activities/gsb-2-960.webp 960w',
         alt: 'Serving as MC during inter-university benchmarking with Undip',
         altId: 'Alden memandu studi banding bersama Undip',
       },
       {
         src: '/images/activities/gsb-3.jpg',
+        srcSet: '/images/activities/gsb-3-480.webp 480w, /images/activities/gsb-3-960.webp 960w',
         alt: 'Gamma Sigma Beta and Undip Mathematics benchmarking visit group photo',
         altId: 'Foto bersama Gamma Sigma Beta dan mahasiswa Matematika Undip',
       },
       {
         src: '/images/activities/gsb-4.jpg',
+        srcSet: '/images/activities/gsb-4-480.webp 480w, /images/activities/gsb-4-960.webp 960w',
         alt: 'ECE department team gathering during Statistrip',
         altId: 'Pertemuan tim ECE pada acara Statistrip',
       },
@@ -94,16 +98,19 @@ export const ACTIVITIES_DATA: Activity[] = [
     images: [
       {
         src: '/images/activities/sre-1.jpg',
+        srcSet: '/images/activities/sre-1-480.webp 480w, /images/activities/sre-1-960.webp 960w',
         alt: 'SRE IPB University chapter team gathering',
         altId: 'Pertemuan pengurus SRE IPB',
       },
       {
         src: '/images/activities/sre-2.jpg',
+        srcSet: '/images/activities/sre-2-480.webp 480w, /images/activities/sre-2-960.webp 960w',
         alt: 'SRE IPB Chapter benchmarking visit with Telkom University',
         altId: 'Studi banding SRE IPB bersama Telkom University',
       },
       {
         src: '/images/activities/sre-3.jpg',
+        srcSet: '/images/activities/sre-3-480.webp 480w, /images/activities/sre-3.jpg 720w',
         alt: 'External and Public Relations division at IPB University emblem',
         altId: 'Divisi Humas dan Eksternal di depan lambang IPB University',
       },
@@ -132,21 +139,25 @@ export const ACTIVITIES_DATA: Activity[] = [
     images: [
       {
         src: '/images/activities/stem-1.jpg',
+        srcSet: '/images/activities/stem-1-480.webp 480w, /images/activities/stem-1-960.webp 960w',
         alt: 'STEM 2024 seminar participants and committee group photo',
         altId: 'Peserta dan panitia seminar STEM 2024',
       },
       {
         src: '/images/activities/stem-2.jpg',
+        srcSet: '/images/activities/stem-2-480.webp 480w, /images/activities/stem-2-960.webp 960w',
         alt: 'Design Thinking presentation session with BeyondResearch.id',
         altId: 'Sesi design thinking bersama BeyondResearch.id',
       },
       {
         src: '/images/activities/stem-3.jpg',
+        srcSet: '/images/activities/stem-3-480.webp 480w, /images/activities/stem-3-960.webp 960w',
         alt: 'Facilitating brainstorming session with high school participants',
         altId: 'Diskusi ide bersama peserta SMA',
       },
       {
         src: '/images/activities/stem-4.jpg',
+        srcSet: '/images/activities/stem-4-480.webp 480w, /images/activities/stem-4-960.webp 960w',
         alt: 'Introductory AI session at STEM 2024 auditorium',
         altId: 'Sesi pengantar AI di auditorium STEM 2024',
       },
@@ -197,21 +208,25 @@ export const ACTIVITIES_DATA: Activity[] = [
     images: [
       {
         src: '/images/activities/pku-1.jpg',
+        srcSet: '/images/activities/pku-1-480.webp 480w, /images/activities/pku-1-960.webp 960w',
         alt: 'Executive PKU Student Organization cabinet gathering',
         altId: 'Pertemuan pengurus organisasi mahasiswa PKU',
       },
       {
         src: '/images/activities/pku-2.jpg',
+        srcSet: '/images/activities/pku-2-480.webp 480w, /images/activities/pku-2-960.webp 960w',
         alt: 'Anjangsana visit with SMAN 79 Jakarta at IPB University',
         altId: 'Kunjungan SMAN 79 Jakarta ke IPB University',
       },
       {
         src: '/images/activities/pku-3.jpg',
+        srcSet: '/images/activities/pku-3-480.webp 480w, /images/activities/pku-3-960.webp 960w',
         alt: 'Inter-department benchmarking session with Executive PKU',
         altId: 'Studi banding antardepartemen bersama pengurus PKU',
       },
       {
         src: '/images/activities/pku-4.jpg',
+        srcSet: '/images/activities/pku-4-480.webp 480w, /images/activities/pku-4-960.webp 960w',
         alt: 'Executive PKU welcoming party with division members',
         altId: 'Acara penyambutan anggota divisi PKU',
       },

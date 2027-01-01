@@ -59,10 +59,21 @@ export function usePortfolioLocation() {
         next.searchParams.get('page') !== currentParams.get('page') ||
         next.searchParams.get('post') !== currentParams.get('post')
       const currentLocale = readLocation().lang
+      if (
+        history.state?.fromCatalog &&
+        currentParams.has('project') &&
+        next.searchParams.get('page') === 'projects' &&
+        !next.searchParams.has('project')
+      ) {
+        history.back()
+        return
+      }
       const changingLanguage =
         parseLocation(next.search, currentLocale).lang !== currentLocale
       history.pushState(
         {
+          fromCatalog: currentParams.get('page') === 'projects' && next.searchParams.has('project'),
+          category: changingPage ? undefined : history.state?.category,
           scrollY:
             changingPage || next.hash !== window.location.hash
               ? 0

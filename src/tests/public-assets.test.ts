@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { PROJECT_CARDS } from '../data/project-cards'
 import { PROJECTS_DATA } from '../data/projects'
 import { CERTIFICATIONS_DATA } from '../data/certifications'
 import { EXPERIENCE_DATA } from '../data/experience'
@@ -8,6 +9,16 @@ import { ACTIVITIES_DATA } from '../data/activities'
 import { TECHNICAL_TOOLS } from '../data/skills'
 
 describe('published evidence', () => {
+  it('keeps card metadata in sync without shipping full studies', () => {
+    expect(PROJECT_CARDS.map(card => card.id)).toEqual(PROJECTS_DATA.map(p => p.id))
+    PROJECT_CARDS.forEach((card, i) => {
+      const { hasFigures, ...metadata } = card
+      expect(PROJECTS_DATA[i]).toMatchObject(metadata)
+      expect(hasFigures).toBe(Boolean(PROJECTS_DATA[i].portfolio?.figures))
+      expect(card.portfolio).not.toHaveProperty('methodology')
+    })
+  })
+
   it('every referenced local image, certificate and artifact exists', () => {
     const urls = PROJECTS_DATA.flatMap(p => [
       p.image,
@@ -18,7 +29,7 @@ describe('published evidence', () => {
       ...TECHNICAL_TOOLS.map(tool => `/images/tools/${tool.logo}.svg`),
     )
     urls.push(
-      ...CERTIFICATIONS_DATA.flatMap(c => [c.image, c.pdfUrl]),
+      ...CERTIFICATIONS_DATA.flatMap(c => [c.image, c.pdfUrl, `/images/certifications/thumbs/${c.id}.webp`]),
       ...EXPERIENCE_DATA.flatMap(e => [
         e.image,
         ...(e.images?.map(i => i.src) ?? []),
@@ -27,6 +38,11 @@ describe('published evidence', () => {
         a.image,
         ...(a.images?.map(i => i.src) ?? []),
       ]),
+      ...[...EXPERIENCE_DATA, ...ACTIVITIES_DATA].flatMap(item =>
+        (item.images ?? []).flatMap(slide =>
+          slide.srcSet?.split(',').map(entry => entry.trim().split(' ')[0]) ?? [],
+        ),
+      ),
       '/resume.pdf',
       '/images/portrait.jpg',
       '/images/ipb-logo.png',

@@ -7,7 +7,7 @@ export function useRevealOnScroll<T extends HTMLElement>() {
   useEffect(() => {
     const el = ref.current
     if (!el || typeof IntersectionObserver === 'undefined') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(max-width: 720px), (prefers-reduced-motion: reduce)').matches) return
 
     document.documentElement.classList.add('js-motion')
 

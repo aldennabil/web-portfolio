@@ -182,9 +182,13 @@
   margin-bottom: var(--space-6);
 }
 
+.category-select {
+  display: none;
+}
+
 .projects-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(380px, 48%)), 1fr));
   gap: var(--space-4);
 }
 
@@ -706,6 +710,44 @@
   }
 }
 
+@media (max-width: 860px) {
+  .case-header-grid,
+  .case-layout,
+  .case-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    color: var(--text-display);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-4);
+    font-size: 16px;
+  }
+
+  .category-select + .archive-categories {
+    display: none;
+  }
+
+  .archive-card .text-link,
+  .case-back {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 860px), (max-height: 600px) {
+  .case-sources { position: static; }
+}
+
+@media (pointer: coarse) {
+  .category-card { min-height: 44px; }
+}
+
 @media (max-width: 720px) {
   .spotlight-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -724,8 +766,35 @@
     align-items: start;
   }
 
-  .archive-categories {
-    gap: var(--space-2);
+  .archive-card p {
+    font-size: 15px;
+    min-height: 0;
+  }
+
+  .archive-card h2 {
+    min-height: 0;
+  }
+
+  .project-skill-tags li {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .case-deck {
+    font-size: 17px;
+  }
+
+  .case-header-copy h1 {
+    font-size: clamp(26px, 7vw, 32px);
+    overflow-wrap: anywhere;
+  }
+
+  .case-cover-figure {
+    padding: var(--space-1);
+  }
+
+  .case-summary-item p {
+    font-size: 16px;
   }
 
   .project-rail .rail-track,
@@ -734,17 +803,10 @@
     gap: var(--space-4);
   }
 
-  .case-header-grid,
-  .case-summary-strip,
-  .case-layout,
-  .case-gallery-grid,
-  .projects-catalog-grid {
+  .case-summary-strip {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .case-sources {
-    position: static;
-  }
 
   .case-copy {
     font-size: 16px;

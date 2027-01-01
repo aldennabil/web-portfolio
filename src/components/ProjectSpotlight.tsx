@@ -1,5 +1,5 @@
 import { archiveCategory } from '../lib/project-filters'
-import { Locale, Project } from '../types'
+import { Locale, ProjectCard } from '../types'
 import { messages } from '../i18n/messages'
 import {
   localized,
@@ -15,7 +15,7 @@ export function ProjectSpotlight({
   navigate,
   index,
 }: {
-  project: Project
+  project: ProjectCard
   lang: Locale
   navigate: Navigate
   index: number
@@ -43,7 +43,7 @@ export function ProjectSpotlight({
         <p className="project-name">{project.title}</p>
         <div className="project-meta meta">
           <span>
-            {editorial.figures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
+            {project.hasFigures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
             {localized(editorial.status, lang).text}
           </span>
           <span>{project.period}</span>

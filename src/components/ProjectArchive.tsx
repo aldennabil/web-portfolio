@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Locale } from '../types'
-import { PROJECTS_DATA } from '../data/projects'
+import { PROJECT_CARDS } from '../data/project-cards'
 import { messages } from '../i18n/messages'
 import { ARCHIVE_CATEGORIES, archiveCategory, archiveProjects } from '../lib/project-filters'
 import {
@@ -21,7 +21,7 @@ export function ProjectArchive({
 }) {
   const t = messages(lang)
   const [category, setCategory] = useState('all')
-  const projects = archiveProjects(PROJECTS_DATA, category)
+  const projects = archiveProjects(PROJECT_CARDS, category)
 
   return (
     <div className="archive" id="archive">
@@ -31,7 +31,7 @@ export function ProjectArchive({
           <p>{t.projectsPageNote}</p>
         </div>
         <span className="count meta" role="status">
-          {projects.length} / {PROJECTS_DATA.length} {t.results}
+          {projects.length} / {PROJECT_CARDS.length} {t.results}
         </span>
       </div>
       <div className="archive-categories" role="group" aria-label={t.category}>
@@ -46,7 +46,7 @@ export function ProjectArchive({
           >
             <span>{localized(item.label, lang).text}</span>
             <span className="category-count">
-              {archiveProjects(PROJECTS_DATA, item.id)
+              {archiveProjects(PROJECT_CARDS, item.id)
                 .length.toString()
                 .padStart(2, '0')}
             </span>
@@ -74,7 +74,7 @@ export function ProjectArchive({
               </a>
               <div className="archive-card-content">
                 <span className="meta">
-                    {project.portfolio?.figures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
+                    {project.hasFigures && <>{localized(archiveCategory(project.id).label, lang).text} / </>}
                     {project.period}
                   </span>
                 <h4>

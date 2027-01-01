@@ -31,6 +31,9 @@ Projects/**
 !Projects/*/README.md
 !Projects/Olist Business Intelligence/olist.py
 Certifications/
+!/public/images/certifications/
+/public/images/certifications/*
+!/public/images/certifications/thumbs/
 *.docx
 /*.pdf
 Foto KTM.jpg

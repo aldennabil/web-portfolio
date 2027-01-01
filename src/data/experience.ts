@@ -30,16 +30,19 @@ export const EXPERIENCE_DATA: Experience[] = [
     images: [
       {
         src: '/images/experience/brin-1.jpg',
+        srcSet: '/images/experience/brin-1-480.webp 480w, /images/experience/brin-1-960.webp 960w',
         alt: 'Alden Nabil Wibowo Effendy and IPB Statistics interns at BRIN',
         altId: 'Alden dan peserta magang Statistika IPB di BRIN',
       },
       {
         src: '/images/experience/brin-2.jpg',
+        srcSet: '/images/experience/brin-2-480.webp 480w, /images/experience/brin-2-960.webp 960w',
         alt: 'NAVIGASI Platform internship cohort at BRIN',
         altId: 'Peserta magang platform NAVIGASI di BRIN',
       },
       {
         src: '/images/experience/brin-3.jpg',
+        srcSet: '/images/experience/brin-3-480.webp 480w, /images/experience/brin-3-960.webp 960w',
         alt: 'Visit at the BJ Habibie aircraft monument at BRIN Serpong',
         altId: 'Kunjungan ke monumen pesawat B.J. Habibie di BRIN Serpong',
       },

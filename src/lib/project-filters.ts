@@ -1,7 +1,7 @@
-import { Project } from '../types'
+import { ProjectCard } from '../types'
 import { Subskill } from '../data/skills'
 
-export function projectsForSubskill(projects: Project[], skill: Subskill) {
+export function projectsForSubskill(projects: ProjectCard[], skill: Subskill) {
   return projects.filter(project => skill.projectIds.includes(project.id))
 }
 
@@ -38,7 +38,7 @@ export function archiveCategory(id: string) {
     ?? ARCHIVE_CATEGORIES.find(item => item.id === 'others')!
 }
 
-export function archiveProjects(projects: Project[], category: string) {
+export function archiveProjects(projects: ProjectCard[], category: string) {
   if (category === 'all') return filterProjects(projects, {})
   if (category === 'others') {
     return filterProjects(
@@ -56,7 +56,7 @@ export function archiveProjects(projects: Project[], category: string) {
 }
 
 export function filterProjects(
-  projects: Project[],
+  projects: ProjectCard[],
   filters: { query?: string; category?: string; competencyId?: string },
 ) {
   const query = filters.query?.trim().toLocaleLowerCase() ?? ''

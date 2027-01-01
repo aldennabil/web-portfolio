@@ -4,7 +4,7 @@ import {
   Subskill,
   UNIQUE_INTERSECTION,
 } from '../data/skills'
-import { PROJECTS_DATA } from '../data/projects'
+import { PROJECT_CARDS } from '../data/project-cards'
 import { localized, projectHref } from '../lib/portfolio-content'
 import { Locale } from '../types'
 import { messages } from '../i18n/messages'
@@ -36,7 +36,7 @@ export function CompetencyMatrix({
     ? activeCategory.projectIds
     : [...UNIQUE_INTERSECTION.projectIds]
   const activeProjects = activeProjectIds
-    .map(id => PROJECTS_DATA.find(project => project.id === id))
+    .map(id => PROJECT_CARDS.find(project => project.id === id))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
   const activeSubskills = activeCategory
     ? activeCategory.subskills

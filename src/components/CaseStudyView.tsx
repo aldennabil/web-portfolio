@@ -173,9 +173,6 @@ export default function CaseStudyView({
                 t.method,
                 editorial.methodology ?? { en: project.methodology },
               )}
-              {block(t.interpretation, editorial.interpretation)}
-              {block(t.team, editorial.teamContribution)}
-              {block(t.limitations, editorial.limitations)}
               {gallery.length > 0 && (
                 <section className="case-block">
                   <h2>{t.outputGallery}</h2>
@@ -202,6 +199,9 @@ export default function CaseStudyView({
                   </div>
                 </section>
               )}
+              {block(t.interpretation, editorial.interpretation)}
+              {block(t.limitations, editorial.limitations)}
+              {block(t.team, editorial.teamContribution)}
             </div>
             <aside className="case-sources">
               <span className="case-sources-title">{t.sources}</span>

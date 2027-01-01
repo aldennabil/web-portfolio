@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import { Locale, PageView } from '../types'
 import { messages } from '../i18n/messages'
 import { Navigate } from '../hooks/usePortfolioLocation'
@@ -17,6 +19,36 @@ export function Navbar({
   navigate: Navigate
   languageHref: (lang: Locale) => string
 }) {
+  const [open, setOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    const outside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) close()
+    }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close()
+        toggle.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', escape)
+    window.addEventListener('popstate', close)
+    window.addEventListener('resize', close)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', escape)
+      window.removeEventListener('popstate', close)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
+
   const t = messages(lang)
   const home = `?lang=${lang}`
   const navItems: Array<{
@@ -61,20 +93,38 @@ export function Navbar({
   ]
 
   return (
-    <header className="site-header">
+    <header
+      ref={header}
+      className="site-header"
+      onClick={event => {
+        if ((event.target as Element).closest('a')) setOpen(false)
+      }}
+    >
       <div className="header-inner">
         <a
           className="brand"
           href={home}
           onClick={event => navigate(home, event)}
-          aria-label={t.home}
+          title={t.home}
         >
-          <span>
+          <span className="brand-short">Alden Nabil</span>
+          <span className="brand-full">
             Alden Nabil Wibowo Effendy
             <span className="brand-sub">{t.navRoles}</span>
           </span>
         </a>
-        <nav aria-label={lang === 'en' ? 'Main navigation' : 'Navigasi utama'}>
+        <button
+          ref={toggle}
+          type="button"
+          className="nav-toggle"
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls="primary-nav"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <nav id="primary-nav" data-open={open} aria-label={lang === 'en' ? 'Main navigation' : 'Navigasi utama'}>
           {navItems.map(item => (
             <a
               key={item.id}

@@ -13,6 +13,7 @@ export function SkillToolkit({ lang }: { lang: Locale }) {
             <span className="tool-chip-mark" aria-hidden="true">
               <img
                 src={`/images/tools/${tool.logo}.svg`}
+                loading="lazy"
                 width="20"
                 height="20"
                 alt=""
