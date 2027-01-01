@@ -51,20 +51,20 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     },
     subskills: [
       {
-        en: 'Time series & forecasting',
-        id: 'Deret waktu & peramalan',
+        en: 'Time series and forecasting',
+        id: 'Deret waktu and peramalan',
         key: 'forecasting',
         projectIds: ['commodity-ts'],
       },
       {
-        en: 'Bayesian & spatial modeling',
-        id: 'Pemodelan Bayesian & spasial',
+        en: 'Bayesian and spatial modeling',
+        id: 'Pemodelan Bayesian and spasial',
         key: 'bayesian',
         projectIds: ['bayesian-spatial'],
       },
       {
-        en: 'Hypothesis testing & inference',
-        id: 'Pengujian hipotesis & inferensi',
+        en: 'Hypothesis testing and inference',
+        id: 'Pengujian hipotesis and inferensi',
         key: 'inference',
         projectIds: [
           'consulting-anova',
@@ -74,8 +74,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         ],
       },
       {
-        en: 'Model assumptions & diagnostics',
-        id: 'Asumsi & diagnostik model',
+        en: 'Model assumptions and diagnostics',
+        id: 'Asumsi and diagnostik model',
         key: 'diagnostics',
         projectIds: [
           'consulting-anova',
@@ -85,8 +85,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         ],
       },
       {
-        en: 'Statistical learning & optimization',
-        id: 'Pembelajaran statistik & optimasi',
+        en: 'Statistical learning and optimization',
+        id: 'Pembelajaran statistik and optimasi',
         key: 'classification',
         projectIds: ['gammafest', 'superconductor', 'bank-insurance', 'agrimine'],
       },
@@ -101,27 +101,27 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'data-ml-engineering',
-    label: { en: 'Data & ML Engineering', id: 'Rekayasa Data & ML' },
+    label: { en: 'Data and ML Engineering', id: 'Rekayasa Data and ML' },
     intersection: {
       en: 'I build ETL pipelines to clean and combine data from different sources. I use that data to develop features for models and build dashboards.',
       id: 'Saya membangun pipeline ETL untuk membersihkan dan menggabungkan data dari berbagai sumber. Data ini saya gunakan untuk menyusun fitur model dan membuat dashboard.',
     },
     subskills: [
       {
-        en: 'ETL & data pipelines',
-        id: 'ETL & pipeline data',
+        en: 'ETL and data pipelines',
+        id: 'ETL and pipeline data',
         key: 'etl',
         projectIds: ['deka', 'finsight', 'susenas'],
       },
       {
-        en: 'SQL & relational databases',
-        id: 'SQL & basis data relasional',
+        en: 'SQL and relational databases',
+        id: 'SQL and basis data relasional',
         key: 'sql',
         projectIds: ['deka'],
       },
       {
-        en: 'Data cleaning & feature engineering',
-        id: 'Pembersihan data & rekayasa fitur',
+        en: 'Data cleaning and feature engineering',
+        id: 'Pembersihan data and rekayasa fitur',
         key: 'cleaning-features',
         projectIds: [
           'gammafest',
@@ -138,8 +138,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         projectIds: ['deka', 'finsight', 'susenas'],
       },
       {
-        en: 'Python & R workflows',
-        id: 'Alur kerja Python & R',
+        en: 'Python and R workflows',
+        id: 'Alur kerja Python and R',
         key: 'python-r',
         projectIds: [
           'gammafest',
@@ -154,27 +154,27 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'risk-decision',
-    label: { en: 'Risk & Decision Analytics', id: 'Analitik Risiko & Keputusan' },
+    label: { en: 'Risk and Decision Analytics', id: 'Analitik Risiko and Keputusan' },
     intersection: {
       en: 'I use survival analysis to study when customers leave a bank and multivariate methods to compare customer preferences.',
       id: 'Saya menggunakan analisis survival untuk mengkaji kapan nasabah berhenti menggunakan layanan bank dan metode multivariat untuk membandingkan preferensi pelanggan.',
     },
     subskills: [
       {
-        en: 'Customer retention & survival analysis',
-        id: 'Retensi nasabah & analisis survival',
+        en: 'Customer retention and survival analysis',
+        id: 'Retensi nasabah and analisis survival',
         key: 'risk',
         projectIds: ['credit-risk-ka', 'hiv-survival', 'cox-heart', 'finsight'],
       },
       {
-        en: 'Multivariate & market analysis',
-        id: 'Analisis multivariat & pasar',
+        en: 'Multivariate and market analysis',
+        id: 'Analisis multivariat and pasar',
         key: 'multivariate',
         projectIds: ['coffeeshop', 'stunting-sem', 'minyakita'],
       },
       {
-        en: 'Exploratory & economic analysis',
-        id: 'Analisis eksploratif & ekonomi',
+        en: 'Exploratory and economic analysis',
+        id: 'Analisis eksploratif and ekonomi',
         key: 'eda',
         projectIds: [
           'gammafest',
@@ -186,14 +186,14 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         ],
       },
       {
-        en: 'Benchmarking & data visualization',
-        id: 'Benchmarking & visualisasi data',
+        en: 'Benchmarking and data visualization',
+        id: 'Benchmarking and visualisasi data',
         key: 'visualization',
         projectIds: ['deka', 'finsight', 'coffeeshop', 'susenas', 'minyakita', 'olist'],
       },
       {
-        en: 'Stakeholder communication & leadership',
-        id: 'Komunikasi dengan pemangku kepentingan & kepemimpinan',
+        en: 'Stakeholder communication and leadership',
+        id: 'Komunikasi dengan pemangku kepentingan and kepemimpinan',
         key: 'leadership',
         projectIds: ['deka', 'gammafest'],
       },
@@ -210,12 +210,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 ]
 
 export const TECHNICAL_TOOLS: TechnicalTool[] = [
-  // Languages & querying
+  // Languages and querying
   { id: 'python', name: 'Python', logo: 'python', category: 'language' },
   { id: 'r', name: 'R', logo: 'r', category: 'language' },
   { id: 'sql', name: 'SQL', logo: 'sql', category: 'language' },
 
-  // Data & ML libraries
+  // Data and ML libraries
   { id: 'pandas', name: 'pandas', logo: 'pandas', category: 'library' },
   { id: 'numpy', name: 'NumPy', logo: 'numpy', category: 'library' },
   { id: 'scipy', name: 'SciPy', logo: 'scipy', category: 'library' },
@@ -223,14 +223,14 @@ export const TECHNICAL_TOOLS: TechnicalTool[] = [
   { id: 'xgboost', name: 'XGBoost', logo: 'xgboost', category: 'library' },
   { id: 'lightgbm', name: 'LightGBM', logo: 'lightgbm', category: 'library' },
 
-  // BI & analytics software
+  // BI and analytics software
   { id: 'powerbi', name: 'Power BI', logo: 'powerbi', category: 'software' },
   { id: 'tableau', name: 'Tableau', logo: 'tableau', category: 'software' },
   { id: 'excel', name: 'Microsoft Excel', logo: 'microsoftexcel', category: 'software' },
   { id: 'spss', name: 'IBM SPSS', logo: 'spss', category: 'software' },
   { id: 'streamlit', name: 'Streamlit', logo: 'streamlit', category: 'software' },
 
-  // Databases, environments & platforms
+  // Databases, environments and platforms
   { id: 'postgresql', name: 'PostgreSQL', logo: 'postgresql', category: 'platform' },
   { id: 'rstudio', name: 'RStudio', logo: 'rstudio', category: 'platform' },
   { id: 'jupyter', name: 'Jupyter', logo: 'jupyter', category: 'platform' },

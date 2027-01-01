@@ -1,7 +1,7 @@
 ---
 id: "credit-risk-ka"
 title: "Bank Customer Retention by Gender and Account Tenure"
-category: "Decision Science & Risk"
+category: "Decision Science and Risk"
 period: "2025"
 formulaBadge: "Kaplan-Meier estimates"
 tags: ["Kaplan-Meier", "Log-rank test", "R", "Survival analysis", "Customer retention"]

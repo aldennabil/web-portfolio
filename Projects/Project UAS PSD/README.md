@@ -1,7 +1,7 @@
 ---
 id: "susenas"
 title: "Predicting Dissatisfaction with Public Service Wait Times"
-category: "BI & Analytics"
+category: "BI and Analytics"
 period: "May 2025"
 formulaBadge: "Random forest and SHAP"
 tags: ["Survey analysis", "Random forest", "SHAP", "SMOTE", "Data visualization"]

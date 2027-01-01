@@ -386,7 +386,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "minyakita",
     "title": "Regional Cooking Oil Prices Around the Launch of Minyakita",
-    "category": "Decision Science & Risk",
+    "category": "Decision Science and Risk",
     "period": "2024",
     "summary": "Across 448 districts and cities, average prices and volatility changed at different rates after the product launch.",
     "summaryId": "Harga rata-rata dan volatilitas berubah dengan laju berbeda di 448 kabupaten dan kota setelah peluncuran Minyakita.",
@@ -554,7 +554,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "credit-risk-ka",
     "title": "Bank Customer Retention by Gender and Account Tenure",
-    "category": "Decision Science & Risk",
+    "category": "Decision Science and Risk",
     "period": "2025",
     "summary": "Kaplan-Meier curves track how the share of active customers changed over time in a sample of 10,000 accounts.",
     "summaryId": "Kurva Kaplan-Meier menunjukkan perubahan proporsi nasabah aktif dari waktu ke waktu pada sampel 10.000 nasabah.",
@@ -628,7 +628,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "bnsp-da",
     "title": "Generative AI, Study Habits and Student Performance",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "period": "2026",
     "summary": "The analysis compared starting grades, AI use and independent study time across 50,000 student records.",
     "summaryId": "Analisis ini membandingkan IPK awal, intensitas penggunaan AI, dan waktu belajar mandiri dari 50.000 catatan mahasiswa.",
@@ -713,7 +713,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     "id": "superconductor",
-    "title": "Elastic Net Regularization & Optimization",
+    "title": "Elastic Net Regularization and Optimization",
     "category": "Predictive ML",
     "period": "2025",
     "summary": "Two algorithms used the same 81 material properties to predict the temperature at which a material becomes superconducting.",
@@ -794,7 +794,7 @@ export const PROJECTS_DATA: Project[] = [
   },
   {
     "id": "gammafest",
-    "title": "Football Outcome & Score Prediction",
+    "title": "Football Outcome and Score Prediction",
     "category": "Predictive ML",
     "period": "Apr - Jun 2026",
     "summary": "Rebuilding match histories to predict football scores",
@@ -981,7 +981,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "deka",
     "title": "DEKA: Historical Benchmarks for Consumer Surveys",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "period": "Jun 2026",
     "summary": "Researchers can look up product benchmarks from 17 previous surveys without opening each spreadsheet separately.",
     "summaryId": "Peneliti dapat mencari acuan produk dari 17 survei terdahulu tanpa membuka setiap berkas secara terpisah.",
@@ -1351,7 +1351,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "olist",
     "title": "Olist: Delivery Delays and Customer Ratings in Brazil",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "period": "2016 - 2018",
     "summary": "Across 95,824 rated orders, customers gave lower scores to deliveries that missed the estimated date.",
     "summaryId": "Dari 95.824 pesanan yang mendapat ulasan, pelanggan memberi nilai lebih rendah pada pesanan yang tiba melewati tanggal estimasi.",
@@ -1629,7 +1629,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "susenas",
     "title": "Predicting Dissatisfaction with Public Service Wait Times",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "period": "May 2025",
     "summary": "Among 2,337 residents surveyed, clear information about completion times helped predict satisfaction across service types.",
     "summaryId": "Dalam survei terhadap 2.337 warga, kejelasan waktu penyelesaian membantu memprediksi kepuasan pada berbagai jenis layanan.",
@@ -1816,7 +1816,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "gsmarena-psd",
     "title": "Smartphone Prices: Comparing Specifications and Ratings",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "period": "Sep 2025",
     "summary": "Models with more predictors explained more price variation, while Lasso offered the best balance of fit and complexity by AIC.",
     "summaryId": "Model dengan lebih banyak prediktor menjelaskan lebih banyak variasi harga. Berdasarkan AIC, Lasso paling baik menyeimbangkan kecocokan dan kompleksitas model.",
@@ -1928,7 +1928,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     "id": "skincare-nlp",
     "title": "Sentiment and Word Use in Indonesian Skincare Reviews",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "period": "2025",
     "summary": "The analysis pairs sentiment scores from English translations with word counts from the original Indonesian reviews.",
     "summaryId": "Skor sentimen dari terjemahan bahasa Inggris disandingkan dengan frekuensi kata dalam ulasan asli berbahasa Indonesia.",

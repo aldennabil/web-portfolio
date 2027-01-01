@@ -4,7 +4,7 @@ export const ACTIVITIES_DATA: Activity[] = [
   {
     id: 'ta-psd',
     role: 'Teaching Assistant, Introduction to Data Science',
-    organization: 'IPB University, Department of Statistics & Data Science',
+    organization: 'IPB University, Department of Statistics and Data Science',
     period: 'Aug 2025 - Dec 2025',
     startDate: '2025-08',
     category: 'teaching',
@@ -16,7 +16,7 @@ export const ACTIVITIES_DATA: Activity[] = [
     ],
     indonesian: {
       role: 'Asisten Praktikum Pengantar Sains Data',
-      organization: 'Departemen Statistika & Sains Data, IPB University',
+      organization: 'Departemen Statistika and Sains Data, IPB University',
       period: 'Agu 2025 - Des 2025',
       summary: 'Membimbing mahasiswa dalam praktikum menggunakan Python dan R.',
       highlights: [

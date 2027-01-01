@@ -19,7 +19,7 @@ describe('CaseStudyView summary-first layout and gallery', () => {
     expect(html).toContain('My contribution')
     expect(html).toContain('Key result')
     expect(html).toContain('<figcaption')
-    expect(html).toContain('Charts &amp; results')
+    expect(html).toContain('Charts and results')
     expect(html).toContain('case-gallery-grid')
     expect(html).toContain('artifact-kind-badge')
     expect(html).toContain('REPO')

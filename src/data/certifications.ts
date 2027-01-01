@@ -44,14 +44,14 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     title: "Gammafest Data Science Competition",
     issuer: "Gamma Sigma Beta • IPB University",
     year: 2026,
-    category: "3rd Place & Most Applicable Award",
+    category: "3rd Place and Most Applicable Award",
     tags: ["Data Science", "Competition", "3rd Place"],
     image: "/images/certifications/Sertifikat Gammafest 2026 - Alden Nabil.png",
     pdfUrl: "/images/certifications/Sertifikat Gammafest 2026 - Alden Nabil.pdf"
   },
   {
     id: "mlops",
-    title: "ML Operation Implementation & Design",
+    title: "ML Operation Implementation and Design",
     issuer: "Universitas Indonesia via ICEI",
     year: 2025,
     category: "MLOps Engineering",
@@ -62,7 +62,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     id: "career-essentials",
     title: "Career Essentials in Data Analysis",
-    issuer: "Microsoft & LinkedIn",
+    issuer: "Microsoft and LinkedIn",
     year: 2025,
     category: "Analytics",
     tags: ["Data Analysis", "Business Intelligence"],
@@ -82,7 +82,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   {
     id: "ai-leaders",
     title: "AI for Organizational Leaders",
-    issuer: "Microsoft & LinkedIn",
+    issuer: "Microsoft and LinkedIn",
     year: 2025,
     category: "AI Strategy",
     tags: ["AI Strategy", "Leadership", "Microsoft"],
@@ -111,7 +111,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   },
   {
     id: "computer-vision",
-    title: "Computer Vision & Image Processing",
+    title: "Computer Vision and Image Processing",
     issuer: "UBx via ICEI",
     year: 2025,
     category: "Deep Learning",
@@ -131,7 +131,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   },
   {
     id: "hacktiv8-classification",
-    title: "Data Classification & Summarization",
+    title: "Data Classification and Summarization",
     issuer: "Hacktiv8 Indonesia",
     year: 2025,
     category: "Data Analytics",
@@ -141,7 +141,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   },
   {
     id: "data-literacy",
-    title: "Data Literacy: Exploring & Describing Data",
+    title: "Data Literacy: Exploring and Describing Data",
     issuer: "LinkedIn Learning",
     year: 2025,
     category: "Statistical Literacy",
@@ -151,7 +151,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
   },
   {
     id: "critical-thinking",
-    title: "Critical Thinking & Problem Solving",
+    title: "Critical Thinking and Problem Solving",
     issuer: "LinkedIn Learning",
     year: 2025,
     category: "Decision Making",
@@ -184,7 +184,7 @@ export const CERTIFICATIONS_DATA: Certification[] = [
     title: "Heroes of Survey (HoS) Surveyor",
     issuer: "Heroes of Survey • IPB University",
     year: 2024,
-    category: "Field & Survey Research",
+    category: "Field and Survey Research",
     tags: ["Survey Research", "Data Collection", "Fieldwork"],
     image: "/images/certifications/HOS - Alden Nabil Wibowo Effendy.png",
     pdfUrl: "/images/certifications/HOS - Alden Nabil Wibowo Effendy.pdf"

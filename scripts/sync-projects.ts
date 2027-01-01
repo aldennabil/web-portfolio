@@ -70,7 +70,7 @@ export function syncProjects() {
           .map(name => `/images/projects/${fm.id}/${name}`)
       : [])
     const record: Project = {
-      id: fm.id, title: plainText(fm.title), category: fm.category, period: fm.period,
+      id: fm.id, title: plainText(fm.title).replaceAll(" & ", " and "), category: fm.category, period: fm.period,
       summary: portfolio.summary.en, summaryId: portfolio.summary.id,
       problem: portfolio.problem?.en ?? sections.problem ?? '',
       methodology: portfolio.methodology?.en ?? sections.methodology ?? '',

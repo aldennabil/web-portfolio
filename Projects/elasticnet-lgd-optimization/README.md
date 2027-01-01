@@ -1,6 +1,6 @@
 ---
 id: "superconductor"
-title: "Elastic Net Regularization & Optimization"
+title: "Elastic Net Regularization and Optimization"
 category: "Predictive ML"
 period: "2025"
 formulaBadge: "SGD and proximal gradient descent"

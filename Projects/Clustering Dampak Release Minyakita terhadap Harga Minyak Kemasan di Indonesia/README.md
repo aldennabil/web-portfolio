@@ -1,7 +1,7 @@
 ---
 id: "minyakita"
 title: "Regional Cooking Oil Prices Around the Launch of Minyakita"
-category: "Decision Science & Risk"
+category: "Decision Science and Risk"
 period: "2024"
 formulaBadge: "Regional price clustering"
 tags: ["Price analysis", "Clustering", "Python", "Geospatial analysis"]

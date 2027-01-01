@@ -47,7 +47,7 @@ export interface ProjectArtifacts {
 export interface Project {
   id: string;
   title: string;
-  category: 'Predictive ML' | 'BI & Analytics' | 'Financial Analytics' | 'Market Intelligence' | 'Decision Science & Risk' | 'Econometrics' | 'Statistical Research' | 'Biostatistics';
+  category: 'Predictive ML' | 'BI and Analytics' | 'Financial Analytics' | 'Market Intelligence' | 'Decision Science and Risk' | 'Econometrics' | 'Statistical Research' | 'Biostatistics';
   period: string;
   award?: string;
   image?: string;

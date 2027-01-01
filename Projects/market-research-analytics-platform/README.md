@@ -1,7 +1,7 @@
 ---
 id: "deka"
 title: "DEKA: Historical Benchmarks for Consumer Surveys"
-category: "BI & Analytics"
+category: "BI and Analytics"
 period: "Jun 2026"
 formulaBadge: "ETL and survey benchmarks"
 tags: ["SQLite", "ETL", "Streamlit", "Python", "Survey benchmarks"]

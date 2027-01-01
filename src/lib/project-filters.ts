@@ -7,9 +7,9 @@ export function projectsForSubskill(projects: ProjectCard[], skill: Subskill) {
 
 export const ARCHIVE_CATEGORIES = [
   { id: 'all', label: { en: 'All projects', id: 'Semua proyek' } },
-  { id: 'data-science', label: { en: 'Data Science & ML', id: 'Data Science & ML' } },
-  { id: 'statistics-risk', label: { en: 'Statistics & Risk', id: 'Statistika & Risiko' } },
-  { id: 'bi-systems', label: { en: 'BI & Data Systems', id: 'BI & Sistem Data' } },
+  { id: 'data-science', label: { en: 'Data Science and ML', id: 'Data Science and ML' } },
+  { id: 'statistics-risk', label: { en: 'Statistics and Risk', id: 'Statistika and Risiko' } },
+  { id: 'bi-systems', label: { en: 'BI and Data Systems', id: 'BI and Sistem Data' } },
   { id: 'others', label: { en: 'Applied Studies', id: 'Studi Terapan' } },
 ]
 

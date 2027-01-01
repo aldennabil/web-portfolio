@@ -109,8 +109,8 @@ try {
   assert.ok(await evaluate(`!document.querySelector('#tools').innerText.includes('Languages, libraries, and software')`), 'tools subtitle removed')
   assert.equal(await evaluate(`document.querySelectorAll('.venn-svg [data-pillar]').length`), 4)
   await evaluate(`document.querySelector('.venn-svg [data-pillar="data-ml-engineering"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`)
-  await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Data & ML Engineering')`), 'Venn pillar click updates panel')
-  assert.ok(await evaluate(`document.querySelector('.intersection-project-list').innerText.includes('FinSight')`), 'Data & ML Engineering shows FinSight')
+  await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Data and ML Engineering')`), 'Venn pillar click updates panel')
+  assert.ok(await evaluate(`document.querySelector('.intersection-project-list').innerText.includes('FinSight')`), 'Data and ML Engineering shows FinSight')
   await evaluate(`document.querySelector('.venn-svg [data-pillar="intersection"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`)
   await until(() => evaluate(`document.querySelector('.intersection-detail-card h4')?.textContent.includes('Applied Data Science')`), 'Venn center click restores intersection')
 
@@ -126,7 +126,7 @@ try {
   await until(() => evaluate(`!document.querySelector('.subskill-dialog')`), 'Escape closes popup')
   assert.ok(await evaluate(`document.activeElement===document.querySelector('[data-subskill=forecasting]')`), 'popup restores trigger focus')
 
-  // Test dedicated Projects page & 5 category filters
+  // Test dedicated Projects page and 5 category filters
   await evaluate(`document.querySelector('.site-header nav a[href*="page=projects"]').click()`)
   await until(() => evaluate(`Boolean(document.querySelector('#projects-page-title'))`), 'projects page opens')
   assert.equal(await evaluate(`document.querySelectorAll('.category-card').length`), 5)

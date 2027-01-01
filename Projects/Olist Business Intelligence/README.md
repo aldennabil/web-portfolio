@@ -1,7 +1,7 @@
 ---
 id: "olist"
 title: "Olist: Delivery Delays and Customer Ratings in Brazil"
-category: "BI & Analytics"
+category: "BI and Analytics"
 period: "2016 - 2018"
 tags: ["E-commerce", "Python", "pandas", "Customer reviews", "Data visualization"]
 artifacts:

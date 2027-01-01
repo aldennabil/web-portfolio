@@ -6,7 +6,7 @@ import { projectsForSubskill } from '../lib/project-filters'
 import { WhyMe } from '../components/WhyMe'
 import { ExperienceSection } from '../components/ExperienceSection'
 
-describe('Tools & Expertise, skills, and single-scroller credentials', () => {
+describe('Tools and Expertise, skills, and single-scroller credentials', () => {
   it('maps subskills to specific, existing evidence instead of returning an entire category', () => {
     const forecasting = SKILL_CATEGORIES[0].subskills[0]
     const bayesian = SKILL_CATEGORIES[0].subskills[1]
@@ -39,16 +39,16 @@ describe('Tools & Expertise, skills, and single-scroller credentials', () => {
     expect(ids).toContain('lightgbm')
   })
 
-  it('renders Tools & Expertise without filler subtitle and shows interactive Unique Intersection diagram', () => {
+  it('renders Tools and Expertise without filler subtitle and shows interactive Unique Intersection diagram', () => {
     const html = renderToStaticMarkup(
       <WhyMe lang="en" navigate={() => {}} />,
     )
-    expect(html).toContain('Tools &amp; Expertise')
+    expect(html).toContain('Tools and Expertise')
     expect(html).toContain('tools-grid')
     expect(html).not.toContain('Languages, libraries, and software')
     expect(html).not.toContain('Self-rated')
     expect(html).not.toContain('Nontechnical')
-    expect(html).toContain('Certifications &amp; Awards')
+    expect(html).toContain('Certifications and Awards')
     expect(html).toContain('Where my skills connect')
     expect(html).toContain('venn-svg')
     expect(html).toContain('Applied Data Science')

@@ -111,10 +111,10 @@ export function CompetencyMatrix({
                 className="venn-circle"
               />
               <text x="118" y="256" className="venn-label">
-                {lang === 'id' ? 'Rekayasa' : 'Data & ML'}
+                {lang === 'id' ? 'Rekayasa' : 'Data and ML'}
               </text>
               <text x="118" y="274" className="venn-label">
-                {lang === 'id' ? 'Data & ML' : 'Engineering'}
+                {lang === 'id' ? 'Data and ML' : 'Engineering'}
               </text>
             </g>
 
@@ -134,7 +134,7 @@ export function CompetencyMatrix({
                 className="venn-circle"
               />
               <text x="342" y="256" className="venn-label">
-                {lang === 'id' ? 'Risiko &' : 'Risk & Decision'}
+                {lang === 'id' ? 'Risiko and' : 'Risk and Decision'}
               </text>
               <text x="342" y="274" className="venn-label">
                 {lang === 'id' ? 'Keputusan' : 'Analytics'}

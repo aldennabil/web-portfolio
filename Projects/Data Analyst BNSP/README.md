@@ -1,7 +1,7 @@
 ---
 id: "bnsp-da"
 title: "Generative AI, Study Habits and Student Performance"
-category: "BI & Analytics"
+category: "BI and Analytics"
 period: "2026"
 formulaBadge: "BNSP data analysis assessment"
 tags: ["Exploratory analysis", "Python", "Streamlit", "Regression"]

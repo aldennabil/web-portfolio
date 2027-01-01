@@ -135,7 +135,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "minyakita",
     "title": "Regional Cooking Oil Prices Around the Launch of Minyakita",
     "period": "2024",
-    "category": "Decision Science & Risk",
+    "category": "Decision Science and Risk",
     "tags": [
       "Price analysis",
       "Clustering",
@@ -194,7 +194,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "credit-risk-ka",
     "title": "Bank Customer Retention by Gender and Account Tenure",
     "period": "2025",
-    "category": "Decision Science & Risk",
+    "category": "Decision Science and Risk",
     "tags": [
       "Kaplan-Meier",
       "Log-rank test",
@@ -224,7 +224,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "bnsp-da",
     "title": "Generative AI, Study Habits and Student Performance",
     "period": "2026",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "tags": [
       "Exploratory analysis",
       "Python",
@@ -252,7 +252,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
   },
   {
     "id": "superconductor",
-    "title": "Elastic Net Regularization & Optimization",
+    "title": "Elastic Net Regularization and Optimization",
     "period": "2025",
     "category": "Predictive ML",
     "tags": [
@@ -283,7 +283,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
   },
   {
     "id": "gammafest",
-    "title": "Football Outcome & Score Prediction",
+    "title": "Football Outcome and Score Prediction",
     "period": "Apr - Jun 2026",
     "category": "Predictive ML",
     "tags": [
@@ -351,7 +351,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "deka",
     "title": "DEKA: Historical Benchmarks for Consumer Surveys",
     "period": "Jun 2026",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "tags": [
       "SQLite",
       "ETL",
@@ -483,7 +483,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "olist",
     "title": "Olist: Delivery Delays and Customer Ratings in Brazil",
     "period": "2016 - 2018",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "tags": [
       "E-commerce",
       "Python",
@@ -575,7 +575,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "susenas",
     "title": "Predicting Dissatisfaction with Public Service Wait Times",
     "period": "May 2025",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "tags": [
       "Survey analysis",
       "Random forest",
@@ -635,7 +635,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "gsmarena-psd",
     "title": "Smartphone Prices: Comparing Specifications and Ratings",
     "period": "Sep 2025",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "tags": [
       "Web scraping",
       "Lasso",
@@ -666,7 +666,7 @@ export const PROJECT_CARDS: ProjectCard[] = [
     "id": "skincare-nlp",
     "title": "Sentiment and Word Use in Indonesian Skincare Reviews",
     "period": "2025",
-    "category": "BI & Analytics",
+    "category": "BI and Analytics",
     "tags": [
       "NLP",
       "TextBlob",

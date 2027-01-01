@@ -1,7 +1,7 @@
 ---
 id: "gsmarena-psd"
 title: "Smartphone Prices: Comparing Specifications and Ratings"
-category: "BI & Analytics"
+category: "BI and Analytics"
 period: "Sep 2025"
 formulaBadge: "Linear regression and Lasso"
 tags: ["Web scraping", "Lasso", "R", "Python", "Regression"]

@@ -1,7 +1,7 @@
 ---
 id: "skincare-nlp"
 title: "Sentiment and Word Use in Indonesian Skincare Reviews"
-category: "BI & Analytics"
+category: "BI and Analytics"
 period: "2025"
 formulaBadge: "TextBlob sentiment scores"
 tags: ["NLP", "TextBlob", "Python", "Sentiment analysis", "Indonesian"]
